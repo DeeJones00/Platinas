@@ -1,0 +1,221 @@
+> Fonte: PowerPyx (uso pessoal): https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/
+> Missões secundárias do mundo aberto. O troféu 'Strangers & Freaks' pede 8 linhas de missão (strands) de estranhos; só algumas contam. A única forma de conferir é o contador do troféu na lista de troféus, antes e depois da última missão de cada linha.
+> Cada linha que conta é um grupo: quando todas as missões dele ficam marcadas, o grupo fica verde. Há 9 linhas que contam e 8 bastam.
+> Depois de terminar uma missão, a próxima leva um tempo para aparecer: faça outras coisas até a pessoa ligar. Pode levar semanas no jogo ou virar de capítulo. As linhas ficam marcadas no mapa para sempre.
+> Todas as questlines de troféu continuam disponíveis depois da história. Os nomes das missões ficam no original (inglês).
+> PERDÍVEIS (não afetam troféus nem o 100%): as missões de Shirley no Capítulo 1 (Get Shirley's Rum e Steal the Scooter), Race Against Yago (sensível ao tempo), 'This is a Free Call From…' de Shayna (só Lucia, sensível ao tempo) e o easter egg 'No Paws Clause' (Furries).
+> Todas contam para as 100 Optional Tasks do checklist de 100%.
+# Contam para o troféu Strangers & Freaks (9 linhas; precisa de 8)
+## Dr. Merle (No Flushers)
+- The Final Flush (Meet at Frank’s Waffles)
+## Freddie
+- Retest Freddie’s Defenses
+## Dodos Rising (Protesters)
+- Bring Out the Chimp (Help Save the Chimps)
+- Sisters of the Sea (Help Free the Orca)
+- Twin Flames (Shut Down the Fracking Site)
+- Dodo Rise (Meet with the Dodos Contact)
+## Kirk (Skunk Ape / Mr. Mangrove)
+- Search for the Skunk Ape (Skunk Apeology 101)
+> @tag Cap. 1
+> @tag só à noite
+- Search for Tree Effigies
+> @tag Cap. 1
+- Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics)
+> @tag Cap. 1
+> @tag só à noite
+## Kyle
+- Check Out McKittrick Farm
+> @tag Cap. 2
+- Collect Chemicals for Kyle
+> @tag Cap. 2
+- Buddy? (Check on Kyle)
+> @tag Cap. 2
+## Alvan
+- Gellhorn’s Missing Tourists
+> @tag Cap. 2
+- Missing Person (Return to the Trophy Room)
+> @tag Cap. 2
+## Yago
+- Join a Street Race
+> @tag Cap. 3
+- Bumper to Bumper (Mentor Yago)
+> @tag Cap. 3
+> @tag só Jason
+- Race Against Yago
+> @tag Cap. 3
+> @tag perdível (sensível ao tempo)
+- Brother to Brother (Back Up Yago)
+> @tag Cap. 3
+> @tag só Jason
+## Papa Audacity (Unknown Stuntman)
+- The Unknown Stuntman
+> @tag Cap. 3
+- Trial by Tire (Meet the AudaCity Engineer)
+> @tag Cap. 3
+- Quit Your Job, Sell Your House (Help Papa Audacity)
+> @tag Cap. 3
+- AudaCity Stunts
+> @tag Cap. 3
+- Catching a Whale (Help Papa Audacity)
+> @tag Cap. 3
+- The Audacity (Attend the Launch Party)
+> @tag Cap. 3
+## Pilot Pete
+- The Last Mile: Passing the Torch (Recover Pete’s Plane)
+> @tag Cap. 4
+> @tag só Jason
+- The Last Mile: Backseat Pilot (Deliver Packages)
+> @tag Cap. 4
+> @tag só Jason
+- Pete’s Deliveries: Southpoint Airfield
+> @tag Cap. 4
+> @tag só Jason
+- Pete’s Deliveries: Avery Allen & Co.
+> @tag Cap. 4
+> @tag só Jason
+- Deliver Packages
+> @tag Cap. 4
+> @tag só Jason
+# Questlines com troféu próprio
+> Marcar a missão final aqui também marca o troféu no guia de troféus.
+## Kenton
+- Search the Dive Sites (Kenton Sets / Shipwrecks)
+> @tag Cap. 1
+- Check in with Kenton
+> @tag Cap. 1
+- Maritime Dispute (Stop by Kenton’s Shop)
+> @tag Cap. 3
+> @tag troféu: This Was No Boat Accident
+> @link lib-gta6-trofeus.txt:28
+> @lt This Was No Boat Accident
+> Completar esta missão dá o troféu "This Was No Boat Accident". Marcar aqui marca o troféu e vice-versa.
+## Billy
+- Thrillbillies (Check Out the Mud Club)
+> @tag Cap. 2
+- Twist Wrist, Smash, Grab (Join Billy on a Job)
+> @tag Cap. 2
+- Mall Rats (Join Billy on a Job)
+> @tag Cap. 2
+- The Impaler (Steal the Impaler)
+> @tag Cap. 2
+- Hometown Heroes (Join Billy on a Job)
+> @tag Cap. 2
+> @tag troféu: The Lone Rider
+> @link lib-gta6-trofeus.txt:29
+> @lt The Lone Rider
+> Completar esta missão dá o troféu "The Lone Rider". Marcar aqui marca o troféu e vice-versa.
+## Andy
+- Climbing the Cellerichain (Part 1-3)
+> @tag Cap. 3
+> @tag só Lucia
+- Pay the Cellerica Fee
+> @tag Cap. 3
+> @tag só Lucia
+- Peach! (Join the Cellerica Initiation)
+> @tag Cap. 3
+> @tag só Lucia
+- Read the Label (Retrieve the Cellerica Van)
+> @tag Cap. 3
+> @tag só Lucia
+- Puff Puff Pass (Meet at the Warehouse)
+> @tag Cap. 3
+> @tag só Lucia
+> @tag troféu: Road to Rehabilitation
+> @link lib-gta6-trofeus.txt:27
+> @lt Road to Rehabilitation
+> Completar esta missão dá o troféu "Road to Rehabilitation". Marcar aqui marca o troféu e vice-versa.
+## Randy
+- Randy’s Wish List
+> @tag Cap. 3
+- Steal the Coquette D10
+> @tag Cap. 3
+- Dale Mamba (Steal the Declasse Mamba GT)
+> @tag Cap. 3
+- Mansion Thrax (Steal the Truffade Thrax)
+> @tag Cap. 3
+- Delivery Day (Meet Randy)
+> @tag Cap. 3
+> @tag troféu: Supply & Demand
+> @link lib-gta6-trofeus.txt:30
+> @lt Supply & Demand
+> Completar esta missão dá o troféu "Supply & Demand". Marcar aqui marca o troféu e vice-versa.
+- Collect the Tempesta
+> @tag Cap. 3
+## Tyrone
+- Take Out Kitty Litter (Kitty Litter Labs)
+> @tag Cap. 3
+- Spin On This (Shut Down the Labs)
+> @tag Cap. 3
+> @tag troféu: Spin On This!
+> @link lib-gta6-trofeus.txt:31
+> @lt Spin On This!
+> Completar esta missão dá o troféu "Spin On This!". Marcar aqui marca o troféu e vice-versa.
+## Bret Vogel
+- Veteran Hunted (Meet Bret)
+> @tag Cap. 2
+> @tag só Jason
+- Bret’s Target Decks
+> @tag Cap. 2
+# Outras missões (não contam para troféu)
+## Scarlet
+- Scarlet Sun (Return to Scarlet)
+## Shirley
+- Get Shirley’s Rum
+> @tag Cap. 1
+> @tag perdível (só no Cap. 1)
+- Steal the Scooter
+> @tag Cap. 1
+> @tag perdível (só no Cap. 1)
+## Cal
+- Catch a Bigger Fish
+> @tag Cap. 1
+## Moses
+- Steal Vehicles for Moses
+> @tag Cap. 2
+- Collect Moses’ Gift
+> @tag Cap. 2
+## Wyman
+- Find Cars for Wyman
+> @tag Cap. 2
+> @tag só Ultimate Edition
+## Yasmani
+- Yasmani’s Jewelry Jobs
+> @tag Cap. 3
+- Yasmani’s ATM Jobs
+> @tag Cap. 3
+> @tag pode pular
+- Yasmani’s Payday Loan Jobs
+> @tag Cap. 3
+- Steal the Gold Blammer
+> @tag Cap. 3
+> @tag pode pular
+- Yasmani’s Bank Jobs
+> @tag Cap. 3
+> @tag pode pular
+- That’s Where the Money Is…
+> @tag Cap. 3
+- Tail the Security Van
+> @tag Cap. 3
+## Dunk
+- Dunk’s Robbery Tips
+> @tag Cap. 3
+## Eddie Acosta
+- Attend Eddie Acosta’s Party
+> @tag Cap. 4
+## Shayna
+- This is a Free Call From… (Pick up Shayna) (*LUCIA ONLY*, Time-Sensitive, Missable)
+> @tag Cap. 4
+## Furries
+- No Paws Clause (Furry Easter Egg Quest)
+> @tag Secret Missions (Unmarked Easter Egg Questlines)
+> @tag perdível
+## Mind Maze Mushroom
+- Mind Maze Mushroom
+> @tag Secret Missions (Unmarked Easter Egg Questlines)
+## Hyde Island Kidnapper
+- Hyde Island Kidnapping
+> @tag Secret Missions (Unmarked Easter Egg Questlines)
+## President Russo
+- President Russo
+> @tag Secret Missions (Unmarked Easter Egg Questlines)

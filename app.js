@@ -305,13 +305,27 @@ async function migrateOld() {
 
 // ---------- Navegacao ----------
 function go(r) { route = r; render(); window.scrollTo(0, 0); }
-back.onclick = () => go(route.name === 'read' || route.name === 'edit' && route.id
-  ? { name: 'game', game: guides[route.id]?.game } : { name: route.game ? 'game' : 'home', game: route.game });
+back.onclick = () => {
+  if (route.name === 'read' || (route.name === 'edit' && route.id)) go({ name: 'game', game: guides[route.id]?.game });
+  else if (route.name === 'edit') go({ name: 'game', game: route.game });
+  else go({ name: 'home' });
+};
 
+// Tema visual por jogo: a tela inicial usa o estilo PlayStation; dentro de um jogo vale o visual dele.
+const themeOf = (game) => (/gta/i.test(game || '') ? 'gta6' : /witcher/i.test(game || '') ? 'witcher' : 'psn');
+const THEME_COLOR = { gta6: '#12061f', witcher: '#0d1013', psn: '#040b1c' };
+function applyTheme() {
+  const game = route.name === 'home' ? null : route.game || guides[route.id]?.game;
+  const t = route.name === 'home' ? 'psn' : themeOf(game);
+  document.body.dataset.theme = t;
+  const m = document.querySelector('meta[name=theme-color]');
+  if (m) m.content = THEME_COLOR[t];
+}
 function render() {
   back.hidden = route.name === 'home';
   actions.innerHTML = '';
   $('#hbar').innerHTML = '';
+  applyTheme();
   ({ home, game: gameView, edit, read }[route.name])();
 }
 
@@ -339,6 +353,10 @@ const ITEM_ICONS = [
 const itemIcon = (t) => (ITEM_ICONS.find(([r]) => r.test(t)) || [0, '◆'])[1];
 const GROUP_ICONS = [
   [/Cartas/, '🃏'], [/Velen/, '🌲'], [/Novigrad|Oxenfurt/, '🏙️'], [/Skellige|Faroe|Hindarsfjall|Undvik|Spikeroog|Kaer Trolde/, '⚓'],
+  [/Platina$/, '🏆'], [/^História \(|História e tarefas/, '🎬'], [/100% e coleções/, '✅'], [/Questlines/, '🗣️'], [/Atividades e proezas|^Atividades$/, '🎯'],
+  [/Roubos/, '💰'], [/Façanhas/, '🪂'], [/Cestas/, '🏀'], [/Meditação/, '🧘'], [/WAiNK/, '📷'], [/Missões e coleções/, '🗂️'], [/Exploração e atividades/, '🧭'], [/^Descoberta/, '🔭'],
+  [/^Combate/, '⚔️'], [/^Crime/, '🕶️'], [/^Exploração/, '🧭'], [/^Fitness/, '💪'], [/^Compras/, '🛍️'], [/^Esportes/, '🏀'], [/^Sobrevivência/, '🐊'], [/^Veículos/, '🏎️'],
+  [/Contam para o troféu|Outras missões/, '🕶️'],
   [/Toussaint|Beauclair/, '🍷'], [/Kaer Morhen/, '🏰'], [/White Orchard/, '🌾'], [/Vizima/, '👑'], [/Eastern|Painted/, '🌫️'],
 ];
 const groupIcon = (t, depth) => (GROUP_ICONS.find(([r]) => r.test(t)) || [0, depth === 1 ? '📖' : '◈'])[1];
@@ -366,18 +384,62 @@ function home() {
       }
     }
   };
+  const stats = (n) => {
+    const gs = Object.values(guides).filter((g) => g.game === n);
+    const s = gs.map(guideStats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t }), { d: 0, t: 0 });
+    return { gs, d: s.d, t: s.t, pct: s.t ? Math.round((s.d / s.t) * 100) : 0 };
+  };
   if (!games.length) {
     view.innerHTML = '<p class="empty">Nenhum jogo ainda.<br>Toque em "+ Jogo" para criar uma pasta,<br>ou em "Importar" para abrir um guia ou backup.</p>';
     return;
   }
-  view.innerHTML = games.map((n) => {
-    const gs = Object.values(guides).filter((g) => g.game === n);
-    const s = gs.map(guideStats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t }), { d: 0, t: 0 });
-    const pct = s.t ? Math.round((s.d / s.t) * 100) : 0;
-    return `<div class="card" data-game="${esc(n)}"><div style="flex:1"><b>📁 ${esc(n)}</b>
-      <small>${gs.length} guia(s)${s.t ? ` · ${s.d}/${s.t} · ${pct}%` : ''}</small>${s.t ? bar(pct) : ''}</div></div>`;
+  let sel = null;
+  try { sel = localStorage.getItem('homeSel'); } catch { /* sem storage */ }
+  if (!games.includes(sel)) sel = games[0];
+  const all = games.map(stats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t, g: a.g + x.gs.length }), { d: 0, t: 0, g: 0 });
+  const allPct = pctOf(all.d, all.t);
+  const hue = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+  const cover = (n) => {
+    const t = themeOf(n);
+    if (t === 'witcher') return ['cv-witcher', 'W3', ''];
+    if (t === 'gta6') return ['cv-gta6', 'VI', ''];
+    return ['cv-x', (n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase(), `--h:${hue(n)}`];
+  };
+  const tiles = games.map((n) => {
+    const st = stats(n), [cls, lab, style] = cover(n);
+    return `<div class="tile${n === sel ? ' sel' : ''}" data-game="${esc(n)}" role="button" tabindex="0">
+      <div class="cover ${cls}" style="${style}"><b>${esc(lab)}</b></div>
+      <div class="tname">${esc(n)}</div>
+      ${st.t ? `<div class="progress tpct${st.pct >= 100 ? ' full' : ''}"><i style="width:${st.pct}%"></i></div>` : ''}
+    </div>`;
   }).join('');
-  view.querySelectorAll('.card').forEach((c) => (c.onclick = () => go({ name: 'game', game: c.dataset.game })));
+  const cur = stats(sel);
+  view.innerHTML = `
+    <div class="shell psn-sum">
+      <div class="ring${allPct >= 100 ? ' full' : ''}" style="--p:${allPct}"><b>${allPct}%</b></div>
+      <div><h2>Progresso total</h2><p>${all.d} de ${all.t} itens · ${games.length} jogo(s) · ${all.g} guia(s)</p></div>
+    </div>
+    <div class="psn-label">Jogos</div>
+    <div class="tiles" id="tiles">${tiles}<div class="tile" id="addgame" role="button" tabindex="0"><div class="cover cv-new"><b>+</b></div><div class="tname">Novo jogo</div></div></div>
+    <div class="shell psn-panel">
+      <div class="grow">
+        <h3>${esc(sel)}</h3>
+        <p>${cur.gs.length} guia(s)${cur.t ? ` · ${cur.d}/${cur.t} itens · ${cur.pct}%` : ''}</p>
+        ${cur.t ? `<div class="progress${cur.pct >= 100 ? ' full' : ''}"><i style="width:${cur.pct}%"></i></div>` : ''}
+        <button class="primary btn-open" id="openGame">Abrir</button>
+      </div>
+      <div class="ring${cur.pct >= 100 ? ' full' : ''}" style="--p:${cur.pct}"><b>${cur.pct}%</b></div>
+    </div>
+    <div class="glyphs" aria-hidden="true"><i class="tr">△</i><i class="ci">○</i><i class="cr">✕</i><i class="sq2">□</i></div>`;
+  $('#openGame').onclick = () => go({ name: 'game', game: sel });
+  $('#addgame').onclick = () => $('#newgame').click();
+  view.querySelectorAll('.tile[data-game]').forEach((t) => {
+    t.onclick = () => {
+      if (t.dataset.game === sel) return go({ name: 'game', game: sel });
+      try { localStorage.setItem('homeSel', t.dataset.game); } catch { /* sem storage */ }
+      render();
+    };
+  });
 }
 
 function gameView() {
@@ -400,8 +462,14 @@ function gameView() {
     }
   };
   const gs = Object.values(guides).filter((g) => g.game === game).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
-  if (!gs.length) { view.innerHTML = '<p class="empty">Pasta vazia.<br>Toque em "+ Guia" ou "Importar".</p>'; return; }
-  view.innerHTML = gs.map((g) => {
+  const tot = gs.map(guideStats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t }), { d: 0, t: 0 });
+  const gp = pctOf(tot.d, tot.t);
+  const th = themeOf(game);
+  const kicker = th === 'gta6' ? 'Leonida · Vice City' : th === 'witcher' ? 'O Lobo Branco' : 'Seu jogo';
+  const hero = `<div class="hero"><div><small>${kicker}</small><h2>${esc(game)}</h2><p>${gs.length} guia(s)${tot.t ? ` · ${tot.d}/${tot.t} itens` : ''}</p></div>
+    <div class="ring${gp >= 100 ? ' full' : ''}" style="--p:${gp}"><b>${gp}%</b></div></div>`;
+  if (!gs.length) { view.innerHTML = hero + '<p class="empty" style="margin-top:12vh">Pasta vazia.<br>Toque em "+ Guia" ou "Importar".</p>'; return; }
+  view.innerHTML = hero + gs.map((g) => {
     const s = guideStats(g);
     return `<div class="card" data-id="${g.id}"><div style="flex:1"><b>${esc(g.name)}</b><small>${s.d}/${s.t} · ${s.pct}%</small>${bar(s.pct)}</div></div>`;
   }).join('');

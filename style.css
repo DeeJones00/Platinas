@@ -1,14 +1,19 @@
 /* Visual inspirado na paleta do logo de The Witcher 3 (aco + vermelho) com ouro do medalhao. So estetica. */
-:root{
-  --bg:#0d1013;--card:#151a1f;--card2:#1b2127;--line:#2a323a;
+:root,body[data-theme=witcher]{
+  --bg:#0d1013;--card:#151a1f;--card2:#1b2127;--line:#2a323a;--line2:#1d242a;
   --fg:#e4e8e9;--mute:#8d9ba0;--steel:#acb8bb;
   --red:#c4161f;--red-hi:#f41020;--gold:#c9a84c;--ok:#5ec27a;
+  --well:#0a0d10;--well2:#0f1417;--edge:#5a6870;--press:#232b32;--goldline:#5a4a1f;--okline:#2f6b43;
+  --hdr:rgba(13,16,19,.96);--glow:#1a2229;
+  --page:radial-gradient(1200px 500px at 50% -150px,var(--glow) 0,var(--bg) 70%);
+  --prim-bg:linear-gradient(#d11a25,var(--red));--prim-line:#e0323c;
+  --head:Georgia,'Times New Roman',serif;--radius:12px;--theme-color:#0d1013;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 500px at 50% -150px,#1a2229 0,var(--bg) 70%) fixed;color:var(--fg);font:17px/1.5 system-ui,-apple-system,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px 8px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(13,16,19,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 #000}
+body{margin:0;background-color:var(--bg);background-image:var(--page);background-repeat:no-repeat;background-attachment:fixed;min-height:100vh;color:var(--fg);font:17px/1.5 system-ui,-apple-system,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px 8px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--hdr);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 #000}
 header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.5}
-header h1{flex:1 1 130px;margin:0;font:600 1rem Georgia,'Times New Roman',serif;letter-spacing:.05em;text-transform:uppercase;color:var(--steel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+header h1{flex:1 1 130px;margin:0;font:600 1rem var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--steel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .logo{width:28px;height:28px;flex:none;object-fit:contain}
 #actions{display:flex;gap:6px;margin-left:auto}
 #hbar{flex-basis:100%}
@@ -17,22 +22,22 @@ header h1{flex:1 1 130px;margin:0;font:600 1rem Georgia,'Times New Roman',serif;
 .sumrow b{color:var(--gold);font-size:1rem}
 button,input,textarea{font:inherit;color:inherit}
 button{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;color:var(--steel)}
-button:active{background:#232b32}
-button.primary{background:linear-gradient(#d11a25,var(--red));border-color:#e0323c;color:#fff;font-weight:600}
+button:active{background:var(--press)}
+button.primary{background:var(--prim-bg);border-color:var(--prim-line);color:#fff;font-weight:600}
 button.danger{color:#ff6b6b}
 main{max-width:720px;margin:0 auto;padding:14px}
 input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0}
 textarea{min-height:50vh;font-family:ui-monospace,monospace;font-size:15px}
 .row{display:flex;gap:8px;align-items:center}
 .card{background:linear-gradient(var(--card2),var(--card));border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.card b{font:600 1.05rem Georgia,serif;color:var(--steel)}
+.card b{font:600 1.05rem var(--head);color:var(--steel)}
 .card small{color:var(--mute);display:block}
 .empty{color:var(--mute);text-align:center;margin-top:30vh}
 h2.sec{font-size:1rem;color:var(--gold);margin:22px 0 6px}
 .hint{color:var(--mute);font-size:.85rem}
 
 /* barras de progresso */
-.bar{height:10px;background:#0a0d10;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:6px;min-width:120px}
+.bar{height:10px;background:var(--well);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:6px;min-width:120px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red-hi),var(--gold) 70%,var(--ok));background-size:100vw 100%;border-radius:6px;transition:width .35s ease}
 .bar.full i{background:var(--ok)}
 #hbar .bar{height:12px;margin-top:0}
@@ -43,32 +48,32 @@ h2.sec{font-size:1rem;color:var(--gold);margin:22px 0 6px}
 .group.d2,.group.d3{margin-left:8px;border-left:2px solid var(--line);padding-left:4px}
 .gh{padding:11px 10px 9px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .gtop{display:flex;align-items:center;gap:8px}
-.gt{flex:1;font:600 1rem Georgia,serif;letter-spacing:.02em}
+.gt{flex:1;font:600 1rem var(--head);letter-spacing:.02em}
 .group.d2>.gh .gt,.group.d3>.gh .gt{color:var(--steel);font-size:.95rem}
 .cnt{color:var(--mute);font-size:.85rem;font-variant-numeric:tabular-nums}
 .chev{display:inline-block;width:1em;color:var(--gold);transition:transform .15s}
 .group.open>.gh .chev{transform:rotate(90deg)}
 .ico{flex:none;width:1.4em;text-align:center;font-size:1.05rem;filter:saturate(.75)}
-.gbar{height:4px;background:#0a0d10;border-radius:2px;margin-top:8px;overflow:hidden}
+.gbar{height:4px;background:var(--well);border-radius:2px;margin-top:8px;overflow:hidden}
 .gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .35s ease}
 .tick{display:none;color:var(--ok);font-weight:700}
 .group.complete>.gh .gt{color:var(--ok)}
 .group.complete>.gh .cnt{color:var(--ok)}
 .group.complete>.gh .tick{display:inline}
 .group.complete>.gh .gbar i{background:var(--ok)}
-.group.complete.d1{border-color:#2f6b43}
+.group.complete.d1{border-color:var(--okline)}
 .gb{padding:0 8px 6px}
 
 /* itens */
-.item{display:flex;gap:10px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid #1d242a}
+.item{display:flex;gap:10px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid var(--line2)}
 .item:last-child{border-bottom:0}
-.item .box{flex:none;position:relative;width:24px;height:24px;border:2px solid #5a6870;border-radius:6px;margin-top:1px;cursor:pointer;background:#0f1417}
+.item .box{flex:none;position:relative;width:24px;height:24px;border:2px solid var(--edge);border-radius:6px;margin-top:1px;cursor:pointer;background:var(--well2)}
 .item .ico{margin-top:1px}
 .item .txt{flex:1;cursor:pointer;min-width:0}
 .item .ttl{overflow-wrap:anywhere}
 .item .more{color:var(--mute);cursor:pointer;padding:0 4px}
 .item.done .box{background:var(--ok);border-color:var(--ok)}
-.item.done .box::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid #0d1013;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.item.done .box::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg)}
 .item.done .ttl{color:var(--ok);text-decoration:line-through;text-decoration-color:var(--ok);text-decoration-thickness:2px}
 .item.done .ico{opacity:.5}
 .detail{color:var(--mute);font-size:.92rem;margin-top:6px}
@@ -78,19 +83,19 @@ h2.sec{font-size:1rem;color:var(--gold);margin:22px 0 6px}
 
 /* cartas com arte */
 .tw{position:relative;flex:none}
-.thumb{flex:none;width:64px;height:auto;min-height:88px;border-radius:6px;border:1px solid var(--line);background:#0a0d10 center/cover;object-fit:cover;cursor:zoom-in}
+.thumb{flex:none;width:64px;height:auto;min-height:88px;border-radius:6px;border:1px solid var(--line);background:var(--well) center/cover;object-fit:cover;cursor:zoom-in}
 .item.bigimg{flex-wrap:wrap}
 .item.bigimg .thumb{width:100%;max-width:300px;order:5;cursor:zoom-out;margin:8px auto 0}
-.item.done .thumb{opacity:.55;border-color:#2f6b43}
+.item.done .thumb{opacity:.55;border-color:var(--okline)}
 
 .linkbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .chip{border-radius:20px;padding:6px 14px;font-size:.9rem}
 .chip.danger{color:#ff8a8a;border-color:#4a2a2e}
 
-.pow{position:absolute;left:-6px;top:-6px;min-width:26px;height:26px;padding:0 4px;border-radius:13px;background:#0d1013;border:2px solid var(--gold);color:var(--gold);font:700 .9rem/22px Georgia,serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.pow{position:absolute;left:-6px;top:-6px;min-width:26px;height:26px;padding:0 4px;border-radius:13px;background:var(--bg);border:2px solid var(--gold);color:var(--gold);font:700 .9rem/22px var(--head);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.6)}
 .meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.tag{font-size:.72rem;padding:1px 8px;border-radius:10px;background:#0f1417;border:1px solid var(--line);color:var(--steel)}
-.tag.copy{color:var(--gold);border-color:#5a4a1f}
+.tag{font-size:.72rem;padding:1px 8px;border-radius:10px;background:var(--well2);border:1px solid var(--line);color:var(--steel)}
+.tag.copy{color:var(--gold);border-color:var(--goldline)}
 .item.bigimg .tw{order:5;width:100%;display:flex;justify-content:center}
 .item.bigimg .tw .thumb{margin:8px auto 0}
 
@@ -112,13 +117,13 @@ h2.sec{font-size:1rem;color:var(--gold);margin:22px 0 6px}
 .cardrow .ttl{cursor:pointer;font-weight:600}
 .sqrow{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
 .sqs{display:flex;gap:6px;flex-wrap:wrap}
-.sq{width:34px;height:34px;padding:0;border-radius:8px;border:2px solid #5a6870;background:#0f1417;color:var(--mute);font-weight:700;font-size:.9rem}
-.sq.on{background:var(--ok);border-color:var(--ok);color:#0d1013}
+.sq{width:34px;height:34px;padding:0;border-radius:8px;border:2px solid var(--edge);background:var(--well2);color:var(--mute);font-weight:700;font-size:.9rem}
+.sq.on{background:var(--ok);border-color:var(--ok);color:var(--bg)}
 .owned{color:var(--mute);font-size:.85rem;font-variant-numeric:tabular-nums}
 .cardrow.partial .owned{color:var(--gold)}
 .cardrow.done .owned{color:var(--ok)}
 .cardrow.done .ttl{color:var(--ok);text-decoration:line-through;text-decoration-color:var(--ok);text-decoration-thickness:2px}
-.cardrow.done .thumb{opacity:.55;border-color:#2f6b43}
+.cardrow.done .thumb{opacity:.55;border-color:var(--okline)}
 .dcopy{margin:6px 0}
 
 /* trofeus perdiveis */
@@ -128,9 +133,107 @@ h2.sec{font-size:1rem;color:var(--gold);margin:22px 0 6px}
 /* botoes so com icone */
 .ib{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 .ib.danger{color:#ff8a8a;border-color:#4a2a2e}
-.ib.on{color:var(--gold);border-color:#5a4a1f}
+.ib.on{color:var(--gold);border-color:var(--goldline)}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .chip .ic{width:16px;height:16px;vertical-align:-3px}
 .linkbar{align-items:center}
 #links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 #links .linkbar{display:contents}
+
+/* ===== Temas por jogo =====
+   Tokens no estilo do shadcn/ui (background, card, border, muted, primary, radius) em CSS puro, sem build.
+   witcher = padrão (aço + vermelho + ouro) · gta6 = pôr do sol de Vice City · psn = tela inicial estilo PlayStation. */
+body[data-theme=gta6]{
+  --bg:#12061f;--card:#1d0d2f;--card2:#2a1342;--line:#47226f;--line2:#2f1749;
+  --fg:#fff3ef;--mute:#bda0d1;--steel:#ffd3e8;
+  --red:#ff2e88;--red-hi:#ff6db0;--gold:#ffb347;--ok:#3be6a8;
+  --well:#0b0314;--well2:#150822;--edge:#8a5ab8;--press:#3a1d5c;--goldline:#8a5a1d;--okline:#1f8a69;
+  --hdr:rgba(18,6,31,.92);--glow:#5b1a73;
+  --page:radial-gradient(900px 420px at 85% -80px,rgba(255,109,176,.45),transparent 60%),radial-gradient(800px 380px at 0% -60px,rgba(255,179,71,.30),transparent 55%),linear-gradient(180deg,#23093d 0,var(--bg) 520px);
+  --prim-bg:linear-gradient(90deg,#ff2e88,#ff8a3d);--prim-line:#ff6db0;
+  --head:'Arial Black','Helvetica Neue',Impact,system-ui,sans-serif;--radius:14px;--theme-color:#12061f;
+}
+body[data-theme=psn]{
+  --bg:#040b1c;--card:#0d1b3a;--card2:#12254d;--line:#1f3a74;--line2:#142a57;
+  --fg:#eef4ff;--mute:#8da6d4;--steel:#d3e3ff;
+  --red:#0070d1;--red-hi:#2f9bff;--gold:#bcd7ff;--ok:#43d99a;
+  --well:#030814;--well2:#081330;--edge:#4b6ca8;--press:#1a3366;--goldline:#3a5b99;--okline:#1f8a63;
+  --hdr:rgba(4,11,28,.9);--glow:#0a3a95;
+  --page:radial-gradient(1000px 520px at 50% -160px,var(--glow) 0,var(--bg) 72%);
+  --prim-bg:linear-gradient(#1a85ea,#0070d1);--prim-line:#5eb2ff;
+  --head:system-ui,-apple-system,'Segoe UI',sans-serif;--radius:16px;--theme-color:#040b1c;
+}
+body[data-theme=gta6] header h1,body[data-theme=gta6] .card b,body[data-theme=gta6] .gt,body[data-theme=gta6] h2.sec{font-style:italic;text-transform:uppercase;letter-spacing:.04em;font-weight:900}
+body[data-theme=gta6] header h1{font-size:1rem;color:#fff;text-shadow:0 0 14px rgba(255,46,136,.7)}
+body[data-theme=gta6] header::after{height:2px;background:linear-gradient(90deg,#ff2e88,#ffb347,#3be6a8);opacity:1}
+body[data-theme=gta6] .group.d1{background:linear-gradient(135deg,rgba(255,46,136,.10),transparent 40%),linear-gradient(var(--card2),var(--card))}
+body[data-theme=gta6] .card{background:linear-gradient(135deg,rgba(255,46,136,.12),transparent 45%),linear-gradient(var(--card2),var(--card))}
+body[data-theme=gta6] .tag{background:rgba(255,255,255,.04)}
+body[data-theme=gta6] button.primary{box-shadow:0 0 16px rgba(255,46,136,.45)}
+body[data-theme=psn] header h1{font-weight:700;letter-spacing:.02em;text-transform:none;font-size:1.05rem;color:#fff}
+body[data-theme=psn] header::after{background:linear-gradient(90deg,transparent,var(--red-hi),transparent)}
+body[data-theme=psn] .card{border-radius:var(--radius)}
+
+/* ===== Componentes estilo shadcn/ui ===== */
+.btn,button{border-radius:calc(var(--radius) - 4px)}
+.badge{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:600;color:var(--steel);background:var(--well2)}
+.badge.ok{color:var(--ok);border-color:var(--okline)}
+.progress{height:8px;background:var(--well);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:999px;background:var(--prim-bg);transition:width .35s ease}
+.progress.full>i{background:var(--ok)}
+.shell{border:1px solid var(--line);background:linear-gradient(var(--card2),var(--card));border-radius:var(--radius);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+/* anel de progresso (conic-gradient) */
+.ring{--p:0;flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--ringc,var(--gold)) calc(var(--p)*1%),var(--well) 0)}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg)}
+.ring b{position:relative;font:700 .95rem/1 var(--head);font-style:normal;text-transform:none;color:var(--fg)}
+.ring.full{--ringc:var(--ok)}
+
+/* banner do jogo (entrada da seção) */
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;justify-content:space-between;
+  border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);padding:20px 16px;margin:0 0 14px;min-height:128px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.hero>*{position:relative}
+.hero small{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.hero h2{margin:2px 0 4px;font:900 2rem/1.05 var(--head);letter-spacing:.02em}
+.hero p{margin:0;color:var(--mute);font-size:.85rem}
+body[data-theme=witcher] .hero{background:linear-gradient(120deg,rgba(196,22,31,.30),transparent 55%),linear-gradient(180deg,#1a2229,#0d1013)}
+body[data-theme=witcher] .hero h2{color:var(--steel)}
+body[data-theme=gta6] .hero{border-color:#ff6db0;background:
+  radial-gradient(circle at 78% 38%,#ffe27a 0 22px,#ffb347 23px 40px,transparent 41px),
+  repeating-linear-gradient(180deg,transparent 0 9px,rgba(18,6,31,.55) 9px 12px) 0 60%/100% 45% no-repeat,
+  linear-gradient(180deg,#ff2e88 0,#ff7a59 45%,#7b2ff7 100%)}
+body[data-theme=gta6] .hero h2{font-style:italic;color:#fff;text-shadow:0 2px 0 #12061f,0 0 18px rgba(18,6,31,.6)}
+body[data-theme=gta6] .hero small,body[data-theme=gta6] .hero p{color:#fff;text-shadow:0 1px 6px rgba(18,6,31,.7)}
+body[data-theme=gta6] .hero .ring::before{background:#12061f}
+body[data-theme=psn] .hero{background:linear-gradient(135deg,#0a3a95,#040b1c)}
+
+/* ===== Tela inicial estilo PlayStation ===== */
+.psn-sum{display:flex;align-items:center;gap:14px;margin:2px 0 14px;padding:14px}
+.psn-sum h2{margin:0;font-size:1.15rem;font-weight:700;color:#fff}
+.psn-sum p{margin:2px 0 0;color:var(--mute);font-size:.85rem}
+.psn-sum .ring{--ringc:#cfe3ff}
+.psn-label{margin:10px 2px 8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tiles{display:flex;gap:12px;overflow-x:auto;padding:8px 4px 14px;margin:0 -14px;padding-left:14px;padding-right:14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tiles::-webkit-scrollbar{display:none}
+.tile{flex:none;width:132px;scroll-snap-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.tile .cover{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s}
+.tile .cover b{font:900 1.7rem/1 var(--head);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.tile .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 40%)}
+.tile.sel .cover{transform:scale(1.07);box-shadow:0 0 0 3px #fff,0 0 22px rgba(120,180,255,.7),0 10px 24px rgba(0,0,0,.6)}
+.tile .tname{margin:10px 2px 0;font-size:.82rem;font-weight:600;color:var(--steel);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tpct{margin:4px 6px 0}
+.cv-witcher{background:radial-gradient(circle at 70% 30%,rgba(201,168,76,.55),transparent 38%),linear-gradient(150deg,#7b0f16,#1a2229 70%)}
+.cv-gta6{background:radial-gradient(circle at 72% 30%,#ffe27a 0 14px,#ffb347 15px 28px,transparent 29px),repeating-linear-gradient(180deg,transparent 0 7px,rgba(18,6,31,.5) 7px 10px) 0 62%/100% 40% no-repeat,linear-gradient(180deg,#ff2e88,#ff7a59 50%,#7b2ff7)}
+.cv-x{background:linear-gradient(150deg,hsl(var(--h) 70% 45%),hsl(calc(var(--h) + 40) 70% 22%))}
+.cv-new{background:transparent;border:2px dashed var(--line)!important;align-items:center;justify-content:center;box-shadow:none}
+.cv-new b{font-size:2rem;color:var(--mute);text-shadow:none}
+.psn-panel{display:flex;align-items:center;gap:14px;padding:16px;margin-top:2px}
+.psn-panel .grow{flex:1;min-width:0}
+.psn-panel h3{margin:0;font-size:1.2rem;color:#fff;font-weight:700}
+.psn-panel p{margin:4px 0 8px;color:var(--mute);font-size:.85rem}
+.psn-panel .btn-open{margin-top:10px;width:100%;padding:11px;font-weight:700}
+.glyphs{display:flex;gap:18px;justify-content:center;margin:22px 0 6px;font-size:1.25rem;opacity:.8}
+.glyphs i{font-style:normal}.glyphs .tr{color:#3ad6b0}.glyphs .ci{color:#ff5c6a}.glyphs .cr{color:#6ea8ff}.glyphs .sq2{color:#ff8bd0}
+.homebar{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0 0}

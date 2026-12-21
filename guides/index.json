@@ -1,5 +1,10 @@
 [
-  { "file": "witcher3.txt", "game": "The Witcher 3", "name": "100% Conquistas (Cynical Guides)", "rev": 3 },
-  { "file": "gwent.txt", "game": "The Witcher 3", "name": "Cartas de Gwent", "rev": 6 },
-  { "file": "trofeus.txt", "game": "The Witcher 3", "name": "Troféus até a Platina", "rev": 3 }
+  {"file": "witcher3.txt", "game": "The Witcher 3", "name": "100% Conquistas (Cynical Guides)", "rev": 3},
+  {"file": "gwent.txt", "game": "The Witcher 3", "name": "Cartas de Gwent", "rev": 6},
+  {"file": "trofeus.txt", "game": "The Witcher 3", "name": "Troféus até a Platina", "rev": 3},
+  {"file": "gta6-trofeus.txt", "game": "GTA VI", "name": "1 · Troféus até a Platina", "rev": 1},
+  {"file": "gta6-100.txt", "game": "GTA VI", "name": "2 · 100% Completo (checklist)", "rev": 1},
+  {"file": "gta6-desafios.txt", "game": "GTA VI", "name": "3 · Desafios (70 de 80)", "rev": 1},
+  {"file": "gta6-strangers.txt", "game": "GTA VI", "name": "4 · Strangers & Freaks", "rev": 1},
+  {"file": "gta6-colecionaveis.txt", "game": "GTA VI", "name": "5 · Colecionáveis e atividades", "rev": 1}
 ]

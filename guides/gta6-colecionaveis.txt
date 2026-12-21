@@ -1,0 +1,4042 @@
+> Fonte: PowerPyx (uso pessoal): https://www.powerpyx.com/
+> Todas as listas de locais do 100% e dos troféus, com um item para cada local. Os grupos mostram quantos você já fez; a meta do jogo está no título de cada grupo.
+> Nomes e descrições dos locais ficam no original (inglês), como no PowerPyx. As telas e imagens estão no site de origem.
+> Não estão aqui as listas de veículos (277), armas (66) e animais (255): o jogo mostra o progresso em Progresso > Veículos / Armas / Animais.
+# Façanhas – 300 de 397 (troféu: 250)
+> Quaisquer 300 das 397, de qualquer categoria. Tarefa mais rápida: Under the Bridges (avião pequeno: Lapwing Mallard). Bastam fazer a façanha uma vez.
+## Stunt Jumps (130)
+> Salte as rampas.
+### Condado de Mariana (17)
+- Mile Zero Air Station South
+> @tag #1
+- Mile Zero Air Station Southeast
+> @tag #2
+- Saltrock Bridge West
+> @tag #3
+- Saltrock Bridge East
+> @tag #4
+- Key Lento Bridge West
+> @tag #5
+- Key Lento Bridge East
+> @tag #6
+- Schlott Construction Key Lento
+> @tag #7
+- Ocean Sound Road
+> @tag #8
+- Southpoint Airfield
+> @tag #9
+- Longneck Trail
+> @tag #10
+- US Route 82 Construction
+> @tag #11
+- Goliath Global Quarry Railroad
+> @tag #12
+- Goliath Global Quarry Storage
+> @tag #13
+- Goliath Global Quarry Heap
+> @tag #14
+- Goliath Global Quarry Lakeside
+> @tag #15
+- Goliath Global Quarry Conveyor
+> @tag #16
+- Nehrling River
+> @tag #17
+### Condado de Vice-Dale (55)
+- Peregrine Bay Coastal
+> @tag #18
+- Hamlet Backyard
+> @tag #19
+- Anderson Murphy Construction
+> @tag #20
+- Apollo Aggregates Quarry
+> @tag #21
+- Gator Plaza Parking
+> @tag #22
+- Peacock Estate
+> @tag #23
+- Skorpen Brothers Recycling
+> @tag #24
+- Cargo Road Construction
+> @tag #25
+- Go Postal
+> @tag #26
+- West Vice-Dale County Broken Bridge
+> @tag #27
+- Schlott Construction West Vice-Dale County
+> @tag #28
+- Interstate 404
+> @tag #29
+- West Vice-Dale County Landfill
+> @tag #30
+- VCIA North Central Gate
+> @tag #31
+- VCIA Gator Parking
+> @tag #32
+- VCIA Concourse
+> @tag #33
+- Banner Hotel & Spa Parking
+> @tag #34
+- DTH Depot Parking
+> @tag #35
+- VCIA Storage Facility
+> @tag #36
+- Vice City Parking Department Salton
+> @tag #37
+- Vice City Parking Department Tequesta
+> @tag #38
+- Tequesta MVP Park
+> @tag #39
+- Tequesta Park In
+> @tag #40
+- SW 4th Avenue Construction
+> @tag #41
+- Vice City Parking Department Downtown
+> @tag #42
+- Valdemar on the River Parking North
+> @tag #43
+- Valdemar on the River Parking South
+> @tag #44
+- Downtown MVP Park
+> @tag #45
+- Shoreline Park Amphitheater
+> @tag #46
+- Mariner’s Highway
+> @tag #47
+- Port Vice City Plus Parking
+> @tag #48
+- Dalton Island Sculpture Park
+> @tag #49
+- Ocean Beach Marina
+> @tag #50
+- Harrison Harbor Parking
+> @tag #51
+- Vice Beach Police Headquarters
+> @tag #52
+- Cruda Y Asi
+> @tag #53
+- Sixth & Harper Parking
+> @tag #54
+- Ocean Beach Plus Parking
+> @tag #55
+- Ocean Beach MVP Park South
+> @tag #56
+- Vice City Parking Department Ocean Beach
+> @tag #57
+- Vice Beach Park In
+> @tag #58
+- 7777 Ocean Beach Parking
+> @tag #59
+- Nolan Center Parking
+> @tag #60
+- Ocean Beach MVP Park North
+> @tag #61
+- Hoopla Construction
+> @tag #62
+- Dolly and Darrel Zimmermann Parking
+> @tag #63
+- Opulence Construction
+> @tag #64
+- Interstate 97 West
+> @tag #65
+- Interstate 97 East
+> @tag #66
+- Mastodon U.S.A
+> @tag #67
+- Blackwell Sandrock
+> @tag #68
+- La Perle Parking Lot
+> @tag #69
+- Vice-Dale Police Parking
+> @tag #70
+- Apollo Aggregates South
+> @tag #71
+- Leone Street
+> @tag #72
+### Condado de Leonard (13)
+- Lake Leonida Lock South
+> @tag #73
+- Waste Transfer Services Lake
+> @tag #74
+- Waste Transfer Services Pond
+> @tag #75
+- Waste Transfer Services North
+> @tag #76
+- Waste Transfer Services South
+> @tag #77
+- Lake Bonner Construction East
+> @tag #78
+- Lake Bonner Construction West
+> @tag #79
+- Thundergulf
+> @tag #80
+- Lake Leonida Lock East
+> @tag #81
+- Richard Barebone Overpass South
+> @tag #82
+- Richard Barebone Overpass North
+> @tag #83
+- The Free State of Henry Perculay
+> @tag #84
+- Kalaga River
+> @tag #85
+### Condado de Kelly (29)
+- The Hog House
+> @tag #86
+- Gellhorn Pylons
+> @tag #87
+- Gellhorn International Raceway
+> @tag #88
+- Gellhorn Hilltop
+> @tag #89
+- Gellhorn Campsite
+> @tag #90
+- Abandoned Radio Station
+> @tag #91
+- Axiom House
+> @tag #92
+- Draper Island
+> @tag #93
+- Gellhorn Drive-In Theatre
+> @tag #94
+- Prairie Court
+> @tag #95
+- Port Gellhorn Center of Praise & Purpose
+> @tag #96
+- Gellhorn Roadworks West
+> @tag #97
+- Gellhorn Roadworks East
+> @tag #98
+- Starlet Motel Construction
+> @tag #99
+- Howe Dairy
+> @tag #100
+- County Route 62 Roadworks
+> @tag #101
+- Kelly River
+> @tag #102
+- South Ambrosia Broken Bridge
+> @tag #103
+- South Ambrosia Water Treatment
+> @tag #104
+- Saputka River
+> @tag #105
+- Manifest Canyon Trail East
+> @tag #106
+- Manifest Canyon Trail West
+> @tag #107
+- North Kelly County Railroad
+> @tag #108
+- North Kelly County Ledge
+> @tag #109
+- Mud Club Pond
+> @tag #110
+- Manifest Canyon
+> @tag #111
+- Lake Leonida Lock Northwest
+> @tag #112
+- Lake Leonida Lock West
+> @tag #113
+- Lake Leonida Lock Southwest
+> @tag #114
+### Condado de Lummox (16)
+- Mount Kalaga Lookout Point
+> @tag #115
+- Kalaga Roadside
+> @tag #116
+- Millport Harbor
+> @tag #117
+- Mount Kalaga Visitor Center
+> @tag #118
+- West Kalaga Logging
+> @tag #119
+- Kalaga Pond
+> @tag #120
+- Kalaga Ramp
+> @tag #121
+- Kalaga Ridge
+> @tag #122
+- Grayson Rail Tunnel
+> @tag #123
+- Dock Coal Company Freeway
+> @tag #124
+- Moreau Coal Mound
+> @tag #125
+- US Route 628
+> @tag #126
+- Moreau Broken Bridge
+> @tag #127
+- North Moreau Broken Bridge
+> @tag #128
+- Bonanza Harbor
+> @tag #129
+- Macalister Gold Mine
+> @tag #130
+## Under the Bridges (202)
+> Voe por baixo das pontes. O melhor avião é o Lapwing Mallard (o menor, passa em todas as pontes); nasce em 2 hangares (reinicie salvando e recarregando se não aparecer). Alinhe-se entre os pilares e não encoste.
+### Condado de Mariana (35)
+- Saltrock Bridge
+> @tag #1
+- Permit Causeway
+> @tag #2
+- Keylime Causeway
+> @tag #3
+- Old Fort Road Bridge
+> @tag #4
+- Lento Causeway
+> @tag #5
+- North Key Lento
+> @tag #6
+- South Isla Maldia
+> @tag #7
+- Isla Maldia
+> @tag #8
+- North Isla Maldia
+> @tag #9
+- Atlee River
+> @tag #10
+- Bluegrass South
+> @tag #11
+- Fuzzard Drain Canal Railroad West
+> @tag #12
+- Bluegrass North
+> @tag #13
+- Seabell Avenue
+> @tag #14
+- North Mariana County Railroad Southeast
+> @tag #15
+- North Mariana County Railroad Southwest
+> @tag #16
+- North Mariana County Overpass
+> @tag #17
+- East Big Pine
+> @tag #18
+- East Watson Bay
+> @tag #19
+- Watson Bay
+> @tag #20
+- Gavin’s Creek East
+> @tag #21
+- North Watson Bay
+> @tag #22
+- Gavin’s Creek West
+> @tag #23
+- Bobcat Key South
+> @tag #24
+- Bobcat Key Central
+> @tag #25
+- SND Station Footbridge
+> @tag #26
+- Goliath Global Quarry
+> @tag #27
+- Caprice City Canal
+> @tag #28
+- Breakwater Quarry
+> @tag #29
+- North Mariana County Railroad West
+> @tag #30
+- Bobcat Key North
+> @tag #31
+- Nehrling River West
+> @tag #32
+- Nehrling River Railroad
+> @tag #33
+- Nehrling River East
+> @tag #34
+- Capri Island
+> @tag #35
+### Condado de Vice-Dale (67)
+- Muspachee River East
+> @tag #1
+- Cargo Road
+> @tag #2
+- West Vice-Dale County Northeast
+> @tag #3
+- West Vice-Dale County South
+> @tag #4
+- West Vice-Dale County North
+> @tag #5
+- Salton Overpass
+> @tag #6
+- Tisha-Wocka Flea Market Bridge
+> @tag #7
+- Balsero Overpass West
+> @tag #8
+- Balsero Overpass Central
+> @tag #9
+- Tisha-Wocka Flea Market West
+> @tag #10
+- Tisha-Wocka Flea Market Central
+> @tag #11
+- Tisha-Wocka Flea Market East
+> @tag #12
+- Balsero Overpass South
+> @tag #13
+- Leonida Auto World
+> @tag #14
+- Omega Parkway
+> @tag #15
+- S-17 Canal Swing Bridge
+> @tag #16
+- Leonida Power And Light
+> @tag #17
+- Leonida Canal Southeast
+> @tag #18
+- Leonida Canal Southwest
+> @tag #19
+- Balsero Overpass East
+> @tag #20
+- Ron Gas – Balsero
+> @tag #21
+- Fleeca Field Stadium
+> @tag #22
+- Vice River North
+> @tag #23
+- Vice River South
+> @tag #24
+- West Royale Street
+> @tag #25
+- Fuzzard Drain Canal Railroad East
+> @tag #26
+- Southside West
+> @tag #27
+- Bluegrass Railroad Bridge
+> @tag #28
+- Fuzzard Drain Canal
+> @tag #29
+- Pelican River
+> @tag #30
+- Hamlet Overpass
+> @tag #31
+- Bright Maw Pass
+> @tag #32
+- Emory Avenue
+> @tag #33
+- South Vice-Dale County Overpass
+> @tag #34
+- Catalan Key West
+> @tag #35
+- Tequesta Bridge
+> @tag #36
+- Downtown Southeast
+> @tag #37
+- Downtown Southwest
+> @tag #38
+- Port VC Bridge
+> @tag #39
+- Gloriana Key North
+> @tag #40
+- Catalan Key East
+> @tag #41
+- Gloriana Key West
+> @tag #42
+- Catalan Key South
+> @tag #43
+- Waxman Island East
+> @tag #44
+- Starfish Island
+> @tag #45
+- Macalister Causeway
+> @tag #46
+- Rivo Bridge
+> @tag #47
+- Casanova Island Bridge
+> @tag #48
+- Ajax Gym/Lawton Theater
+> @tag #49
+- Vineyard Drive West
+> @tag #50
+- Oleander Boulevard
+> @tag #51
+- Washington Beach Footbridge
+> @tag #52
+- Bonita Court Footbridge
+> @tag #53
+- Vineyard Drive East
+> @tag #54
+- Mariposa Avenue
+> @tag #55
+- Washington Beach West
+> @tag #56
+- Oleander Bridge
+> @tag #57
+- Atlantic Avenue
+> @tag #58
+- Flamingo Parkway South
+> @tag #59
+- Flamingo Parkway North
+> @tag #60
+- Tidal Avenue
+> @tag #61
+- Delamore Bridge
+> @tag #62
+- Atlantic Causeway
+> @tag #63
+- Catalan Boulevard
+> @tag #64
+- Del Rio Boulevard
+> @tag #65
+- S-17 Canal Drawbridge Central
+> @tag #66
+- S-17 Canal Drawbridge South
+> @tag #67
+### Condado de Leonard (32)
+- S-17 Canal Drawbridge North
+> @tag #1
+- Belville Canal East
+> @tag #2
+- Caledonia Boulevard
+> @tag #3
+- Belville Town Overpass
+> @tag #4
+- Belville East Overpass
+> @tag #5
+- Belville East Railroad
+> @tag #6
+- Belville North Railroad
+> @tag #7
+- Tybee Channel Mouth East
+> @tag #8
+- Tybee Channel South
+> @tag #9
+- Evergreen Mall Bridge
+> @tag #10
+- Tybee Channel Railroad South
+> @tag #11
+- West Mall Drive
+> @tag #12
+- Tybee Channel Central
+> @tag #13
+- Waning Sands Central
+> @tag #14
+- Leith River South
+> @tag #15
+- Leith River Central
+> @tag #16
+- Leith River North
+> @tag #17
+- Waning Sands Overpass
+> @tag #18
+- Waning Sands Railroad
+> @tag #19
+- Richard Barebone Overpass West
+> @tag #20
+- Richard Barebone Overpass East
+> @tag #21
+- North Leonard County Overpass
+> @tag #22
+- North Leonard County Railway
+> @tag #23
+- Tybee Channel North
+> @tag #24
+- Tybee Channel Railroad North
+> @tag #25
+- Belville Canal North
+> @tag #26
+- Belville Canal Railroad
+> @tag #27
+- Belville Canal South
+> @tag #28
+- County Route 62
+> @tag #29
+- Ambrosia East Railroad South
+> @tag #30
+- South Leonard County Railroad North
+> @tag #31
+- South Leonard County Railroad South
+> @tag #32
+### Condado de Kelly (51)
+- North Leonard County Overpass North
+> @tag #1
+- Kalaga River
+> @tag #2
+- Kalaga River Railroad
+> @tag #3
+- Kalaga River Mouth
+> @tag #4
+- North Kelly County Overpass East
+> @tag #5
+- Saputka River Mouth
+> @tag #6
+- North Frogswater Railroad
+> @tag #7
+- Saputka River Railroad East
+> @tag #8
+- North Kelly County Overpass West
+> @tag #9
+- Allied Crystal Pipeline
+> @tag #10
+- Ambrosia East Railroad North
+> @tag #11
+- Kelly River Railroad West
+> @tag #12
+- Kelly River Railroad East
+> @tag #13
+- Leonida Canal North
+> @tag #14
+- Leonida Canal
+> @tag #15
+- Leonida Canal South
+> @tag #16
+- Leonida Canal Railroad
+> @tag #17
+- Buckskin Swamp Southeast
+> @tag #18
+- Buckskin Swamp Southwest
+> @tag #19
+- Buckskin Swamp Channels
+> @tag #20
+- North Gellhorn Overpass
+> @tag #21
+- Kelly River South
+> @tag #22
+- Graffiti Bridge
+> @tag #23
+- Kelly River North
+> @tag #24
+- Saputka River Railroad
+> @tag #25
+- Saputka River East
+> @tag #26
+- Providence Canyon Railroad
+> @tag #27
+- Draper Island East
+> @tag #28
+- Saputka River
+> @tag #29
+- Saputka River West
+> @tag #30
+- Saputka River Railroad West
+> @tag #31
+- Saputka River Railroad North
+> @tag #32
+- Draper Island Bridge
+> @tag #33
+- Draper Island South
+> @tag #34
+- Gowing Railroad Bridge
+> @tag #35
+- Raceway Overpass East
+> @tag #36
+- Gellhorn International Raceway
+> @tag #37
+- Raceway Paddock Bridge
+> @tag #38
+- Raceway Parking
+> @tag #39
+- Gellhorn Rally X
+> @tag #40
+- Raceway Stands
+> @tag #41
+- Xero Billboard
+> @tag #42
+- Chepalle Billboard
+> @tag #43
+- South Kelly County Overpass
+> @tag #44
+- Raceway Overpass South
+> @tag #45
+- Raceway Overpass Central
+> @tag #46
+- Raceway Overpass North
+> @tag #47
+- Muspachee River West
+> @tag #48
+- Terrapin Road
+> @tag #49
+- Emerald Bridge
+> @tag #50
+- Capri Bay Railroad
+> @tag #51
+### Condado de Lummox (17)
+- West Kalaga Overpass West
+> @tag #1
+- West Kalaga Overpass South
+> @tag #2
+- West Kalaga Overpass North
+> @tag #3
+- West Moreau Railroad South
+> @tag #4
+- West Moreau Railroad North
+> @tag #5
+- West Moreau Overpass
+> @tag #6
+- Macalister Gold Mine
+> @tag #7
+- Kalaga Reservoir
+> @tag #8
+- South Kalaga Overpass
+> @tag #9
+- Kalaga River South
+> @tag #10
+- North Kalaga Bridge
+> @tag #11
+- Macalister River Central
+> @tag #12
+- Macalister River North
+> @tag #13
+- Interstate 297 Overpass
+> @tag #14
+- East Lummox County Overpass
+> @tag #15
+- Tallaloko River
+> @tag #16
+- Millport Overpass
+> @tag #17
+## Knife Flights (40)
+> Voe entre prédios.
+### Vice City (31)
+- Peacock Bay Luxury Condominiums South
+> @tag #1
+- Peacock Bay Luxury Condominiums North
+> @tag #2
+- The Fitz-Gerald
+> @tag #3
+- The Fitz-Gerald North
+> @tag #4
+- Peacock Bay Luxury Condominiums East
+> @tag #5
+- The Fitz-Gerald South
+> @tag #6
+- Grand Majestic Aparthotel
+> @tag #7
+- One Stracathro Tower
+> @tag #8
+- Dock of the Bay Condominiums
+> @tag #9
+- Neo Paloma Apartments
+> @tag #10
+- Tequesta on the Water Apartments
+> @tag #11
+- Aurium Condominiums
+> @tag #12
+- Tequesta Tides Hotel & Spa South
+> @tag #13
+- Tequesta Tides Hotel & Spa North
+> @tag #14
+- Moon
+> @tag #15
+- Rico Huxley Hotels
+> @tag #16
+- The Clarissa Hotel East
+> @tag #17
+- The Clarissa Hotel North
+> @tag #18
+- PJ Butlin Baron
+> @tag #19
+- BAM1 Condominiums
+> @tag #20
+- Shorefront HQ
+> @tag #21
+- The Clarissa Hotel South
+> @tag #22
+- LNB HQ
+> @tag #23
+- Leonida Point Apartments
+> @tag #24
+- Arcadia Towers Apartments
+> @tag #25
+- Nauticus Condominiums
+> @tag #26
+- Derwent Towers
+> @tag #27
+- Flora Hotel
+> @tag #28
+- Aida Towers
+> @tag #29
+- Archipelago Apartments
+> @tag #30
+- Tidemark
+> @tag #31
+### Vice Beach (9)
+- Positano Towers
+> @tag #32
+- Harrison Harbor
+> @tag #33
+- The Amalfi
+> @tag #34
+- Lampedusa
+> @tag #35
+- The Zaffre
+> @tag #36
+- Jia Luxury Condos
+> @tag #37
+- The Wash Haus
+> @tag #38
+- Maison Estaque
+> @tag #39
+- Brandy Carmine
+> @tag #40
+## Base Jumps (25)
+> Salto de paraquedas de prédios.
+### Condado de Vice-Dale (22)
+- Bluegrass Antenna Mast Base Jump
+> @tag #1
+- Eternity Apartments Base Jump
+> @tag #2
+- The Borough Condominiums Base Jump
+> @tag #3
+- Sahara Tower Base Jump
+> @tag #4
+- Fenestra Plaza Base Jump
+> @tag #5
+- Tequesta Tides Hotel & Spa South Base Jump
+> @tag #6
+- Tequesta Tides Hotel & Spa West Base Jump
+> @tag #7
+- Tequesta Tides Hotel & Spa North Base Jump
+> @tag #8
+- Rico Huxley Hotels Base Jump
+> @tag #9
+- Pike Financial Center Base Jump
+> @tag #10
+- Heath Bank Base Jump
+> @tag #11
+- Valdemar on the River Base Jump
+> @tag #12
+- Vice Civic Center Base Jump
+> @tag #13
+- Arcadia Towers South Base Jump
+> @tag #14
+- Arcadia Towers East Base Jump
+> @tag #15
+- Maven Residences Base Jump
+> @tag #16
+- The Sumerian Base Jump
+> @tag #17
+- One Stracathro Tower Base Jump
+> @tag #18
+- Archipelago Apartments North Base Jump
+> @tag #19
+- High Life Hotel Base Jump
+> @tag #20
+- La Villette Base Jump
+> @tag #21
+- Crimson Palms Base Jump
+> @tag #22
+### Condado de Kelly (1)
+- Providence Canyon Antenna Mast Base Jump
+> @tag #23
+### Condado de Lummox (2)
+- Mount Kalaga Base Jump
+> @tag #24
+- Kalaga Outcrop Base Jump
+> @tag #25
+# Cestas de basquete – 90 de 100
+> Em cada cesta há uma bola: jogue na cesta. 90 cestas DIFERENTES (acertar 90 na mesma não conta). Mapa > Exploração (lupa) > Points of Interest > Basketball Hoops.
+## Condado de Mariana (18)
+- Cesta #1
+> @ico 🏀
+> @tag #1
+> At the edge of the driveway in front of a small blue beach house.
+- Cesta #2
+> @ico 🏀
+> @tag #2
+> At the edge of the driveway, in front of a small yellow beach house.
+- Cesta #3
+> @ico 🏀
+> @tag #3
+> In a back courtyard, the hoop is in the corner next to a gap in the fence.
+- Cesta #4
+> @ico 🏀
+> @tag #4
+> Behind a resort next to a swimming pool.
+- Cesta #5
+> @ico 🏀
+> @tag #5
+> At a house.
+- Cesta #6
+> @ico 🏀
+> @tag #6
+> On a basketball court near the beach.
+- Cesta #7
+> @ico 🏀
+> @tag #7
+> Above a garage door at the last house on the corner of the street.
+- Cesta #8
+> @ico 🏀
+> @tag #8
+> At Jason’s house, the hoop is located at the bottom of the stairs.
+- Cesta #9
+> @ico 🏀
+> @tag #9
+> The hoop is above the garage door at the end of the driveway.
+- Cesta #10
+> @ico 🏀
+> @tag #10
+> At the end of the driveway next to a garage.
+- Cesta #11
+> @ico 🏀
+> @tag #11
+> Off the main road before crossing the bridge.
+- Cesta #12
+> @ico 🏀
+> @tag #12
+> The building with a vehicle and trailer parked up next to it is the hoop mounted above a white garage door.
+- Cesta #13
+> @ico 🏀
+> @tag #13
+> Above a garage door.
+- Cesta #14
+> @ico 🏀
+> @tag #14
+> Head down a small dirt track and on the first left pillar of a small shack, the hoop is fixed to the pillar.
+- Cesta #15
+> @ico 🏀
+> @tag #15
+> Next to the Jackal’s Track and Football Field and a white pickup truck, is the basketball hoop
+- Cesta #16
+> @ico 🏀
+> @tag #16
+> On a driveway, next to a garage.
+- Cesta #17
+> @ico 🏀
+> @tag #17
+> In front of a yellow house and garage with a door open, the hoop is to the right of the garage.
+- Cesta #18
+> @ico 🏀
+> @tag #18
+> At the end of the drive to the left of a garage with a white door, the hoop is next to some tall trees.
+## Condado de Vice-Dale (49)
+- Cesta #19
+> @ico 🏀
+> @tag #19
+> In a courtyard in Hamlet.
+- Cesta #20
+> @ico 🏀
+> @tag #20
+> Inside Hamlet Prison, in the east courtyard. Can fly in with a helicopter.
+- Cesta #21
+> @ico 🏀
+> @tag #21
+> Inside Hamlet Prison, in the east courtyard. Can fly in with a helicopter.
+- Cesta #22
+> @ico 🏀
+> @tag #22
+> Inside Hamlet Prison, in the west courtyard. Can fly in with a helicopter.
+- Cesta #23
+> @ico 🏀
+> @tag #23
+> Inside Hamlet Prison, in the west courtyard. Can fly in with a helicopter.
+- Cesta #24
+> @ico 🏀
+> @tag #24
+> In between two brown garage doors next to the large mansion.
+- Cesta #25
+> @ico 🏀
+> @tag #25
+> The hoop is in a basketball court in the grounds of a mansion.
+- Cesta #26
+> @ico 🏀
+> @tag #26
+> Head to the far right of the mansion’s driveway where the hoop can be located.
+- Cesta #27
+> @ico 🏀
+> @tag #27
+> Up against a heavily graffitied wall, the hoop is in the courtyard at the back.
+- Cesta #28
+> @ico 🏀
+> @tag #28
+> Inside an enemy hideout, the hoop is attached to metal pillar supporting an open car garage.
+- Cesta #29
+> @ico 🏀
+> @tag #29
+> On the wall of the City of Vice Fire Station, the hoop is fixed there.
+- Cesta #30
+> @ico 🏀
+> @tag #30
+> The hoop is in the courtyard in front of some metal gates and fencing.
+- Cesta #31
+> @ico 🏀
+> @tag #31
+> At the far end of the yellow building, the hoop is next to a kayak.
+- Cesta #32
+> @ico 🏀
+> @tag #32
+> Outside the Vice-Dale County Fire Rescue Station, the hoop is mounted in between the two garage doors next to a fire truck.
+- Cesta #33
+> @ico 🏀
+> @tag #33
+> The hoop is on a basketball court on the northeastern side.
+- Cesta #34
+> @ico 🏀
+> @tag #34
+> The hoop is on a basketball court on the northeastern side.
+- Cesta #35 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #35
+> 4 hoops are found here in this location under the highway above. All four are on the two courts, one at either end.
+- Cesta #36 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #36
+> 4 hoops are found here in this location under the highway above. All four are on the two courts, one at either end.
+- Cesta #37 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #37
+> 4 hoops are found here in this location under the highway above. All four are on the two courts, one at either end.
+- Cesta #38 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #38
+> 4 hoops are found here in this location under the highway above. All four are on the two courts, one at either end.
+- Cesta #39
+> @ico 🏀
+> @tag #39
+> To the left of a small blue house at the end of the driveway.
+- Cesta #40
+> @ico 🏀
+> @tag #40
+> Outside a yellow house, down the driveway at the end is the hoop.
+- Cesta #41
+> @ico 🏀
+> @tag #41
+> Next to a small blue house, the hoop can be found on the corner of the driveway.
+- Cesta #42
+> @ico 🏀
+> @tag #42
+> At the Bare With Me Gentleman’s Club, head up the stairs in the car park, enter through the open doorway and at the far end, the hoop is in the corner.
+- Cesta #43
+> @ico 🏀
+> @tag #43
+> Head into the courtyard from the road.
+- Cesta #44 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #44
+> 4 hoops are found here in this location under the highway above. All four are on the two courts, one at either end.
+- Cesta #45 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #45
+> 4 hoops are found here in this location under the highway above. All four are on the two courts, one at either end.
+- Cesta #46 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #46
+> 4 hoops are found here in this location under the highway above. All four are on the two courts, one at either end.
+- Cesta #47 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #47
+> 4 hoops are found here in this location under the highway above. All four are on the two courts, one at either end.
+- Cesta #48
+> @ico 🏀
+> @tag #48
+> The hoop is on a post in the parking area of an apartment on a small patch of grass.
+- Cesta #49
+> @ico 🏀
+> @tag #49
+> The hoop is on a post next to a lawnmower, a small green and white gazebo in a backyard in front of a green house.
+- Cesta #50
+> @ico 🏀
+> @tag #50
+> Inside a courtyard of an apartment area, the basketball hoop is located in the area near a picnic table.
+- Cesta #51
+> @ico 🏀
+> @tag #51
+> Inside the Eris Store, the hoop is in the middle of the small court area surrounded by red uplighters.
+- Cesta #52
+> @ico 🏀
+> @tag #52
+> Outside a stone coloured villa.
+- Cesta #53
+> @ico 🏀
+> @tag #53
+> Near a garage on a paved brick driveway.
+- Cesta #54
+> @ico 🏀
+> @tag #54
+> Head into the mansion grounds, turn right at the large hedgerows and inside there is a small basketball court.
+- Cesta #55 (1 de 3 no mesmo local)
+> @ico 🏀
+> @tag #55
+> 3 hoops are found here in this location. All three are on the two courts. At the large stairwell at the side of the building, head up the basketball courts on the roof. Alternatively, if you have a helicopter, you can land on the roof.
+- Cesta #56 (1 de 3 no mesmo local)
+> @ico 🏀
+> @tag #56
+> 3 hoops are found here in this location. All three are on the two courts. At the large stairwell at the side of the building, head up the basketball courts on the roof. Alternatively, if you have a helicopter, you can land on the roof.
+- Cesta #57 (1 de 3 no mesmo local)
+> @ico 🏀
+> @tag #57
+> 3 hoops are found here in this location. All three are on the two courts. At the large stairwell at the side of the building, head up the basketball courts on the roof. Alternatively, if you have a helicopter, you can land on the roof.
+- Cesta #58
+> @ico 🏀
+> @tag #58
+> In the park at Ocean Beach under a big tree.
+- Cesta #59
+> @ico 🏀
+> @tag #59
+> At the end of the road, in a small area, the hoop is at the end of the walkway across from the welfare facilities.
+- Cesta #60 (1 de 2 no mesmo local)
+> @ico 🏀
+> @tag #60
+> 2 hoops are found here in this location on the roof of a large building at Washington Beach. The hoops are at either end of the basketball court. For access use a helicopter.
+- Cesta #61 (1 de 2 no mesmo local)
+> @ico 🏀
+> @tag #61
+> 2 hoops are found here in this location on the roof of a large building at Washington Beach. The hoops are at either end of the basketball court. For access use a helicopter.
+- Cesta #62
+> @ico 🏀
+> @tag #62
+> In the backyard of a villa, the basketball hoop is located next to the side of the garage.
+- Cesta #63
+> @ico 🏀
+> @tag #63
+> In the backyard of a villa, the basketball hoop is located above the large brown garage door.
+- Cesta #64
+> @ico 🏀
+> @tag #64
+> In the backyard of a villa, the basketball hoop is located in the corner of the driveway.
+- Cesta #65 (1 de 2 no mesmo local)
+> @ico 🏀
+> @tag #65
+> 2 hoops are located here on a basketball court (one at either end). The hoops are on the court in the front garden of the mansion.
+- Cesta #66 (1 de 2 no mesmo local)
+> @ico 🏀
+> @tag #66
+> 2 hoops are located here on a basketball court (one at either end). The hoops are on the court in the front garden of the mansion.
+- Cesta #67
+> @ico 🏀
+> @tag #67
+> On the side of the driveway at the front of the mansion.
+## Condado de Leonard (14)
+- Cesta #68
+> @ico 🏀
+> @tag #68
+> The hoop is outside a blue and white house, adjacent to the large garage.
+- Cesta #69
+> @ico 🏀
+> @tag #69
+> Above the garage door of the light blue house, the hoop can be found hanging here.
+- Cesta #70 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #70
+> 4 hoops are found here in this location in a park with a small lake. All four are on the two courts, one at either end.
+- Cesta #71 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #71
+> 4 hoops are found here in this location in a park with a small lake. All four are on the two courts, one at either end.
+- Cesta #72 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #72
+> 4 hoops are found here in this location in a park with a small lake. All four are on the two courts, one at either end.
+- Cesta #73 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #73
+> 4 hoops are found here in this location in a park with a small lake. All four are on the two courts, one at either end.
+- Cesta #74
+> @ico 🏀
+> @tag #74
+> On a basketball court in front of a pink gated villa, next to a driveway.
+- Cesta #75
+> @ico 🏀
+> @tag #75
+> In the courtyard outside a yellow villa, across from the garage.
+- Cesta #76
+> @ico 🏀
+> @tag #76
+> Outside a white house on the driveway.
+- Cesta #77
+> @ico 🏀
+> @tag #77
+> On the edge of a driveway, the basketball hoop is located there, outside the white villa with arched openings.
+- Cesta #78
+> @ico 🏀
+> @tag #78
+> Outside the basketball shop Baller World to the right of the entrance is the hanging hoop.
+- Cesta #79
+> @ico 🏀
+> @tag #79
+> The basketball hoop is situated in between two brick-paved driveways at the end of the road, next to a large potted plant.
+- Cesta #80
+> @ico 🏀
+> @tag #80
+> Situated on the driveway of the white house, the basketball hoop can be found at the end.
+- Cesta #81
+> @ico 🏀
+> @tag #81
+> Next to a golf caddy in front of a mansion.
+## Condado de Kelly (14)
+- Cesta #82
+> @ico 🏀
+> @tag #82
+> To the right of the house at the end of the road, outside the large white garage door.
+- Cesta #83
+> @ico 🏀
+> @tag #83
+> Mounted on a backboard above a large white garage door with an American flag above.
+- Cesta #84 (1 de 2 no mesmo local)
+> @ico 🏀
+> @tag #84
+> 2 hoops are located here on a basketball court (one at either end).
+- Cesta #85 (1 de 2 no mesmo local)
+> @ico 🏀
+> @tag #85
+> 2 hoops are located here on a basketball court (one at either end).
+- Cesta #86
+> @ico 🏀
+> @tag #86
+> Outside a two-story house, on the driveway.
+- Cesta #87
+> @ico 🏀
+> @tag #87
+> Down the side of the house on the driveway is the basketball hoop.
+- Cesta #88
+> @ico 🏀
+> @tag #88
+> At the Airfield, outside the Avery Allen & Co. Aviation Services, next to a large door.
+- Cesta #89 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #89
+> 4 hoops are found here in this location on two basketball courts.
+- Cesta #90 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #90
+> 4 hoops are found here in this location on two basketball courts.
+- Cesta #91 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #91
+> 4 hoops are found here in this location on two basketball courts.
+- Cesta #92 (1 de 4 no mesmo local)
+> @ico 🏀
+> @tag #92
+> 4 hoops are found here in this location on two basketball courts.
+- Cesta #93
+> @ico 🏀
+> @tag #93
+> Outside a motor home on a rough terrain, the hoop can be found hanging on a dedicated post.
+- Cesta #94
+> @ico 🏀
+> @tag #94
+> In the south of Port Gellhorn.
+- Cesta #95
+> @ico 🏀
+> @tag #95
+> In the yard of Leonida State Prison.
+## Condado de Lummox (5)
+- Cesta #96
+> @ico 🏀
+> @tag #96
+> In the yard of a greenhouse. It is in the far corner across from where the garage is.
+- Cesta #97
+> @ico 🏀
+> @tag #97
+> In a garden that is full of various dogs. The hoop is at the front of the house.
+- Cesta #98
+> @ico 🏀
+> @tag #98
+> Enter the boatyard and mounted on the wall of a white building in the far corner behind a white truck you will find the basketball hoop.
+- Cesta #99
+> @ico 🏀
+> @tag #99
+> The hoop is inside a red shed, which can be found at the side of the road. It is mounted on the wall to the left as you enter.
+- Cesta #100
+> @ico 🏀
+> @tag #100
+> The basketball hoop is fixed to the wall of a sawmill building.
+# Meditação – 15 de 18 (troféu: todos os pontos)
+> 10 pontos; com Jason e Lucia juntos cada ponto conta +2. O ponto 1 (casa do Jason, Cap. 1) é perdível mas NÃO é necessário.
+- Jason’s House Meditation
+> @ico 🧘
+> @tag #1
+> @tag meditações 1
+> @tag perdível (só no Cap. 1; não conta p/ troféu)
+> At some point during Chapter 1, Lucia will talk about meditating and walks out to the balcony. For me this happened in the morning after Chapter 1 – Main Mission: Down to Earth (Meet Brian), but the timing might vary. After talking to Lucia in the kitchen in the morning, she will say “You know what I’m gonna do? Meditate.” She then goes to the balcony where the training equipment is. Follow her and you’ll get an optional quest popup in the top right corner (black background with pink door icon). Talk to Lucia on the balcony by looking at her with / and choose “Accept”. Then she shows you how to meditate.
+> While it does increase the counter by +1, it has been confirmed it’s NOT needed for Positive Mental Attitude (meditate at every spot across Leonida). The trophy specifically refers to meditation spots, and this one isn’t marked as a spot like the rest, so doesn’t count toward the trophy. For the 100% Checklist you only need 15 of 18 Meditations so it doesn’t matter for that either.
+> If you skip the meditation in Chapter 1, you will get an alternate spot “Learn to Meditate Together” automatically marked at some point during/after Chapter 2, after you can play as both Lucia + Jason. This only appears if you skipped the Chapter 1 meditation. Then you do this extra spot to unlock the other meditation spots.
+- Smooth Sand Meditation
+> @ico 🧘
+> @tag #2
+> @tag meditações 2-3
+> Location: Mariana County – on a small sandbar off the west coast of Capri.
+- Swamp Meditation
+> @ico 🧘
+> @tag #3
+> @tag meditações 4-5
+> Location: Kelly County > Buckskin Swamp – on a wooden dock by a lookout tower in the middle of Buckskin Swamp.
+- Worn Stone Meditation
+> @ico 🧘
+> @tag #4
+> @tag meditações 6-7
+> Location: Kelly County – by the bank of the Emerald River at Camp Moonflower.
+- Red Rocks Meditation
+> @ico 🧘
+> @tag #5
+> @tag meditações 8-9
+> Location: Kelly County – near where some train tracks cross the highway in Manifest Canyon.
+- Water Wheel Meditation
+> @ico 🧘
+> @tag #6
+> @tag meditações 10-11
+> Location: Lummox County – near a waterwheel at a ruined paper mill along a river in south Moreau.
+- Jutting Cliff Meditation
+> @ico 🧘
+> @tag #7
+> @tag meditações 12-13
+> Location: Lummox County – by a tower overlooking a mine in Mount Kalaga National Park.
+- Waterfall Meditation
+> @ico 🧘
+> @tag #8
+> @tag meditações 14-15
+> Location: Lummox County – northwest of Tallaloko overlooking a waterfall on a river flowing east.
+- Seaside Meditation
+> @ico 🧘
+> @tag #9
+> @tag meditações 16-17
+> Location: Leonard County – on a rocky outcrop on the beach to the east of Waning Sands.
+- Ascent Mountain
+> @ico 🧘
+> @tag #10
+> @tag meditações 18
+> Location: Lummox County – the final meditation spot gets marked on the map after completing all other meditations. It’s not available before then. Shortly after completing all other meditations you get a status notification popup that a new purple icon has been added to your map. It’s at the peak of Mount Kalaga in the stone circle.
+# Scans WAiNK – 100 de 108
+> Segure ↑ + R1 a pé perto do local. Qualquer combinação de 100.
+## Landmarks (31)
+- Old Goliath
+> @ico 📷
+> @tag #1
+> Kelly County > Ambrosia
+- Vice City Sign
+> @ico 📷
+> @tag #2
+> West Vice-Dale County > Three Toe Lake
+- Bonanza Giant
+> @ico 📷
+> @tag #3
+> Lummox County > Bonanza
+- Bobcat Key Experimental Home
+> @ico 📷
+> @tag #4
+> Mariana County > Bobcat Key
+- Lawton Co. Paper Mill
+> @ico 📷
+> @tag #5
+> Lummox County > Moreau
+- Farmer Scrumpy’s Apple Orchard
+> @ico 📷
+> @tag #6
+> Kelly County > Manifest Canyon
+- IAA’s Friends of Freedom
+> @ico 📷
+> @tag #7
+> Vice City > Downtown
+- Unidentified Building
+> @ico 📷
+> @tag #8
+> Leonard County > Little Hardin Island
+- Thicc Herbie
+> @ico 📷
+> @tag #9
+> Mariana County > Abismo Key
+- Riquezas Keys Radome
+> @ico 📷
+> @tag #10
+> Mariana County > Riquezas Keys
+- Gellhorn Fun Fair
+> @ico 📷
+> @tag #11
+> Kelly County > Port Gellhorn
+- Downtown Periscope
+> @ico 📷
+> @tag #12
+> Vice City > Downtown
+- St. Lucia Lighthouse
+> @ico 📷
+> @tag #13
+> Leonard County > Little Hardin Island
+- Sky Ride
+> @ico 📷
+> @tag #14
+> South Kelly County > Emerald Springs
+- Pelican Valley Observation Tower
+> @ico 📷
+> @tag #15
+> Mariana County > Grassrivers
+- Outlaw’s Cabin
+> @ico 📷
+> @tag #16
+> Lummox County > Moreau
+- Belpoint Lighthouse
+> @ico 📷
+> @tag #17
+> Mariana County > Belpoint
+- Kalaga Lookout
+> @ico 📷
+> @tag #18
+> Lummox County > Mount Kalaga Nation Park
+- Grayson Cairns
+> @ico 📷
+> @tag #19
+> Lummox County > Mount Kalaga National Park
+- Hoffman Observatory
+> @ico 📷
+> @tag #20
+> Lummox County > North Kelly County
+- Dock Ring
+> @ico 📷
+> @tag #21
+> Vice City > Downtown
+- Grayson Assembly
+> @ico 📷
+> @tag #22
+> Lummox County > Grayson
+- Wild Hog Point Radar Base
+> @ico 📷
+> @tag #23
+> Port Gellhorn > Wild Hog Point
+- Howe Dairy Farm’s Big Udder
+> @ico 📷
+> @tag #24
+> Kelly County > Emerald Springs
+- Badger R&D Tower
+> @ico 📷
+> @tag #25
+> Mariana County > Key Lento
+- Aqua Stadium
+> @ico 📷
+> @tag #26
+> Vice-Dale County > Gloriana Key
+- Tucker’s Citrus Farms Water Tower
+> @ico 📷
+> @tag #27
+> South Kelly County > Emerald Springs
+- Sahara Arena
+> @ico 📷
+> @tag #28
+> Vice City > Downtown
+- Fleeca Field
+> @ico 📷
+> @tag #29
+> Vice City > Rock Rudge
+- Tallaloko Amphitheater
+> @ico 📷
+> @tag #30
+> East Lumox County > Lake Tallaloko
+- Courtland Park Stadium
+> @ico 📷
+> @tag #31
+> Vice-Dale County > Catalan Key
+## Curiosities (35)
+- Hovercraft Crash
+> @ico 📷
+> @tag #1
+> Kelly County > Sandbars
+- Wreck of the Meerwunder
+> @ico 📷
+> @tag #2
+> Lummox County > Featherstone Islands
+- Anti Sugar Residence
+> @ico 📷
+> @tag #3
+> Kelly County > Ambrosia
+- Derelict Spy Vessel
+> @ico 📷
+> @tag #4
+> Mariana County > Permit Keys
+- Camp Moonflower
+> @ico 📷
+> @tag #5
+> South Kelly County > Emerald River
+- Dead Sharks
+> @ico 📷
+> @tag #6
+> Mariana County > Wetman Bay
+- Fossilized Prints
+> @ico 📷
+> @tag #7
+> Lummox County > Moreau
+- Beach Party Site
+> @ico 📷
+> @tag #8
+> Mariana County > Permit Keys
+- Fairy Lane
+> @ico 📷
+> @tag #9
+> Lummox County > South West Lummox County
+- Mermaid Display
+> @ico 📷
+> @tag #10
+> Vice-Dale County > Catalan Key
+- Imperial Spanish Ruins
+> @ico 📷
+> @tag #11
+> Lummox County > Moreau
+- Intriguing Substance
+> @ico 📷
+> @tag #12
+> East Lumox County > Lake Tallaloko
+- Halloween House
+> @ico 📷
+> @tag #13
+> Mariana County > Capri
+- Christmas House
+> @ico 📷
+> @tag #14
+> Mariana County > Key Lento
+- Dino Golf
+> @ico 📷
+> @tag #15
+> Kelly County > Frogswater
+- Noflusher Homestead
+> @ico 📷
+> @tag #16
+> Mariana County > Wetman Bay
+- Deserted Home
+> @ico 📷
+> @tag #17
+> South Kelly County > Emerald River
+- Lovers Lookout
+> @ico 📷
+> @tag #18
+> Lummox County > Mount Kalaga National Park
+- Pet Cemetery
+> @ico 📷
+> @tag #19
+> Lummox County > Grayson
+- Desert Island Piano
+> @ico 📷
+> @tag #20
+> Mariana County > Shoeless Keys
+- Promotional Sand Vehicles
+> @ico 📷
+> @tag #21
+> Vice Beach > Ocean Beach
+- Belville Topiary
+> @ico 📷
+> @tag #22
+> South Leonard County > Belville
+- Abismo Key Carcass
+> @ico 📷
+> @tag #23
+> Mariana County > Abismo Key
+- Wetman Bay Carcass
+> @ico 📷
+> @tag #24
+> Mariana County > Wetman Bay
+- Goose Key Carcass
+> @ico 📷
+> @tag #25
+> Mariana County > Mile Zero Air Station
+- C0-B8 Engine
+> @ico 📷
+> @tag #26
+> Lummox County > Mac Alister Gold Mine
+- C0-B8 Debris
+> @ico 📷
+> @tag #27
+> Lummox County > Featherstone Islands
+- C0-B8 Fairing
+> @ico 📷
+> @tag #28
+> Lummox County > Featherstone Islands
+- Big Entrance
+> @ico 📷
+> @tag #29
+> Vice Beach > Dalton Island
+- Fingerpost
+> @ico 📷
+> @tag #30
+> Mariana County > Permit Keys
+- Spaceship House
+> @ico 📷
+> @tag #31
+> Kelly County > Ambrosia
+- Vibrant Pond
+> @ico 📷
+> @tag #32
+> Mariana County > Cottonmouth Lake
+- Unidentified Animal Pen (UAP)
+> @ico 📷
+> @tag #33
+> Mariana County > Watson Bay
+- Selkie Hole
+> @ico 📷
+> @tag #34
+> South Kelly County > Emerald Springs
+- Plunge Masters Deep Sea Chalet
+> @ico 📷
+> @tag #35
+> Mariana County > Key Lento
+## Sculptures (23)
+- Leonida Snow
+> @ico 📷
+> @tag #1
+> Vice City > Downtown
+- Gimme All Your Oil
+> @ico 📷
+> @tag #2
+> Vice City > Decor District
+- Flam Gummies
+> @ico 📷
+> @tag #3
+> Vice City > Panos Plaza
+- Grassrivers Visitor Center Statue
+> @ico 📷
+> @tag #4
+> Mariana County > Shoeless Keys
+- Junkyard T-Rex
+> @ico 📷
+> @tag #5
+> Lummox County > Tallaloko
+- Fatal Incursion Plaque
+> @ico 📷
+> @tag #6
+> Mariana County > Key Lento
+- Triangler Sculpture
+> @ico 📷
+> @tag #7
+> Mariana County > Corsair Key
+- Chariot to Valhalla
+> @ico 📷
+> @tag #8
+> Lummox County > South West Lummox County
+- Monument of Leonida
+> @ico 📷
+> @tag #9
+> Kelly County > Port Gellhorn
+- Mother Rushwood
+> @ico 📷
+> @tag #10
+> Lumox County > Millport
+- Large Lure
+> @ico 📷
+> @tag #11
+> Vice Beach > Ocean Beach
+- Catalan Blvd Garden
+> @ico 📷
+> @tag #12
+> Vice City > Bayside
+- Colossus
+> @ico 📷
+> @tag #13
+> Vice City > Peacock Bay
+- Blanco Memorial
+> @ico 📷
+> @tag #14
+> Vice Beach > Salton Memorial Island
+- Buckskin Swamp Totem
+> @ico 📷
+> @tag #15
+> South Kelly County > Buckskin Swamp
+- Pixel Fountain
+> @ico 📷
+> @tag #16
+> Vice City > Tequesta
+- Thrillbilly Mascot
+> @ico 📷
+> @tag #17
+> Kelly County > Frogswater
+- The Grand Turkey of Capri
+> @ico 📷
+> @tag #18
+> Mariana County > Capri
+- Neptune Rises
+> @ico 📷
+> @tag #19
+> Vice Beach > Washington Beach
+- Vice Museum of Art Sculpture
+> @ico 📷
+> @tag #20
+> Vice Beach > Washington Beach
+- The Wonder Whale
+> @ico 📷
+> @tag #21
+> Mariana County > Key Lento
+- Princes Robot Bubblegum Statue
+> @ico 📷
+> @tag #22
+> Vice Beach > Washington Beach
+- Monument of Leonidan Supremacy
+> @ico 📷
+> @tag #23
+> Kelly County > Manifest Canyon
+## Peewees Billboards (4)
+> Depois dos 4: fale com o gerente do Peewees em Belville e ganhe o boné e a camiseta Mr Enigma x Peewees (para os dois personagens).
+- Mariana County Billboard
+> @ico 📷
+> @tag #1
+> Mariana County > Grassrivers/North Mariana County – East of Richardson Hunting Supplies gun store in Grassrivers, scan the west side of the billboard that is between the highway lanes right on the border of Grassrivers and North Mariana County.
+- Vice-Dale Billboard
+> @ico 📷
+> @tag #2
+> Vice City > Balsero – Northwest of Ron Stop’n’Snack – Balsero, scan the west side of the billboard on the south of the highway ramp.
+- Leonard County Billboard
+> @ico 📷
+> @tag #3
+> Leonard County > Waning Sands – On the eastern shore of Lake Leonida, near the intersection on the northwest corner of Mount Hailes Club, scan the north side of the billboard on the east side of the highway.
+- Lummox County Billboard
+> @ico 📷
+> @tag #4
+> Lummox County > Mount Kalaga National Park – Southeast of the town of Grayson along the highway, scan the north side of the billboard on the west side of the highway.
+## No Flusher Tags (15)
+> Escaneie as marcações de utilidade com o nome No Flusher. O site de origem não lista os locais.
+- No Flusher Tag #1
+> @ico 📷
+> @tag #1
+- No Flusher Tag #2
+> @ico 📷
+> @tag #2
+- No Flusher Tag #3
+> @ico 📷
+> @tag #3
+- No Flusher Tag #4
+> @ico 📷
+> @tag #4
+- No Flusher Tag #5
+> @ico 📷
+> @tag #5
+- No Flusher Tag #6
+> @ico 📷
+> @tag #6
+- No Flusher Tag #7
+> @ico 📷
+> @tag #7
+- No Flusher Tag #8
+> @ico 📷
+> @tag #8
+- No Flusher Tag #9
+> @ico 📷
+> @tag #9
+- No Flusher Tag #10
+> @ico 📷
+> @tag #10
+- No Flusher Tag #11
+> @ico 📷
+> @tag #11
+- No Flusher Tag #12
+> @ico 📷
+> @tag #12
+- No Flusher Tag #13
+> @ico 📷
+> @tag #13
+- No Flusher Tag #14
+> @ico 📷
+> @tag #14
+- No Flusher Tag #15
+> @ico 📷
+> @tag #15
+# Roubos
+## Bancos – 22 de 22
+> Pequenos: Cash Drawer + Safe. Grandes: também o cofre (Vault), depois de That's Where The Money Is… (Cap. 4). Os 8 cofres também são requisito do 100%. Troféu Maximum Withdrawal: 5 cofres.
+### Condado de Mariana (3)
+- Fleeca – Key Lento ($5k-$20k)
+> @ico 🏦
+> @tag #1
+- Shorefront – Watson Bay ($5k-$20k)
+> @ico 🏦
+> @tag #2
+- Gibson Brothers Bank ($10k-$30k)
+> @ico 🏦
+> @tag #3
+### Condado de Vice-Dale – Vice City (9)
+- Lombank – Peacock Bay ($5k-$20k)
+> @ico 🏦
+> @tag #4
+- Fleeca – Peacock Bay ($5k-$20k)
+> @ico 🏦
+> @tag #5
+- Shorefront – Downtown ($5k-$15k)
+> @ico 🏦
+> @tag #6
+- Shorefront – Rockridge ($5k-$20k)
+> @ico 🏦
+> @tag #7
+- Lombank – Bayside ($15k-$45k)
+> @ico 🏦
+> @tag #8
+- Fleeca – Washington Beach ($10k-$30k)
+> @ico 🏦
+> @tag #9
+- Lombank – Ocean Beach ($15k-$45k)
+> @ico 🏦
+> @tag #10
+- Fleeca – Ocean Beach ($5k-$15k)
+> @ico 🏦
+> @tag #11
+- Shorefront – Ocean Beach ($5k-$15k)
+> @ico 🏦
+> @tag #12
+### Condado de Leonard (1)
+- Druthers State Bank ($15k-$45k)
+> @ico 🏦
+> @tag #13
+### Condado de Kelly (1)
+- Shorefront – Ambrosia ($5k-$15k)
+> @ico 🏦
+> @tag #14
+### Grandes bancos (8 cofres) (8)
+- Fleeca – VCIA ($100k-$150k)
+> @ico 🏦
+> @tag #15
+- Fleeca – Tequesta ($65k-$110k)
+> @ico 🏦
+> @tag #16
+- Lombank – Downtown ($135k-$205k)
+> @ico 🏦
+> @tag #17
+- Fleeca – Downtown ($100k-$150k)
+> @ico 🏦
+> @tag #18
+- Lombank – Ocean Beach ($135k-$205k)
+> @ico 🏦
+> @tag #19
+- Fleeca – Ocean Beach ($75k-$135k)
+> @ico 🏦
+> @tag #20
+- Lombank – Ocean Beach ($75k-$135k)
+> @ico 🏦
+> @tag #21
+- Shorefront – Ocean Beach ($95k-$140k)
+> @ico 🏦
+> @tag #22
+## Payday Loans – 7 de 7
+> Depois de Credit Check (Cap. 3). Caixa + cofre dos fundos.
+### Condado de Vice-Dale (6)
+- Quick Buck – Hamlet ($5,000 – $15,000)
+> @ico 💵
+> @tag #1
+- Payline Loans 247 ($5,000 – $15,000)
+> @ico 💵
+> @tag #2
+- Payday Loans Store – Southside ($5,000 – $15,000)
+> @ico 💵
+> @tag #3
+- Payday Loans Store – Little Cuba ($15,000 – $25,000)
+> @ico 💵
+> @tag #4
+- Payday Loans Store – Rockridge ($5,000 – $15,000)
+> @ico 💵
+> @tag #5
+- Quick Buck – La Perle ($5,000 – $15,000)
+> @ico 💵
+> @tag #6
+### Condado de Kelly (1)
+- Cash Flow ($2,000 – $10,000)
+> @ico 💵
+> @tag #7
+## Smash 'N' Grabs – 34 de 35
+> Joalherias (depois do Cap. 3) e casas de penhor (depois do Cap. 2). Roube a vitrine e o cofre dos fundos.
+### Condado de Mariana (3)
+- Jewelry – The Siren’s Chest ($1k – $10k)
+> @ico 💎
+> @tag #1
+- Pawn Shop – Timeless Peculiars ($4.5k – $12k)
+> @ico 💎
+> @tag #2
+- Jewelry – Victoria Lee Jeweler ($9k – $20k)
+> @ico 💎
+> @tag #3
+### Condado de Vice-Dale (26)
+- Pawn Shop – Hamlet Pawn ($4.5k – $12k)
+> @ico 💎
+> @tag #4
+- Pawn Shop – Joyeria Empenos ($4.5k – $12k)
+> @ico 💎
+> @tag #5
+- Pawn Shop – Ernesto’s Pawn ($4.5k – $12k)
+> @ico 💎
+> @tag #6
+- Jewelry – Donovan Banks & Co. ($14k – $25k)
+> @ico 💎
+> @tag #7
+- Jewelry – Plush ($9k – $20k)
+> @ico 💎
+> @tag #8
+- Pawn Shop – Pawn City ($1k – $10k)
+> @ico 💎
+> @tag #9
+- Jewelry – Icegem Diamonds & Watches ($14k – $25k)
+> @ico 💎
+> @tag #10
+- Jewelry – Richardson Jewelry & Diamonds ($4.5k – $12k)
+> @ico 💎
+> @tag #11
+- Jewelry – All That Glitters ($9k – $20k)
+> @ico 💎
+> @tag #12
+- Jewelry – Peacock ($9k – $20k)
+> @ico 💎
+> @tag #13
+- Pawn Shop – Fast Cash ($1k – $10k)
+> @ico 💎
+> @tag #14
+- Jewelry – The Jewelry Place ($1k – $10k)
+> @ico 💎
+> @tag #15
+- Jewelry – Crown Jewels ($1k – $10k)
+> @ico 💎
+> @tag #16
+- Pawn Shop – Dorado Pawn Shop ($4.5k – $12k)
+> @ico 💎
+> @tag #17
+- Pawn Shop – White Sands Jewelry Pawn ($4.5k – $12k)
+> @ico 💎
+> @tag #18
+- Pawn Shop – Down Town Pawn ($1k – $10k)
+> @ico 💎
+> @tag #19
+- Pawn Shop – Vice City Pawn ($4.5k – $12k)
+> @ico 💎
+> @tag #20
+- Pawn Shop – Pawn Stash ($4.5k – $12k)
+> @ico 💎
+> @tag #21
+- Jewelry – Blanc & Giroux ($14k – $25k)
+> @ico 💎
+> @tag #22
+- Jewelry – Roval Jewelry ($14k – $25k)
+> @ico 💎
+> @tag #23
+- Jewelry – Covgari ($14k – $25k)
+> @ico 💎
+> @tag #24
+- Jewelry – Akoya Jewelers ($14k – $25k)
+> @ico 💎
+> @tag #25
+- Jewelry – Marshal’s ($9k – $20k)
+> @ico 💎
+> @tag #26
+- Pawn Shop – Casa De Empeno ($4.5k – $12k)
+> @ico 💎
+> @tag #27
+- Jewelry – Rococo Rich ($14k – $25k)
+> @ico 💎
+> @tag #28
+- Jewelry – Legendary Custom Jewelry ($14k – $25k)
+> @ico 💎
+> @tag #29
+### Condado de Leonard (3)
+- Jewelry – Brilliant Cuts ($9k – $20k)
+> @ico 💎
+> @tag #30
+- Jewelry – Skala ($14k – $25k)
+> @ico 💎
+> @tag #31
+- Jewelry – Kowalski ($14k – $25k)
+> @ico 💎
+> @tag #32
+### Condado de Kelly (3)
+- Pawn Shop – Buck’s Jewelry & Pawn ($1k – $10k)
+> @ico 💎
+> @tag #33
+- Pawn Shop – Avery Pawn ($1k – $10k)
+> @ico 💎
+> @tag #34
+- Pawn Shop – Florence & Co. ($4.5k – $12k)
+> @ico 💎
+> @tag #35
+## Operações de Gangue – 39 de 39
+> Pegue TODOS os itens valiosos (passe o cursor no ícone). Reaparecem depois de um tempo. Troféu Pest Control: 1 de cada gangue.
+### Kingfishers (3)
+- Fishing Shacks
+> @ico 🔫
+> @tag #1
+- Sunrise RV Park
+> @ico 🔫
+> @tag #2
+- Manatee Motel
+> @ico 🔫
+> @tag #3
+### Kolts & Associates (5)
+- Kingpin Bowling
+> @ico 🔫
+> @tag #4
+- June Warehouse
+> @ico 🔫
+> @tag #5
+- La Cascara Motel
+> @ico 🔫
+> @tag #6
+- Brooks Boatworks
+> @ico 🔫
+> @tag #7
+- Stash House
+> @ico 🔫
+> @tag #8
+### M7 (2)
+- M7 Compound
+> @ico 🔫
+> @tag #9
+- Weed Grow
+> @ico 🔫
+> @tag #10
+### La Polilla Negra (2)
+- Palmer Fishing Warehouse
+> @ico 🔫
+> @tag #11
+- Watson Bay Safehouse
+> @ico 🔫
+> @tag #12
+### Final Chapter (4)
+- Farm Fix Meth Lab
+> @ico 🔫
+> @tag #13
+- Biker Hideout
+> @ico 🔫
+> @tag #14
+- Hog Stars Garage
+> @ico 🔫
+> @tag #15
+- Irons Building Supply
+> @ico 🔫
+> @tag #16
+### San4San (5)
+- Sound4Sond Studio
+> @ico 🔫
+> @tag #17
+- La Perle Trap House
+> @ico 🔫
+> @tag #18
+- Illegal Sneaker Trade
+> @ico 🔫
+> @tag #19
+- JanJak’s Garage
+> @ico 🔫
+> @tag #20
+- Parlor Apartments
+> @ico 🔫
+> @tag #21
+### PTT Youngin$ (2)
+- Southside Trap House
+> @ico 🔫
+> @tag #22
+- Kamar Devon Community Center
+> @ico 🔫
+> @tag #23
+> Ultimate Edition Bonus – Illegal Goods Store
+> One of the PTT Youngin$ robberies is exclusive to the Ultimate Edition. It’s not needed for the 100% completion. The in-game progress gangs menu only tracks 2 so the third doesn’t count in game stats, it’s just an extra if you own the Ultimate Edition and doesn’t appear in the standard edition.
+### The Guardia Brothers (3)
+- Saber Shipping Yard
+> @ico 🔫
+> @tag #24
+- Casa Guardia
+> @ico 🔫
+> @tag #25
+- Saber Shipping Facility
+> @ico 🔫
+> @tag #26
+### Other Criminals (13)
+- Exotic Animals Front
+> @ico 🔫
+> @tag #27
+- Mill Station Radar Base
+> @ico 🔫
+> @tag #28
+- Industrial Weed Grow
+> @ico 🔫
+> @tag #29
+- Slator Towing Inc
+> @ico 🔫
+> @tag #30
+- Leonida Carrier Warehouse
+> @ico 🔫
+> @tag #31
+- Cigar Import Front
+> @ico 🔫
+> @tag #32
+- Chatfield Storage & Logistics
+> @ico 🔫
+> @tag #33
+- Ocean Beach Lab
+> @ico 🔫
+> @tag #34
+- Vespucci Mansion
+> @ico 🔫
+> @tag #35
+- Gas Station Meth Front
+> @ico 🔫
+> @tag #36
+- Walker Farm
+> @ico 🔫
+> @tag #37
+- Backroom Weed Front
+> @ico 🔫
+> @tag #38
+- Carter Mining Boathouse
+> @ico 🔫
+> @tag #39
+> That’s all of the Gang Operations in GTA VI. For all other collectible types refer to the GTA VI Collectible Guide & Database.
+# Atividades
+## Estandes de tiro – 42 ouros
+> Fale com o atendente e compre o Waiver Pass ($5) em cada estande. Arma: use a sua se tiver o tipo exigido, ou alugue por $10.
+### Griffin (18 ouros)
+- 3-Point Range – Beginner
+> @ico 🎯
+> @tag Griffin
+> Dica (original): There are 3 weapon stations, each with a different weapon. Focus on shooting the targets as fast as possible, accuracy doesn’t matter as much here. Hitting the bullseye reduces time by -1 second but it’s usually faster to just shoot the targets quickly instead of slowing down for perfect hits. It’s better to play as Lucia for all Griffin Shooting Ranges, she runs faster and has better maneuverability than Jason.
+- 3-Point Range – Intermediate
+> @ico 🎯
+> @tag Griffin
+- 3-Point Range – Advanced
+> @ico 🎯
+> @tag Griffin
+- Hook Range – Beginner
+> @ico 🎯
+> @tag Griffin
+> Dica (original): In Hook Range you move through the course as you shoot. At the 5 small red spinning targets, shoot the top one first and then go clockwise, use slow motion to hit the last 2 red dots.
+- Hook Range – Intermediate
+> @ico 🎯
+> @tag Griffin
+- Hook Range – Advanced
+> @ico 🎯
+> @tag Griffin
+- Loop Range – Beginner
+> @ico 🎯
+> @tag Griffin
+> Dica (original): Loop Range works very similar to Hook Range, on the small red spinning targets use slow motion.
+- Loop Range – Intermediate
+> @ico 🎯
+> @tag Griffin
+- Loop Range – Advanced
+> @ico 🎯
+> @tag Griffin
+- Maze Range – Beginner
+> @ico 🎯
+> @tag Griffin
+> Dica (original): This is also very similar to the previous two ranges.
+- Maze Range – Intermediate
+> @ico 🎯
+> @tag Griffin
+- Maze Range – Master
+> @ico 🎯
+> @tag Griffin
+- Compound Range – Beginner
+> @ico 🎯
+> @tag Griffin
+> Dica (original): Compound Range has you moving through a building with targets popping up along the way. The time here is very lenient, watch the minimap for where to pick up the next weapon (pink dot) and where the enemies appear (red dots). Play as Lucia, she has better maneuverability than Jason.
+- Compound Range – Intermediate
+> @ico 🎯
+> @tag Griffin
+- Compound Range – Master
+> @ico 🎯
+> @tag Griffin
+- Villa Range – Beginner
+> @ico 🎯
+> @tag Griffin
+> Dica (original): In Villa Range the targets only appear when you get close to them. This is more about planning your route and will take a few tries to string all targets together in a perfect run. In the second and third challenge you also find targets in the small buildings on the side. It’s best to move in one big loop through all houses.
+- Villa Range – Intermediate
+> @ico 🎯
+> @tag Griffin
+- Villa Range – Master
+> @ico 🎯
+> @tag Griffin
+### Rodgers Ranch (24 ouros)
+- Market Range – Beginner
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol
+> Dica (original): Don’t worry about accuracy, just shoot all targets as fast as possible. No need to hit the red bullseye.
+- Market Range – Intermediate
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol
+- Market Range – Advanced
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol
+- Market Range – Master
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol
+- Zombie Range – Beginner
+> @ico 🎯
+> @tag Rodgers Ranch
+> SMG
+> Dica (original): The hardest challenge here is the first one with the SMG. You’ll want to hit the zombie in the body to land multiple shots and build the score multiplier fast, without missing a shot. Don’t go for headshots, they don’t build the multiplier as fast, and the SMG shoots so fast that a second shot might fly through the destroyed head and resets your multiplier. With Shotgun go for the heads.
+- Zombie Range – Intermediate
+> @ico 🎯
+> @tag Rodgers Ranch
+> Shotgun
+- Zombie Range – Advanced
+> @ico 🎯
+> @tag Rodgers Ranch
+> Assault Rifle
+- Zombie Range – Master
+> @ico 🎯
+> @tag Rodgers Ranch
+> Shotgun
+- Hunting Range – Beginner
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol
+> Dica (original): Go for the heads of the animals, these are easier to hit than the red weak points and give the same amount of points. On the large bears try to land 4 shots in the body before hitting the red point, to build up the multiplier. The Master challenge is the hardest, you can’t miss a single shot, must do headshots on all small animals and land 3-4 shots on the body of each bear before hitting its weak spot to build up the multiplier to x5.
+- Hunting Range – Intermediate
+> @ico 🎯
+> @tag Rodgers Ranch
+> Shotgun
+- Hunting Range – Advanced
+> @ico 🎯
+> @tag Rodgers Ranch
+> Tactical Rifle
+- Hunting Range – Master
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol
+- Saloon Range – Beginner
+> @ico 🎯
+> @tag Rodgers Ranch
+> Revolver (shoot first enemies in each arm once, remaining enemies shoot hat then head)
+> Dica (original): The trick here is to hit the body once or twice before hitting the head to build up the multiplier fast.
+- Saloon Range – Intermediate
+> @ico 🎯
+> @tag Rodgers Ranch
+> Tactical Rifle (shoot each body twice then shoot head)
+- Saloon Range – Advanced
+> @ico 🎯
+> @tag Rodgers Ranch
+> Revolver (shoot body first and head second on each enemy without missing a shot)
+- Saloon Range – Master
+> @ico 🎯
+> @tag Rodgers Ranch
+> Tactical Rifle (shoot first two enemies two times body then head, then shoot all other enemies in head as the targets come and go very fast. Shoot the big armored target a few times in body then headshot. Don’t miss a shot.)
+- Cops & Robbers Range – Beginner
+> @ico 🎯
+> @tag Rodgers Ranch
+> Sniper Rifle (headshot all targets)
+- Cops & Robbers Range – Intermediate
+> @ico 🎯
+> @tag Rodgers Ranch
+> Sniper Rifle (headshot all targets)
+- Cops & Robbers Range – Advanced
+> @ico 🎯
+> @tag Rodgers Ranch
+> Sniper Rifle (headshot all targets but not the cop, time your reloads whenever there’s a break between targets appearing)
+- Cops & Robbers Range – Master
+> @ico 🎯
+> @tag Rodgers Ranch
+> Sniper Rifle
+- Alien Range – Beginner
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol, Revolver
+> Dica (original): Shoot the body twice and then do headshot to build up multiplier fast.
+- Alien Range – Intermediate
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol, Revolver
+- Alien Range – Advanced
+> @ico 🎯
+> @tag Rodgers Ranch
+> SMG, Assault Rifle
+- Alien Range – Master
+> @ico 🎯
+> @tag Rodgers Ranch
+> Pistol, Revolver
+## Drones Top Fun – 42 de 42 (troféu: vencer uma em cada um dos 14 locais)
+> 3 corridas por local. Nas 2 primeiras bata o tempo de referência (par); a 3ª libera depois e basta terminar. Segure o analógico esquerdo para a frente o tempo todo.
+### Local 1 – Hamlet (3)
+- Deep Roots
+> @ico 🛸
+> @tag par 1:31
+> Tempo de referência (par): 1:31
+- Power Station South
+> @ico 🛸
+> @tag par 1:26
+> Tempo de referência (par): 1:26
+- Power Station North
+> @ico 🛸
+> @tag par 2:04
+> Tempo de referência (par): 2:04
+### Local 2 – Watson Bay (3)
+- Leonida RC Raceway
+> @ico 🛸
+> @tag par 1:27
+> Tempo de referência (par): 1:27
+- Watson Bay
+> @ico 🛸
+> @tag par 1:34
+> Tempo de referência (par): 1:34
+- Marshland Animal Park
+> @ico 🛸
+> @tag par 1:17
+> Tempo de referência (par): 1:17
+### Local 3 – Capri (3)
+- Capri Train Station
+> @ico 🛸
+> @tag par 1:50
+> Tempo de referência (par): 1:50
+- Ravella Drive
+> @ico 🛸
+> @tag par 1:51
+> Tempo de referência (par): 1:51
+- Capri Lake
+> @ico 🛸
+> @tag par 2:01
+> Tempo de referência (par): 2:01
+### Local 4 – Buckskin Swamp (3)
+- Kowaachobee Village
+> @ico 🛸
+> @tag par 1:24
+> Tempo de referência (par): 1:24
+- Swampy Sal’s Safari Park
+> @ico 🛸
+> @tag par 1:40
+> Tempo de referência (par): 1:40
+- Camp Moonflower
+> @ico 🛸
+> @tag par 1:48
+> Tempo de referência (par): 1:48
+### Local 5 – Balsero (3)
+- Navitrak
+> @ico 🛸
+> @tag par 1:29
+> Tempo de referência (par): 1:29
+- Apollo Aggregates
+> @ico 🛸
+> @tag par 1:27
+> Tempo de referência (par): 1:27
+- Tisha-Wocka Flea Market
+> @ico 🛸
+> @tag par 1:08
+> Tempo de referência (par): 1:08
+### Local 6 – Downtown (3)
+- Future Leonida Art Museum
+> @ico 🛸
+> @tag par 1:47
+> Tempo de referência (par): 1:47
+- Shoreline Market
+> @ico 🛸
+> @tag par 2:01
+> Tempo de referência (par): 2:01
+- Wildland Zoo
+> @ico 🛸
+> @tag par 1:30
+> Tempo de referência (par): 1:30
+### Local 7 – Dalton Island (3)
+- Avarice Petroleum
+> @ico 🛸
+> @tag par 1:53
+> Tempo de referência (par): 1:53
+- The Jamaica
+> @ico 🛸
+> @tag par 1:16
+> Tempo de referência (par): 1:16
+- Ivory Towers
+> @ico 🛸
+> @tag par 1:42
+> Tempo de referência (par): 1:42
+### Local 8 – Vice Beach (3)
+- Leaf Links
+> @ico 🛸
+> @tag par 1:30
+> Tempo de referência (par): 1:30
+- Vice Regal Hotel
+> @ico 🛸
+> @tag par 1:41
+> Tempo de referência (par): 1:41
+- St. Vitus Medical Center
+> @ico 🛸
+> @tag par 2:00
+> Tempo de referência (par): 2:00
+### Local 9 – Waning Sands (3)
+- Hot Skidz
+> @ico 🛸
+> @tag par 1:39
+> Tempo de referência (par): 1:39
+- Thundergolf
+> @ico 🛸
+> @tag par 1:57
+> Tempo de referência (par): 1:57
+- Evergreen Mall
+> @ico 🛸
+> @tag par 1:52
+> Tempo de referência (par): 1:52
+### Local 10 – Ambrosia (3)
+- Captain O’Malley Marina
+> @ico 🛸
+> @tag par 2:03
+> Tempo de referência (par): 2:03
+- Allied Crystal
+> @ico 🛸
+> @tag par 2:02
+> Tempo de referência (par): 2:02
+- Waste Transfer Services
+> @ico 🛸
+> @tag par 1:55
+> Tempo de referência (par): 1:55
+### Local 11 – Port Gellhorn (3)
+- Manifest Canyon
+> @ico 🛸
+> @tag par 1:28
+> Tempo de referência (par): 1:28
+- Red Apple Orchard
+> @ico 🛸
+> @tag par 1:12
+> Tempo de referência (par): 1:12
+- Port Gellhorn
+> @ico 🛸
+> @tag par 1:39
+> Tempo de referência (par): 1:39
+### Local 12 – Draper Island (3)
+- Draper Island Terminal
+> @ico 🛸
+> @tag par 1:49
+> Tempo de referência (par): 1:49
+- Draper Refinery East
+> @ico 🛸
+> @tag par 1:44
+> Tempo de referência (par): 1:44
+- Draper Refinery West
+> @ico 🛸
+> @tag par 1:51
+> Tempo de referência (par): 1:51
+### Local 13 – Moreau Sawmill (3)
+- Abandoned Mining Pit
+> @ico 🛸
+> @tag par 1:03
+> Tempo de referência (par): 1:03
+- Adler Creek
+> @ico 🛸
+> @tag par 1:21
+> Tempo de referência (par): 1:21
+- Macalister Gold Mine
+> @ico 🛸
+> @tag par 0:59
+> Tempo de referência (par): 0:59
+### Local 14 – Millport (3)
+- Millport
+> @ico 🛸
+> @tag par 1:31
+> Tempo de referência (par): 1:31
+- Rushwood Logging
+> @ico 🛸
+> @tag par 2:08
+> Tempo de referência (par): 2:08
+- Tallaloko Lakeside Resort
+> @ico 🛸
+> @tag par 2:05
+> Tempo de referência (par): 2:05
+## Corridas únicas – 30 de 40 (troféu: 20)
+> Ficam com ícone azul quando você chega a 100 m. Mapa > Atividades (halter) > Racing.
+### Hit ‘N Run VC (9)
+- Hit ‘N Run VC – Salton – corrida 1/3
+> @ico 🏁
+> @tag corrida única 1
+- Hit ‘N Run VC – Salton – corrida 2/3
+> @ico 🏁
+> @tag corrida única 2
+- Hit ‘N Run VC – Salton – corrida 3/3
+> @ico 🏁
+> @tag corrida única 3
+- Hit ‘N Run VC – La Perle – corrida 1/2
+> @ico 🏁
+> @tag corrida única 4
+- Hit ‘N Run VC – La Perle – corrida 2/2
+> @ico 🏁
+> @tag corrida única 5
+- Hit ‘N Run VC – Ocean Beach – corrida 1/2
+> @ico 🏁
+> @tag corrida única 6
+- Hit ‘N Run VC – Ocean Beach – corrida 2/2
+> @ico 🏁
+> @tag corrida única 7
+- Hit ‘N Run VC – Gloriana Key – corrida 1/2
+> @ico 🏁
+> @tag corrida única 8
+- Hit ‘N Run VC – Gloriana Key – corrida 2/2
+> @ico 🏁
+> @tag corrida única 9
+### Animal Crackers (8)
+- Animal Crackers – Grayson – corrida 1/2
+> @ico 🏁
+> @tag corrida única 10
+- Animal Crackers – Grayson – corrida 2/2
+> @ico 🏁
+> @tag corrida única 11
+- Animal Crackers – Redshaw’s – corrida 1/2
+> @ico 🏁
+> @tag corrida única 12
+- Animal Crackers – Redshaw’s – corrida 2/2
+> @ico 🏁
+> @tag corrida única 13
+- Animal Crackers – Ranchers – corrida 1/2
+> @ico 🏁
+> @tag corrida única 14
+- Animal Crackers – Ranchers – corrida 2/2
+> @ico 🏁
+> @tag corrida única 15
+- Animal Crackers – Big Pine – corrida 1/2
+> @ico 🏁
+> @tag corrida única 16
+- Animal Crackers – Big Pine – corrida 2/2
+> @ico 🏁
+> @tag corrida única 17
+### Gellhorn International Raceway (11)
+- Gellhorn International Raceway – corrida 1/11
+> @ico 🏁
+> @tag corrida única 18
+- Gellhorn International Raceway – corrida 2/11
+> @ico 🏁
+> @tag corrida única 19
+- Gellhorn International Raceway – corrida 3/11
+> @ico 🏁
+> @tag corrida única 20
+- Gellhorn International Raceway – corrida 4/11
+> @ico 🏁
+> @tag corrida única 21
+- Gellhorn International Raceway – corrida 5/11
+> @ico 🏁
+> @tag corrida única 22
+- Gellhorn International Raceway – corrida 6/11
+> @ico 🏁
+> @tag corrida única 23
+- Gellhorn International Raceway – corrida 7/11
+> @ico 🏁
+> @tag corrida única 24
+- Gellhorn International Raceway – corrida 8/11
+> @ico 🏁
+> @tag corrida única 25
+- Gellhorn International Raceway – corrida 9/11
+> @ico 🏁
+> @tag corrida única 26
+- Gellhorn International Raceway – corrida 10/11
+> @ico 🏁
+> @tag corrida única 27
+- Gellhorn International Raceway – corrida 11/11
+> @ico 🏁
+> @tag corrida única 28
+### Boone Speedway (2)
+- Boone Speedway – Elimination Races – corrida 1/2
+> @ico 🏁
+> @tag corrida única 29
+- Boone Speedway – Elimination Races – corrida 2/2
+> @ico 🏁
+> @tag corrida única 30
+### Ambrosia Raceway Track (2)
+- Ambrosia Raceway – Demolition Races – corrida 1/2
+> @ico 🏁
+> @tag corrida única 31
+- Ambrosia Raceway – Demolition Races – corrida 2/2
+> @ico 🏁
+> @tag corrida única 32
+### Thrillbilly Mud Club (8)
+- Thrillbilly Mud Club – Dirt Track Races – corrida 1/6
+> @ico 🏁
+> @tag corrida única 33
+- Thrillbilly Mud Club – Dirt Track Races – corrida 2/6
+> @ico 🏁
+> @tag corrida única 34
+- Thrillbilly Mud Club – Dirt Track Races – corrida 3/6
+> @ico 🏁
+> @tag corrida única 35
+- Thrillbilly Mud Club – Dirt Track Races – corrida 4/6
+> @ico 🏁
+> @tag corrida única 36
+- Thrillbilly Mud Club – Dirt Track Races – corrida 5/6
+> @ico 🏁
+> @tag corrida única 37
+- Thrillbilly Mud Club – Dirt Track Races – corrida 6/6
+> @ico 🏁
+> @tag corrida única 38
+- Thrillbilly Mud Club – Oval Track Races – corrida 1/2
+> @ico 🏁
+> @tag corrida única 39
+- Thrillbilly Mud Club – Oval Track Races – corrida 2/2
+> @ico 🏁
+> @tag corrida única 40
+## Race Challenges – 10 de 13 ouros
+> Cada um tem bronze/prata/ouro. Escolha os mais fáceis. Dica geral: para as provas de terra, tunar totalmente a moto Maibatsu Sanchez (com nitro) na Dirt Merchants mod shop.
+- Ambrosia Raceway Trial
+> @ico 🏁
+> @tag #1
+- Hamlet BMX Stunt Run
+> @ico 🏁
+> @tag #2
+- Boone Speedway Trial
+> @ico 🏁
+> @tag #3
+- Gellhorn Raceway Trial
+> @ico 🏁
+> @tag #4
+- Gellhorn Dragway Trial
+> @ico 🏁
+> @tag #5
+- Kalaga Cycling Trial
+> @ico 🏁
+> @tag #6
+- Mud Club Air Time Stunt Run
+> @ico 🏁
+> @tag #7
+- Mud Club Drag Trial
+> @ico 🏁
+> @tag #8
+- Mud Club Hill Climb Trial
+> @ico 🏁
+> @tag #9
+- Mud Club Dirt Track Trial
+> @ico 🏁
+> @tag #10
+- Mud Club Oval Trial
+> @ico 🏁
+> @tag #11
+- Mud Club Swamp Run Trial
+> @ico 🏁
+> @tag #12
+- Waning Sands Motocross Stunt Run
+> @ico 🏁
+> @tag #13
+## Oponentes de sinuca – 5 de 7
+> Locais fixos em bares, tavernas e cafés.
+- The Rusty Anchor
+> @ico 🎱
+> @tag #1
+- Skeeter’s
+> @ico 🎱
+> @tag #2
+- Zotico’s
+> @ico 🎱
+> @tag #3
+- The Thirsty Wolf
+> @ico 🎱
+> @tag #4
+- Jacob’s Tavern
+> @ico 🎱
+> @tag #5
+- Delights Cabaret
+> @ico 🎱
+> @tag #6
+- Kowaachobee Cafe & Bar
+> @ico 🎱
+> @tag #7
+## Minigolfe – 2 de 3
+> Os 2 campos de golfe grandes não contam.
+- King Gator Adventure Golf
+> @ico ⛳
+> @tag #1
+> Vice-Dale County > Buckskin Swamp
+- Frontier Adventure Golf
+> @ico ⛳
+> @tag #2
+> Leonard County > Waning Sands
+- Dino Golf Challenge
+> @ico ⛳
+> @tag #3
+> Kelly County > Frogswater
+## Videogames – 4 de 4 (troféu: completar 1)
+> Os 3 primeiros jogam-se na TV de casa; o 4º só nas máquinas de fliperama. Para o 100% basta jogar; para o troféu Stick Fiddler, termine todas as fases de um.
+- Tenebrae Lux
+> @ico 🕹️
+> @tag #1
+> Location: Can be played at your home console. Interact with the controller at your TV in your home and select it from the JoySystem console. It’s still available in your home after the story, but temporarily becomes unavailable during Chapter 2. You can already play it in Chapter 1, then it’s available again from Chapter 3 onward.
+> You will automatically play this during Chapter 1 – Main Mission: Feng Shui (Meet Cal).
+- Street Trash III
+> @ico 🕹️
+> @tag #2
+> Location: Can be played at your home console. Interact with the controller at your TV in your home and select it from the JoySystem console. It’s still available in your home after the story, but temporarily becomes unavailable during Chapter 2. You can already play it in Chapter 1, then it’s available again from Chapter 3 onward.
+> You will automatically play this during Chapter 1 – Main Mission: Feng Shui (Meet Cal).
+- Time Jackers Rewind
+> @ico 🕹️
+> @tag #3
+> Location: Can be played at your home console. Interact with the controller at your TV in your home and select it from the JoySystem console. It’s still available in your home after the story, but temporarily becomes unavailable during Chapter 2. You can already play it in Chapter 1, then it’s available again from Chapter 3 onward.
+- Bang For Your Buck
+> @ico 🕹️
+> @tag #4
+> Location: This is the only video game that’s not playable on your home console. There are many arcade machines throughout the world that offer this game, for example outside the clothing store “Bargain World” in Port Gellhorn.
+# Missões e coleções
+## Kenton Sets – 5 de 7
+> Naufrágios e tesouros da questline de Kenton (Capítulos 1-3). Os 7 também contam como Underwater Discoveries.
+- Nuestra Senora De La Etica Laxa
+> @ico 🤿
+> @tag #1
+> Treasure #1: Ancient Snuff Box
+> Treasure #2: Battered Doubloon
+> Treasure #3: Ceremonial Spoon
+> Treasure #4: Golden Chalice
+> Treasure #5: Golden Pendant
+- Nuestra Senora De La Noche
+> @ico 🤿
+> @tag #2
+> Treasure #1: Antique Candlestick
+> Treasure #2: Dragon Pipe
+> Treasure #3: Ivory Saint
+> Treasure #4: Pewter Gauntlet
+> Treasure #5: Purple Gemstone
+> Treasure #6: Serpentine Statue
+> Treasure #7: Stained Dubloon
+- Urca De Cinco Torres
+> @ico 🤿
+> @tag #3
+> Treasure #1: Ancient Ceremonial Mask
+> Treasure #2: Ceremonial Plate
+> Treasure #3: Golden Glove
+> Treasure #4: Jade-Eye Cup
+> Treasure #5: Rusty Doubloon
+> Treasure #6: Sacred Necklace
+- Nuestra Senora Lujuriosa
+> @ico 🤿
+> @tag #4
+> Treasure #1: Ceremonial Bowl
+> Treasure #2: Ceremonial Knife
+> Treasure #3: Golden Llama
+> Treasure #4: Golden Statuette
+> Treasure #5: Jade-Lobe Tankard
+> Treasure #6: Shiny Doubloon
+- Urca De Santa Sierra
+> @ico 🤿
+> @tag #5
+> Treasure #1: Brass Spyglass
+> Treasure #2: Dividing Compass
+> Treasure #3: Ornate Pocket Watch
+> Treasure #4: Santa Sierra Bell
+> Treasure #5: Silver Hip Flask
+> Treasure #6: Worn Doubloon
+- Bobcat Dive Site
+> @ico 🤿
+> @tag #6
+> Treasure #1: Captain’s Whistle
+> Treasure #2: Pirate’s Buckle
+> Treasure #3: Ivory Sundial
+> Treasure #4: Astrolabe
+> Treasure #5: Ceramic Pirate
+> Treasure #6: Naval Hourglass
+- Belpoint Strait
+> @ico 🤿
+> @tag #7
+> Treasure #1: Avian Plate
+> Treasure #2: Ancient Ingot
+> Treasure #3: Golden Fish
+> Treasure #4: Lover’s Grail
+> Treasure #5: Ancient Bracelet
+## Descobertas submarinas – 33 de 33
+> São naufrágios no fundo do mar. Vá de barco, equipe o equipamento de mergulho (está na traseira de alguns barcos) e mergulhe. Progresso > Coleções > Exploração > Points of Interest > Underwater Discoveries.
+### Condado de Mariana (29)
+- Burg Facility 1
+> @ico 🤿
+> @tag #1
+- Wrecked Galleon
+> @ico 🤿
+> @tag #2
+- Downed Private Jet
+> @ico 🤿
+> @tag #3
+- Coral Farm
+> @ico 🤿
+> @tag #4
+- Nuestra Senora De Las Ética Laxa
+> @ico 🤿
+> @tag #5
+- Nuestra Senora De La Noche
+> @ico 🤿
+> @tag #6
+- Sunken Fishing Vessel
+> @ico 🤿
+> @tag #7
+- Nuestra Senora Lujuriosa
+> @ico 🤿
+> @tag #8
+- Urca De Cinco Torres
+> @ico 🤿
+> @tag #9
+- Wrecked Submarine
+> @ico 🤿
+> @tag #10
+- Urca De Santa Sierra
+> @ico 🤿
+> @tag #11
+- Burg Facility 5
+> @ico 🤿
+> @tag #12
+- Sunken Passenger Jet
+> @ico 🤿
+> @tag #13
+- Old Shipwreck
+> @ico 🤿
+> @tag #14
+- Submerged Fishing Boat
+> @ico 🤿
+> @tag #15
+- Freighter Wreck
+> @ico 🤿
+> @tag #16
+- Sunken Helicopter
+> @ico 🤿
+> @tag #17
+- Wrecked Sailing Ship
+> @ico 🤿
+> @tag #18
+- Sunken Yacht
+> @ico 🤿
+> @tag #19
+- Sailboat Wreck
+> @ico 🤿
+> @tag #20
+- Sunken Fighter Plane
+> @ico 🤿
+> @tag #21
+- Nuestra Senora Del Ocio
+> @ico 🤿
+> @tag #22
+- Underwater Hotel
+> @ico 🤿
+> @tag #23
+- Trolley Car Reefs
+> @ico 🤿
+> @tag #24
+- Burg Facility 4
+> @ico 🤿
+> @tag #25
+- Leonida Bay Carcass
+> @ico 🤿
+> @tag #26
+- Bobcat Key Carcass
+> @ico 🤿
+> @tag #27
+- Aquatic Bones
+> @ico 🤿
+> @tag #28
+- Capri Sound Carcass
+> @ico 🤿
+> @tag #29
+### Condado de Kelly (2)
+- Burg Facility 3
+> @ico 🤿
+> @tag #30
+- Selfie Circle
+> @ico 🤿
+> @tag #31
+### Condado de Vice-Dale (1)
+- Kraken Sculpture
+> @ico 🤿
+> @tag #32
+### Condado de Leonard (1)
+- Burg Facility 2
+> @ico 🤿
+> @tag #33
+## Cartas colecionáveis – 15 de 18 conjuntos (troféu: 3)
+> 480 cartas únicas; várias se repetem em locais diferentes. Progresso > Coleções > Cartas Colecionáveis.
+- Vice City Flamingos
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Vice City Narcos
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Vice City Manatees
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Vice City Club De Fútbol
+> @ico 🃏
+> @tag 30 cartas
+> 30 cartas
+- Liberty City Swingers
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Liberty City Penetrators
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Liberty City Wrath
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Los Santos Corkers
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Los Santos Panic
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Los Santos Pounders
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Backyard Wrestling
+> @ico 🃏
+> @tag 12 cartas
+> 12 cartas
+- America’s Next Top Hooker
+> @ico 🃏
+> @tag 24 cartas
+> 24 cartas
+- Delights Dancers
+> @ico 🃏
+> @tag 18 cartas
+> 18 cartas
+- Jack of Hearts Dancers
+> @ico 🃏
+> @tag 36 cartas
+> 36 cartas
+- Nine1Nine Dancers
+> @ico 🃏
+> @tag 36 cartas
+> 36 cartas
+- The Legends of Ratface
+> @ico 🃏
+> @tag 36 cartas
+> 36 cartas
+- Right Wing: America’s Hero
+> @ico 🃏
+> @tag 36 cartas
+> 36 cartas
+- Ed Comics Universe
+> @ico 🃏
+> @tag 36 cartas
+> 36 cartas
+## Revistas, livros e quadrinhos – 30 de 34
+> 27 itens únicos + 7 Book Swaps. A maioria tem cópias em vários locais; só conta a primeira de cada.
+### Revistas, livros e quadrinhos (27)
+- Orca A Whole Different Animal
+> @ico 📖
+> @tag #1
+> Mariana County > Southwind, inside Chicky’s Tiki Bar on a table.
+- Remote Strike
+> @ico 📖
+> @tag #2
+> Mariana County > Southwind, at the building on the dock northeast of Chicky’s Tiki Bar, on the lower level deck on a table.
+- Dicked Down in Deep Space
+> @ico 📖
+> @tag #3
+> Mariana County > Key Lento, in the yard of a house east of Coastal Auto Care, sitting on a table.
+- RX Men
+> @ico 📖
+> @tag #4
+> Mariana County > Key Lento, inside 247 – Key Lento on the magazine rack.
+- Off the Hook
+> @ico 📖
+> @tag #5
+> Mariana County > Key Lento, inside 247 – Key Lento on the magazine rack.
+- ¡BOMBAZO!
+> @ico 📖
+> @tag #6
+> Vice-Dale County > Hamlet, inside 247 – Hamlet, on the magazine rack.
+- Special Friends Force
+> @ico 📖
+> @tag #7
+> Vice-Dale County > Hamlet, inside 247 – Hamlet, on the magazine rack.
+- Body Copy
+> @ico 📖
+> @tag #8
+> Vice-Dale County > Hamlet, inside 247 – Hamlet, on the magazine rack.
+- Law and Litigation in Leonida
+> @ico 📖
+> @tag #9
+> Vice-Dale County > Hamlet, in the middle apartment building west of Mariana’s Cafeteria, on the second floor in the left apartment that you can break into, on the table immediately left inside the door.
+- Two Pricks in the Bush
+> @ico 📖
+> @tag #10
+> Mariana County > Capri, inside a house on the northwest road in Capri, in the bedroom to the right at the top of the stairs, on the bed. Watch out for the occupants of the house as they will typically attack you when you enter, you can knock them out to look around the house.
+- Driveshaft
+> @ico 📖
+> @tag #11
+> Vice City > Southside, inside Xero Food Mart – Southside, on the magazine rack.
+- PÊCHE
+> @ico 📖
+> @tag #12
+> Vice City > Southside, inside Xero Food Mart – Southside, on the magazine rack.
+- High Rollerz
+> @ico 📖
+> @tag #13
+> Vice City > Tequesta Retreat, beside the building on the north tip of Tequesta retreat, under a gazebo on a table. There is also a collectible card right beside it.
+- Passion B.C.
+> @ico 📖
+> @tag #14
+> Vice City > Little Cuba, in the motel directly east of Fast Cash pawn shop, on the second floor room in the bedroom on a table.
+- Ratface
+> @ico 📖
+> @tag #15
+> Vice City > Little Cuba, inside Ron Stop’n’Snack – Little Cuba on the magazine rack.
+- Ashes of Glory
+> @ico 📖
+> @tag #16
+> Vice City > La Perle, inside a house north of Tyrone’s apartment, on a table in the kitchen. There is also a collectible card in this house.
+- Lights, Camera, Affirmative Action
+> @ico 📖
+> @tag #17
+> Vice City > Stockyard, in the building between Lot6 bar and Stockyard Speedshop Rentals, on a table in the central office.
+- Children of Wizard Wang
+> @ico 📖
+> @tag #18
+> Vice City > Stockyard, inside Dr Froogal clothing store, on a table in the furthest back area.
+- Lethal By Design
+> @ico 📖
+> @tag #19
+> Vice Beach > Ocean Beach, inside the square apartment building on the north side of the park, southwest of WHS – Ocean Beach. It is inside the 3rd floor apartment in the northeast corner of the building, in the bedroom.
+- Endowed
+> @ico 📖
+> @tag #20
+> Vice Beach > Leaf Links, at the back of the northernmost house in Leaf Links, on a couch by the pool. There will likely be one security guard in the back, but you can run in quickly and then leave before they call the police on you.
+- Help Me Help You Help Me
+> @ico 📖
+> @tag #21
+> Leonard County > Belville, in the living room of a house north of Peewees – Belville. This is the one directly to the right of Andy’s house.
+- The Johnsons
+> @ico 📖
+> @tag #22
+> Kelly County > Gellhorn, inside Alpha Convenience Store – Gellhorn, on the magazine rack.
+- 11:59
+> @ico 📖
+> @tag #23
+> Kelly County > Port Gellhorn, inside Eager Beaver Express, on the magazine rack.
+- Foiled
+> @ico 📖
+> @tag #24
+> Kelly County > Port Gellhorn, inside Eager Beaver Express, on the magazine rack.
+- Manly Gaze
+> @ico 📖
+> @tag #25
+> Kelly County > Manifest Canyon, at Farmer Scrumpy’s Apple Orchard, on the back of the main building you can climb on the tractor to reach the open door on the back of the building. Inside this room on a barrel is this magazine. There is also a collectible card in this room.
+- The Cowboy’s Prayer is to Die Young
+> @ico 📖
+> @tag #26
+> Lummox County > Millport, inside Jacob’s Tavern, on a table.
+- Trigger Happy
+> @ico 📖
+> @tag #27
+> Lummox County > Millport, at the logging camp north of the town of Millport, in the small construction office building on a counter.
+### Book Swaps (7)
+- The Wizard’s Ruin: Loud Clap of the Night
+> @ico 📚
+> @tag #1
+> Mariana County > Watson Bay
+- Killer Prom
+> @ico 📚
+> @tag #2
+> Mariana County > Key Lento
+- Thighlander: A Tale of True Scotsmen
+> @ico 📚
+> @tag #3
+> Vice-Dale County > Southside
+- Goodnight, Dollface, Goodnight
+> @ico 📚
+> @tag #4
+> Vice-Dale County > Vespucci Island
+- Outback Gas Junkie
+> @ico 📚
+> @tag #5
+> Leonard County > Waning Sands
+- Humanity vs Space
+> @ico 📚
+> @tag #6
+> Kelly County > Ambrosia
+- Badlands Revenge: Ride Like Hell
+> @ico 📚
+> @tag #7
+> Mariana County > Capri
+## Cocaine Flamingos – 100 de 125
+> Flamingos rosa de bico preto e branco (não os de bico amarelo). Atire no corpo para soltar o pacote.
+### Condado de Mariana (37)
+- Riquezas Keys
+> @ico 🦩
+> @tag #1
+> On the larger island directly west of Mile Zero Air Station, inside a building directly east of the round radar structure.
+- Permit Keys
+> @ico 🦩
+> @tag #2
+> In front of a shack at the same location as the Beach Party Site WAiNK scan.
+- Mile Zero Air Station
+> @ico 🦩
+> @tag #3
+> Southwest of the military base near the broken bridge, in a small shack.
+- Mile Zero Air Station
+> @ico 🦩
+> @tag #4
+> Southwest of the military base near the broken bridge, on the beach south of the shack.
+- Abismo Key
+> @ico 🦩
+> @tag #5
+> South of the road along the shore, in a group of a bunch of other plastic flamingos.
+- Key Lento
+> @ico 🦩
+> @tag #6
+> South of The Wonder Whale clothing store, in front of a house decorated with a bunch of animals.
+- Key Lento
+> @ico 🦩
+> @tag #7
+> Northwest of The Wonder Whale clothing store, on the rocks along the shore,
+- Key Lento
+> @ico 🦩
+> @tag #8
+> West of Nifty Threads Island Wear clothing store, in the front yard of a house by a birdbath.
+- Key Lento
+> @ico 🦩
+> @tag #9
+> Directly south of Key Lento Kahuna clothing store, in front of a house.
+- Key Lento
+> @ico 🦩
+> @tag #10
+> East of The Rusty Anchor, lying down beside the road.
+- Corsair Key
+> @ico 🦩
+> @tag #11
+> At the south tip of Corsair Key, in the swamp area where a bunch of real flamingos will be standing in the water.
+- Grassrivers
+> @ico 🦩
+> @tag #12
+> Southwest of Cottonmouth Lake, west of the group of burned out buildings.
+- Grassrivers
+> @ico 🦩
+> @tag #13
+> In the north of Gullet Marsh in the middle of the swamp, lying down in the water near a bunch of other plastic flamingos.
+- Grassrivers
+> @ico 🦩
+> @tag #14
+> In the north of Gullet Marsh in the middle of the swamp, standing inside a box near a bunch of other plastic flamingos.
+- Watson Bay
+> @ico 🦩
+> @tag #15
+> On the eastern edge of the Watson Bay area, on the southwest corner of the motel building surrounded by a bunch of trash.
+- Watson Bay
+> @ico 🦩
+> @tag #16
+> Southeast of Globe Oil Gas – Watson Bay, behind the boarded up house in a pit.
+- Watson Bay
+> @ico 🦩
+> @tag #17
+> West of Pay’n’Spray – Watson, on the small deck between the two buildings on the road between the water.
+- Watson Bay
+> @ico 🦩
+> @tag #18
+> North of Jim’s Mini Mart store, in front of a house with flags on the balcony.
+- Watson Bay
+> @ico 🦩
+> @tag #19
+> On the north side of Watson Bay, on the eastern corner of a shabby looking house.
+- Watson Bay
+> @ico 🦩
+> @tag #20
+> On the north side of Watson Bay, on the deck of a small white house on the north side of the road.
+- Grassrivers
+> @ico 🦩
+> @tag #21
+> Northwest of Animal Crackers – Big Pine race location, in the cave between the two small ponds.
+- Capri
+> @ico 🦩
+> @tag #22
+> North of Capri Classic mod shop, in the front yard of the house that is also the Halloween House WAiNK scan.
+- Capri
+> @ico 🦩
+> @tag #23
+> Southwest of Hair by Clair beauty salon, on the front lawn of the hotel building near a couple other plastic flamingos.
+- Capri
+> @ico 🦩
+> @tag #24
+> West of Volcano Coffee Co. – Capri coffee shop, in the front yard of a house with a bunch of other plastic flamingos.
+- Capri
+> @ico 🦩
+> @tag #25
+> West of LTD Gas – Capri, in front of a row of closed shops.
+- Capri
+> @ico 🦩
+> @tag #26
+> West of LTD Gas – Capri, under the northeast corner of the bridge.
+- Capri
+> @ico 🦩
+> @tag #27
+> West of LTD Gas – Capri, on the west side of the house covered in colourful paint.
+- Belpoint
+> @ico 🦩
+> @tag #28
+> On the dock on the south-east end of Belpoint island.
+- Belpoint
+> @ico 🦩
+> @tag #29
+> At the houses on the southeast end of Belpoint island where flamingos are being burned, it stands in front of the big white house on the southeast.
+- Belpoint
+> @ico 🦩
+> @tag #30
+> At the houses on the southeast end of Belpoint island where flamingos are being burned, it stands at the corner of the small white house on the southwest.
+- Belpoint
+> @ico 🦩
+> @tag #31
+> At the houses on the southeast end of Belpoint island where flamingos are being burned, it is at the top of the lighthouse that is also the Belpoint Lighthouse WAiNK scan.
+- Belpoint
+> @ico 🦩
+> @tag #32
+> On the bay northwest of the the houses on Belpoint island, beside the tipped over boat.
+- Belpoint
+> @ico 🦩
+> @tag #33
+> On the west beach of Belpoint island where the containers and burning flamingos are located, beside the burning pile.
+- Belpoint
+> @ico 🦩
+> @tag #34
+> On the west beach of Belpoint island where the containers and burning flamingos are located, inside the open container.
+- Belpoint
+> @ico 🦩
+> @tag #35
+> On the west beach of Belpoint island where the containers and burning flamingos are located, on top of the yellow container sitting partially in the water.
+- Belpoint
+> @ico 🦩
+> @tag #36
+> At the north end of Belpoint island, by the dock near the house in the water.
+- Belpoint
+> @ico 🦩
+> @tag #37
+> At the north end of Belpoint island, by the dock near the house in the water.
+### Condado de Vice-Dale (39)
+- South Vice-Dale County
+> @ico 🦩
+> @tag #38
+> West of T.H. Power Station in the vertical line swamp area, on the 6th lower row from the right, on the north tip near the pair of islands. Watch out for all of the gators in this area.
+- Hamlet
+> @ico 🦩
+> @tag #39
+> West of Hamlet Thrift, in front of the green house directly west of the Hamlet Police Department building.
+- Hamlet
+> @ico 🦩
+> @tag #40
+> West of Ramon’s Groceries store, on the southeast corner of the eastern L shaped house in the group of 3.
+- Hamlet
+> @ico 🦩
+> @tag #41
+> West of Hamlet – BMX Stunt Run race start point, in an empty yard filled with trash.
+- Bluegrass
+> @ico 🦩
+> @tag #42
+> West of Phil’s Ammu-Nation, in a shipping container near a group of white gazebos.
+- Peacock Bay
+> @ico 🦩
+> @tag #43
+> North of the Peacock Estates island, in the yard of a stone church building near a bunch of other plastic flamingos around a pond.
+- Southside
+> @ico 🦩
+> @tag #44
+> Northwest of Joyeria Empeños pawn shop, in front of a house on the east side of the road.
+- Southside
+> @ico 🦩
+> @tag #45
+> North of Reggie’s Family Soul Food restaurant, in the empty corner lot by a pile of trash.
+- Southside
+> @ico 🦩
+> @tag #46
+> Directly north of Kamar Devon Community Center robbery location, in front of a house.
+- Peacock Bay
+> @ico 🦩
+> @tag #47
+> Southeast of Los Bollos – Peacock Bay, in front of a house directly across the street from the Colossus WAiNK scan.
+- Catalan Key
+> @ico 🦩
+> @tag #48
+> Inside the aquarium area, on the north side of the long pond area with flamingos inside, beside a green cart.
+- Catalan Key
+> @ico 🦩
+> @tag #49
+> Inside the aquarium area, on the north side of the long pond area with flamingos inside, beside a green cart.
+- Gloriana Key
+> @ico 🦩
+> @tag #50
+> On the beach in the bay south of the water treatment plant, standing nearby a group of other plastic flamingos on the ground.
+- Tequesta
+> @ico 🦩
+> @tag #51
+> East of Fleeca – Tequesta, on top of a rock water feature in front of the square building.
+- Salton
+> @ico 🦩
+> @tag #52
+> West of Marbles – Salton, in front of the yellow house.
+- Salton
+> @ico 🦩
+> @tag #53
+> East of Vice City Firearms, inside the angular building on the edge of the river. Break open one of the garage doors on the back and the flamingo is inside near some other plastic flamingos.
+- West Vice-Dale County
+> @ico 🦩
+> @tag #54
+> West of 247 – West Vice-Dale County, on the corner of the green bathroom building.
+- West Vice-Dale County
+> @ico 🦩
+> @tag #55
+> Northeast of Pay’n’Spray – West Vice-Dale County, in the northeast corner of the construction site near a couple other plastic flamingos.
+- Little Cuba
+> @ico 🦩
+> @tag #56
+> Southwest of Little Cuba Souvenir Store, in the front yard of a beige house.
+- Downtown
+> @ico 🦩
+> @tag #57
+> South of Top Fun Drones – Downtown start point, on the east side of the orange tent structures.
+- Balsero
+> @ico 🦩
+> @tag #58
+> South of Cuban Food Counter (in the large flea market area) in an area with a bunch of plants, but the electrical box at the south fence.
+- Balsero
+> @ico 🦩
+> @tag #59
+> West of Crown Jewels (in the large flea market area) beside another plastic flamingo in one of the pathways between stalls.
+- Balsero
+> @ico 🦩
+> @tag #60
+> West of Crown Jewels (in the large flea market area) on a shelf in a hallway leading to the outer wall of the area.
+- Balsero
+> @ico 🦩
+> @tag #61
+> South of Zotico’s bar (in the large flea market area) by a concrete barrier beside the road.
+- Rockridge
+> @ico 🦩
+> @tag #62
+> West of Salon Belle hair salon, along the river edge near a bunch more plastic flamingos.
+- Rockridge
+> @ico 🦩
+> @tag #63
+> Inside Dorado Pawn Shop, in the back hallway leaning against the wall.
+- Bayside
+> @ico 🦩
+> @tag #64
+> Southeast of Aldernaey Joe’s – Bayside, in the Sumerian Hotel building. Take the elevator in the lobby up to the 5th floor area, then it is to the south by a large chess board.
+- Crosstown
+> @ico 🦩
+> @tag #65
+> East of Cross My Heart Tattoos, in the empty lot directly behind the building.
+- Crosstown
+> @ico 🦩
+> @tag #66
+> Southeast of Jack of Hearts, in an empty corner lot by a “For Sale” sign.
+- La Perle
+> @ico 🦩
+> @tag #67
+> Southeast of Aunt Zola’s Soul Food restaurant, in the front yard of a house with other lawn decorations.
+- La Perle
+> @ico 🦩
+> @tag #68
+> Northwest of the apartment where Tyrone is located, in the center of the “C” shaped building on ground level.
+- Balsero
+> @ico 🦩
+> @tag #69
+> West of Drip Drops clothing store by the bridge between Balsero and La Perle, lying down on one of the wooden walkways beneath the bridge.
+- La Perle
+> @ico 🦩
+> @tag #70
+> Northeast of Zak’s Liquor in the large warehouse yard, along the north wall in a group of other plastic flamingos.
+- Decor District
+> @ico 🦩
+> @tag #71
+> Southwest of Nola – Decor District, on the rooftop of the building in a grassy area. You can reach the roof of the building with the escalator and stairwell east of the store.
+- Ocean Beach
+> @ico 🦩
+> @tag #72
+> East of LTD Gas – Ocean Beach, on the southwest corner of the thin apartment building.
+- Ocean Beach
+> @ico 🦩
+> @tag #73
+> West of Callus – Ocean Beach shoe store, on the balcony of a building. You can reach it with the stairs on the east side of the building.
+- Ocean Beach
+> @ico 🦩
+> @tag #74
+> South of WHS – Ocean Beach shoe store, in front of a house backing the park.
+- Rialto Islands
+> @ico 🦩
+> @tag #75
+> On the south end of Vespucci Island in the construction area, it is sitting right on the rocks off the edge of the island. Be careful of the construction workers calling the police on you.
+- Washington Beach
+> @ico 🦩
+> @tag #76
+> On Washington Island southeast of Pay’n’Spray – Washington Beach, in front of a long building hiding in the corner behind a bush.
+### Condado de Kelly (19)
+- Buckskin Swamp
+> @ico 🦩
+> @tag #77
+> Northeast of Kowaachobee Cafe & Bar in the swamp north of the road, in the middle of a wrecked campsite.
+- Buckskin Swamp
+> @ico 🦩
+> @tag #78
+> Northeast of Kowaachobee Cafe & Bar in the swamp north of the road, on the ground by a destroyed tree near a bunch of other plastic flamingos.
+- Draper Island
+> @ico 🦩
+> @tag #79
+> On the smaller garage dump island southwest of Draper Island, at the very top, under a tipped over fridge near the other two plastic flamingos.
+- Port Gellhorn
+> @ico 🦩
+> @tag #80
+> Northwest of Dirt Merchants mod shop, in front of the like pink house.
+- Port Gellhorn
+> @ico 🦩
+> @tag #81
+> North of Moses’ shop, on the corner of the green house.
+- Port Gellhorn
+> @ico 🦩
+> @tag #82
+> Northeast of Delights Cabaret, in front of the marked office of The Avery Inn building.
+- Port Gellhorn
+> @ico 🦩
+> @tag #83
+> West of Dunk’s Trailer, in front of the purple trailer.
+- Port Gellhorn
+> @ico 🦩
+> @tag #84
+> In the most western set of houses in the town, in the pool across the street from the house with all the balloons outside.
+- Port Gellhorn
+> @ico 🦩
+> @tag #85
+> East of La Cascara Motel Kolt & Associates robbery location in the trailer park, in front of the small white shack closest to the train bridge.
+- Port Gellhorn
+> @ico 🦩
+> @tag #86
+> North of Cash Flow payday loans, inside the middle long building on the east edge of the rundown drive-in theater parking lot.
+- Port Gellhorn
+> @ico 🦩
+> @tag #87
+> Southwest of Wasteland Off-Road mod shop, in the yard of a blue house with a bunch more plastic flamingos.
+- Port Gellhorn
+> @ico 🦩
+> @tag #88
+> North of Wasteland Off-Road mod shop, on the roof of a yellow house beside a couch.
+- Port Gellhorn
+> @ico 🦩
+> @tag #89
+> On the very northeast tip of Port Gellhorn on the border with Manifest Canyon, on a section of muddy ground in the middle of the river near a bunch of other plastic flamingos.
+- Ambrosia
+> @ico 🦩
+> @tag #90
+> At the very south end of Ambrosia past the train yard, on the west edge of the concrete slab under the bridge with a bunch more plastic flamingos.
+- Ambrosia
+> @ico 🦩
+> @tag #91
+> East of Top Fun Drones – Ambrosia, on the corner of the blue house on the north side of the farm.
+- Ambrosia
+> @ico 🦩
+> @tag #92
+> West of The Thirsty Wolf bar, inside the build covered in flags with the shop stalls inside.
+- Ambrosia
+> @ico 🦩
+> @tag #93
+> Southeast of Captain Starlings Barber Shop, on the front corner of a house, beside the one with the “Buddy Krever” flag over the garage door.
+- Ambrosia
+> @ico 🦩
+> @tag #94
+> South of Biff’s Gun Supply, in the front yard of a house across the street from a arch roof building that Final Chapter bikers stand outside of.
+- Ambrosia
+> @ico 🦩
+> @tag #95
+> Southwest of Biff’s Gun Supply, in front of one of the green townhouses on the east side of the curved road.
+### Condado de Leonard (13)
+- Belville
+> @ico 🦩
+> @tag #96
+> South of Druthers State Bank, in the back yard of a house beside another pink flamingo.
+- Belville
+> @ico 🦩
+> @tag #97
+> North of Empowered Electronics store, on the front lawn of a large enterable house.
+- Waning Sands
+> @ico 🦩
+> @tag #98
+> At the south end of Waning Sands, on a muddy spot in the river directly south of the large neighbourhood.
+- Waning Sands
+> @ico 🦩
+> @tag #99
+> At the south end of Waning Sands in the large neighbourhood, in the backyard of the house southwest of the pond with the covered pool.
+- Waning Sands
+> @ico 🦩
+> @tag #100
+> At the south end of Waning Sands in the large neighbourhood, in the backyard of the house southwest of the pond with the covered pool.
+- Waning Sands
+> @ico 🦩
+> @tag #101
+> Southeast of Alpha Sports – Waning Sands, in the top right row of rectangular houses, on the east side in the middle of the row.
+- Waning Sands
+> @ico 🦩
+> @tag #102
+> On the southeast tip of Waning Sands, the pink house one south of the open square house. Go in the side door of the garage and the flamingo is on the back wall, along with a collectible card.
+- Waning Sands
+> @ico 🦩
+> @tag #103
+> On the southeast tip of Waning Sands, the pink house one south of the open square house. Go to the back of the house where the flamingo is in the middle of the pink flower bushes.
+- North Leonard County
+> @ico 🦩
+> @tag #104
+> In Lake Leonida, on the small round island near the north shore, beside an overturned boat.
+- Richard Barebone State Park
+> @ico 🦩
+> @tag #105
+> On the east shore of the park near the shipwreck with all of the plastic flamingos on the ground, slightly north of the shipwreck lying on a rock.
+- Richard Barebone State Park
+> @ico 🦩
+> @tag #106
+> On the east shore of the park near the shipwreck with all of the plastic flamingos on the ground, inside the shipwreck on the ground.
+- Little Hardin Island
+> @ico 🦩
+> @tag #107
+> South of the lighthouse on the north tip of the island, sitting inside a small rocky hole right along the water.
+- Little Hardin Island
+> @ico 🦩
+> @tag #108
+> South of the lighthouse on the north tip of the island, sitting inside a small rocky hole right along the water, slightly north of the previous hole.
+### Condado de Lummox (17)
+- Mount Kalaga National Park
+> @ico 🦩
+> @tag #109
+> Northwest of Mount Kalaga – Cycling Trail race start point, jump off the south side of the bridge and swim into the cave, then the flamingo is in the northeast corner.
+- Grayson
+> @ico 🦩
+> @tag #110
+> Directly northeast of Ledford Motorcycle Workshop mod shop, in the front yard of the house.
+- Moreau
+> @ico 🦩
+> @tag #111
+> Northeast of 247 Gas – West Kalaga, on the north side of the river in the area full of junk, lying on a rock.
+- Moreau
+> @ico 🦩
+> @tag #112
+> Northeast of 247 Gas – West Kalaga, on the north side of the river in the area full of junk, on the opposite side of the train cars northwest of the previous flamingo near the fire pit.
+- Moreau
+> @ico 🦩
+> @tag #113
+> East of Buck Creek Country Store gas station, on the shore east of the ranger station with a bunch of other plastic flamingos.
+- Saint Attaway Islands
+> @ico 🦩
+> @tag #114
+> Northeast of Buck Creek Country Store gas station, on the southern island in the Saint Attaway Islands area. On the west side near the sand on the map there is a cave with a bunch of plastic flamingos inside. The first flamingo is just inside the cave. You can use Focus + while not aiming to highlight to correct flamingos if you are having trouble spotting them in the cave.
+- Saint Attaway Islands
+> @ico 🦩
+> @tag #115
+> Same as above, slightly further into the cave possible underneath a couple other flamingos.
+- Bonanza
+> @ico 🦩
+> @tag #116
+> Northwest of the town on the opposite pier from the robbery location, on the rocks near a bunch of other plastic flamingos.
+- Bonanza
+> @ico 🦩
+> @tag #117
+> Southwest of the town on the small island on the south edge of the region border, on the west tip of the island slightly away from the rest of the flamingos.
+- Featherstone Islands
+> @ico 🦩
+> @tag #118
+> At the Wreck of the Meerwunder, on the east side of the ship by the long metal arm on the ground.
+- Featherstone Islands
+> @ico 🦩
+> @tag #119
+> At the Wreck of the Meerwunder, slightly west of the previous flamingo on top of a container.
+- Featherstone Islands
+> @ico 🦩
+> @tag #120
+> At the Wreck of the Meerwunder, between the two side by side containers slightly in the water.
+- Featherstone Islands
+> @ico 🦩
+> @tag #121
+> At the Wreck of the Meerwunder, west of the containers on the beach.
+- Featherstone Islands
+> @ico 🦩
+> @tag #122
+> At the Wreck of the Meerwunder, west of the containers on the beach.
+- Featherstone Islands
+> @ico 🦩
+> @tag #123
+> Northwest of the Wreck of the Meerwunder on the next island, on the beach with a large number of other plastic flamingos.
+- Featherstone Islands
+> @ico 🦩
+> @tag #124
+> Northwest of the Wreck of the Meerwunder on the next island, on the beach in the bay north of the prior flamingo on the ground.
+- Featherstone Islands
+> @ico 🦩
+> @tag #125
+> On the very northeast tip of the large island, standing in the water near a bunch of other plastic flamingos.
+## Playlists únicas – 2 de 2
+- The Sniper of La Perle
+> @ico 🎵
+> @tag playlist
+> Obtaining The Sniper of La Perle Unique Playlist requires scanning 4 posters that are spread around the Vice City areas of La Perle and Crosstown. Unfortunately you aren’t able to determine if you have scanned a poster already without going back to the same location and scanning it again. After scanning all 4 posters the playlist can be listened to through a car radio or headphones under On Demand > The Sniper of La Perle.
+> Vice City > La Perle, poster by the cashier inside restaurant Aunt Zola’s Soul Food.
+> Vice City > La Perle, poster on the table directly beside the entrance inside tattoo studio TWA Ponya Tattoo.
+> Vice City > La Perle, poster on the counter beside the clerk inside clothing store Drip Drops.
+> Vice City > Crosstown, inside the Jack of Hearts club, on the second floor in the eastern recording booth on a crate.
+- The Vault Radio
+> @ico 🎵
+> @tag playlist
+> Obtaining The Vault Radio Unique Playlist requires scanning 1 poster that is located inside The Vault Nightclub. After scanning the poster the playlist can be listened to through a car radio or headphones under Radio > The Vault.
+> Vice City > Downtown, inside the entrance of The Vault nightclub, scan the red poster.
+## Estilos descobertos – 70 de 79
+> 13 estilos de revista do Jason, 15 da Lucia, 17 tatuagens de revista e 34 relógios de luxo. As revistas são escaneadas com o Waink; os relógios são itens dourados, em geral em Operações de Gangue.
+### Estilos de revista do Jason (13)
+- Square Goatee
+> @ico 👕
+> @tag #1
+> Condado de Mariana
+- Red Braided Cornrows Top Knot
+> @ico 👕
+> @tag #2
+> Condado de Mariana
+> On the roof.
+- Cowboy Horseshoe Moustache
+> @ico 👕
+> @tag #3
+> Condado de Mariana
+- Mutton Chops
+> @ico 👕
+> @tag #4
+> Condado de Mariana
+- Green & Red Shards Buzz Cut
+> @ico 👕
+> @tag #5
+> Condado de Vice-Dale
+- Rainbow Leopard Buzz Cut
+> @ico 👕
+> @tag #6
+> Condado de Vice-Dale
+- Hipster Mustache
+> @ico 👕
+> @tag #7
+> Condado de Vice-Dale
+> Find on the Terrace of the hotel.
+- Light Blonde Wave Spikes
+> @ico 👕
+> @tag #8
+> Condado de Vice-Dale
+- Lumberjack
+> @ico 👕
+> @tag #9
+> Condado de Vice-Dale
+- Rose Buzz Cut
+> @ico 👕
+> @tag #10
+> Condado de Vice-Dale
+- Van Dyke
+> @ico 👕
+> @tag #11
+> Condado de Vice-Dale
+- Blonde-Brown Side Part Curtains
+> @ico 👕
+> @tag #12
+> Condado de Vice-Dale
+> Enter the Emerald Hotel and ride the elevator to the pool.
+- Platinum Undercut Mullet
+> @ico 👕
+> @tag #13
+> Condado de Kelly
+### Estilos de revista da Lucia (15)
+- Pop Star
+> @ico 👕
+> @tag #1
+> Condado de Mariana
+- Sunset Beach
+> @ico 👕
+> @tag #2
+> Condado de Mariana
+- High Bun & Mymy Clip
+> @ico 👕
+> @tag #3
+> Condado de Mariana
+- Gothic Garnet
+> @ico 👕
+> @tag #4
+> Condado de Vice-Dale
+- Ear Web Buzz Cut
+> @ico 👕
+> @tag #5
+> Condado de Vice-Dale
+- 80’s Pop Shimmer
+> @ico 👕
+> @tag #6
+> Condado de Vice-Dale
+- Rose High Twin Buns – Room 05
+> @ico 👕
+> @tag #7
+> Condado de Vice-Dale
+- Floral Bun & Wavy Framing
+> @ico 👕
+> @tag #8
+> Condado de Vice-Dale
+- Tiger Eyes
+> @ico 👕
+> @tag #9
+> Condado de Vice-Dale
+- Pixie Cut
+> @ico 👕
+> @tag #10
+> Condado de Vice-Dale
+> Enter Albany Hotel through side entrance from southwest corner of building. Take elevator up and then go up the stairs to reach the roof. Climb two ladders, then drop down to a terrace with a spa.
+- Orange-Purple Neon Cat Eye
+> @ico 👕
+> @tag #11
+> Condado de Vice-Dale
+> Take east elevator in hotel up to the penthouse.
+- Spiky Bun & Framing
+> @ico 👕
+> @tag #12
+> Condado de Vice-Dale
+> Use vender entrance to Annabelle Hotel at street level on Thompson Avenue.
+> Take the elevator up. Take the path straight out of the elevator to the roof.
+- Diamond Adorned Pink Cat Eye
+> @ico 👕
+> @tag #13
+> Condado de Leonard
+- Smokey Blue
+> @ico 👕
+> @tag #14
+> Condado de Kelly
+- Lila-Brown 90s Beachy Wave
+> @ico 👕
+> @tag #15
+> Condado de Kelly
+### Tatuagens de revista (17)
+- The Freedom Raft
+> @ico 👕
+> @tag #1
+> Condado de Mariana
+- Backyard Wrestler Belt & Luchadora
+> @ico 👕
+> @tag #2
+> Condado de Vice-Dale
+- Humanatee and Seductive Mermaid
+> @ico 👕
+> @tag #3
+> Condado de Vice-Dale
+- Vice City Monster Sculpture
+> @ico 👕
+> @tag #4
+> Condado de Vice-Dale
+> Underneath bridge at Neptune statue’s feet.
+- The Tower Tarot & the High Priestess
+> @ico 👕
+> @tag #5
+> Condado de Kelly
+- Men Are From Mars & Women Are From Venus
+> @ico 👕
+> @tag #6
+> Condado de Kelly
+- Tee’d Off Dino
+> @ico 👕
+> @tag #7
+> Condado de Kelly
+- Bridge to Enlightenment
+> @ico 👕
+> @tag #8
+> Condado de Kelly
+- Circle of Hell Skull
+> @ico 👕
+> @tag #9
+> Condado de Kelly
+- Home Sweet Home
+> @ico 👕
+> @tag #10
+> Condado de Kelly
+- Glide or Die Hovercraft
+> @ico 👕
+> @tag #11
+> Condado de Kelly
+- Beached Cargo
+> @ico 👕
+> @tag #12
+> Condado de Lummox
+- Wandering Cowboy & Wandering Cowgirl
+> @ico 👕
+> @tag #13
+> Condado de Lummox
+- Zombie Deer
+> @ico 👕
+> @tag #14
+> Condado de Lummox
+> Complete the “Pet Semetary” Easter Egg to open the building.
+- Fairyland Forest Gnome
+> @ico 👕
+> @tag #15
+> Condado de Lummox
+- Graffiti Point
+> @ico 👕
+> @tag #16
+> Condado de Lummox
+- Even Death Can’t Part Us & One Life, One Love
+> @ico 👕
+> @tag #17
+> Condado de Lummox
+### Relógios de luxo (34)
+- Novak Laurent Alcazar (Steel & Opaline Salmon)
+> @ico 👕
+> @tag #1
+> Condado de Mariana
+> Upstairs inside a house. You must have finished Chapter 3: Yasmani’s Jewelry Jobs to break the door.
+- B&G Ark Royal Quantum (Black)
+> @ico 👕
+> @tag #2
+> Condado de Mariana
+> In the gang hideout, upstairs in the house.
+- Crowex Octane ‘Elite’ (‘Bobby Ambrose’ Gold)
+> @ico 👕
+> @tag #3
+> Condado de Mariana
+> In the gang hideout, upstairs on small table.
+- B&G Royal Ashore Chrono (Navy)
+> @ico 👕
+> @tag #4
+> Condado de Mariana
+> Upstairs in a villa, on small white table between 2 black chairs.
+- Novak Laurent Argonaut (Steel)
+> @ico 👕
+> @tag #5
+> Condado de Mariana
+> Inside a house in the bedroom.
+- B&G Royal Ashore (‘Croc-O-Dial’ Seafoam)
+> @ico 👕
+> @tag #6
+> Condado de Mariana
+> On the upper floor of the villa, next to bed.
+- Crowex Ambassador (Diamonds & Platinum)
+> @ico 👕
+> @tag #7
+> Condado de Mariana
+> On upper floor of villa, below TV.
+- B&G Ark Royal Ashore (Lucia)
+> @ico 👕
+> @tag #8
+> Condado de Mariana
+> In the floor safe of the shipwrecked yacht. The safe code is 731997 (which is found behind painting).
+- B&G Ark Royal Ashore (Rose)
+> @ico 👕
+> @tag #9
+> Condado de Vice-Dale
+> Inside the gang hideout, in kitchen.
+- Novak Laurent Argonaut (Bijoux Fantaisie)
+> @ico 👕
+> @tag #10
+> Condado de Vice-Dale
+> Inside the gang hideout on table.
+- B&G Ark Royal Ashore (Black Ceramic)
+> @ico 👕
+> @tag #11
+> Condado de Vice-Dale
+> Inside the airport building in the Lost & Found room.
+- Crowex Octane “Plutus”
+> @ico 👕
+> @tag #12
+> Condado de Vice-Dale
+> On the top floor of a building, in a bedroom.
+- Novak Laurent Argonaut (Haute Fantaisie)
+> @ico 👕
+> @tag #13
+> Condado de Vice-Dale
+> Climb up onto the roof then drop down to the balcony.
+- Crowex Ambassador (Rose Gold)
+> @ico 👕
+> @tag #14
+> Condado de Vice-Dale
+> Inside Terminal E at the port, on shelf with gift bags.
+- Novak Laurent Haute Grandeur (Yellow Gold & Opaline White)
+> @ico 👕
+> @tag #15
+> Condado de Vice-Dale
+> On second floor, in a safe.
+- Crowex Ambassador (Gold)
+> @ico 👕
+> @tag #16
+> Condado de Vice-Dale
+> In “Casa Guardia” Illegal Gang Operation from Guardia Brothers. Inside the building go up the stairs to the top floor.
+- B&G Ark Royal Ashore (White Gold & Sapphire Pavé)
+> @ico 👕
+> @tag #17
+> Condado de Vice-Dale
+> In the gang hideout, upstairs in office.
+- Crowex Submerge (Yellow Gold & Green)
+> @ico 👕
+> @tag #18
+> Condado de Vice-Dale
+> Enter the white building by breaking through the door in the south-east corner on the outside. Then go through the two white doors straight ahead to find a room with a talking robot. Flip off the robot by pressing + / + . This opens a hidden compartment in its chassis that holds the watch.
+- Crowex Octane “Midas” (Diamonds & Gold)
+> @ico 👕
+> @tag #19
+> Condado de Vice-Dale
+> Found in the gang hideout on desk.
+- Novak Laurent Argonaut (Rose Gold)
+> @ico 👕
+> @tag #20
+> Condado de Vice-Dale
+> Inside a safe in the building.
+- Crowex Ambassador “Breakfast” (Platinum)
+> @ico 👕
+> @tag #21
+> Condado de Vice-Dale
+> Inside a safe on first floor, code 955214 (code found on the roof).
+- Crowex Ambassador (Diamonds & Gold)
+> @ico 👕
+> @tag #22
+> Condado de Vice-Dale
+> On the upper floor in front of the TV.
+- B&G Ark Royal Ashore Chrono (Rose)
+> @ico 👕
+> @tag #23
+> Condado de Vice-Dale
+> On upper floor of a villa on small table.
+- Crowex Octane “Kaleidoscope” (Gold & Sapphire)
+> @ico 👕
+> @tag #24
+> Condado de Vice-Dale
+> On the upper floor of a villa on table.
+- B&G Ark Royal Quantum (Navy)
+> @ico 👕
+> @tag #25
+> Condado de Vice-Dale
+> In the garage.
+- Crowex Submerge “Ratface”
+> @ico 👕
+> @tag #26
+> Condado de Vice-Dale
+> Take west elevator of hotel to the penthouse. Then go outside using the southwest door to find this on the rooftop.
+- Novak Laurent Haute Grandeur (Platinum & Lacquered Green)
+> @ico 👕
+> @tag #27
+> Condado de Vice-Dale
+> On a rooftop in the south of Ocean Beach. Use a helicopter to land on the roof and you’ll find it on a couch, in front of a small pool with a flamingo.
+- B&G Ark Royal Ashore (Silver)
+> @ico 👕
+> @tag #28
+> Condado de Vice-Dale
+> You must be solo, and it must be during the morning for this random event to appear. Go up and down the beach until you hear a dog barking. Follow it to the luxury watch.
+- Novak Laurent Haute Grandeur (Platinum & Lacquered Red)
+> @ico 👕
+> @tag #29
+> Condado de Vice-Dale
+> Reward for completing random encounter with Robbed Naked Man named “Gene”, he’s found randomly around Ocean Beach (seemingly more likely in the evening). Drive around until you find a naked guy along any street in Ocean Beach who asks for your help to drive him home. It’s a random spawn anywhere in Ocean Beach, just drive up and down every street, if it doesn’t spawn anywhere save & reload and repeat. When you find the naked guy, accept to drive him home to Rialto Island. Back at his home, back him up by telling his wife you’re an old friend to him an alibi for the night. He then gives you this watch as a reward.
+- B&G Ark Royal Ashore ‘Titanic’ (Black Rose)
+> @ico 👕
+> @tag #30
+> Condado de Leonard
+> Inside a villa in bedroom.
+- Crowex Octane “Orca” (Platinum)
+> @ico 👕
+> @tag #31
+> Condado de Kelly
+> Inside the bowling alley gang hideout, in a backoffice on table.
+- Crowex Ambassador “Sprunk” (Platinum)
+> @ico 👕
+> @tag #32
+> Condado de Lummox
+> On upper floor of a house on beside table.
+- Novak Laurent Haute Grandeur (Platinum & Lacquered Blue)
+> @ico 👕
+> @tag #33
+> Condado de Lummox
+> Use a helicopter to land on top of the containers. You’ll find this in the yellow container at the top, requires the Cut-Off Tool to break the lock on it (from Chapter 3: Meet the Heders).
+- currently unknown
+> @ico 👕
+> @tag #34
+> Condado de Lummox
+## Target Decks do Bret – 15 de 15
+> Só Jason. Depois de Veteran Hunted (Meet Bret). Animal em estado bom ou perfeito. Os 3 últimos têm os animais únicos (qualquer um dá o troféu Fair Game).
+- Adrenal Glands and Venison
+> @ico 🦌
+> @tag Deck 1
+- Hog Endocrine Glands
+> @ico 🦌
+> @tag Deck 2
+- Cane Toad Venom Glands
+> @ico 🦌
+> @tag Deck 3
+- Rattlesnake Venom and an Armadillo Shell
+> @ico 🦌
+> @tag Deck 4
+- Black Fur and Predator Glands
+> @ico 🦌
+> @tag Deck 5
+- Crocodile Meat and Cottonmouth Glands
+> @ico 🦌
+> @tag Deck 6
+- White Fur and Feathers
+> @ico 🦌
+> @tag Deck 7
+- Boar Meat and Bear Meat
+> @ico 🦌
+> @tag Deck 8
+- Turtle Shells and Iguana Genes
+> @ico 🦌
+> @tag Deck 9
+- Musk Glands and Gator Skin
+> @ico 🦌
+> @tag Deck 10
+- Iguana Glands and Turtle Meat
+> @ico 🦌
+> @tag Deck 11
+- Rare Pelts and Rarer Glands
+> @ico 🦌
+> @tag Deck 12
+- Snapmatic Panther
+> @ico 🦌
+> @tag Deck 13
+- Snapmatic Coyote
+> @ico 🦌
+> @tag Deck 14
+- Snapmatic White Fox
+> @ico 🦌
+> @tag Deck 15
+## Animais únicos Snapmatic – 9 (troféu Fair Game: 1)
+> Bret manda dicas. Tire foto da carcaça e ligue para ele: o troféu Fair Game cai na hora.
+- Snapmatic Panther (part of Bret’s Target Decks)
+> @ico 🐆
+> @tag #1
+> Clue: Bret mentioned it has been seen stalking on Belpoint Island.
+> Reward: $8,600 – $15,000
+> You can hunt the panther with the SM-69. To find it you can run along the main road running down the middle of the island. There aren’t many animals, so look for scent trails, or the large red highlight of the panther. Once you spot it don’t get too close as the panther will attack you. Shoot it in the head with the SM-69 to get the shot, then send a photo to Bret to have him come pick it up.
+- Snapmatic Black Bear
+> @ico 🐆
+> @tag #2
+> Clue: Bret mentioned it has been sighted south of Hamlet.
+> Reward: $6,800 – $12,000
+> Bring a scoped Mediator or a heavy rifle and scan the rocky treeline just south of town where its scent trails usually pop up. Keep your distance so it doesn’t charge you, drop it with a headshot, and send Bret a Snapmatic photo of the carcass.
+- Snapmatic Alligator
+> @ico 🐆
+> @tag #3
+> Clue: Bret said it lurks somewhere between Wetman Bay and Cottonmouth Lake.
+> Reward: $16,250 – $28,250
+> Bring the Mediator or a sniper rifle and stick to the shoreline around the mangroves where it usually sits out in the open. It’s too heavy to carry off the island, so just take a Snapmatic photo of the body once it’s down to get your payout.
+- Snapmatic Golf Course Alligator
+> @ico 🐆
+> @tag #4
+> Clue: Bret said it has been seen near the 4th hole at Leaf Links.
+> Reward: $14,250 – $25,000
+> Head over to the pond by the 4th green early in the morning before security spots you with a weapon out, and use a suppressed Mediator for a quick headshot. Snap a photo of the carcass right away and get off the course before the cops show up.
+- Snapmatic Coyote (part of Bret’s Target Decks)
+> @ico 🐆
+> @tag #5
+> Clue: Bret said it might be prowling around some farms north of Belville.
+> Reward: $9,500 – $16,750
+> You can hunt the coyote with the Mediator. If you don’t have a scope on it then it can be very helpful here to spot the coyote from farther away. It seems to typically stay around the water in the ditch east of the field, so check around there for scent trails. Once you find it you will need to take it to Bret’s shop yourself to turn it in.
+- Snapmatic White Fox (part of Bret’s Target Decks)
+> @ico 🐆
+> @tag #6
+> Clue: Bret said it has been seen near Howe Dairy in north Emerald Springs.
+> Reward: $10,500 – $18,250
+> You can hunt the fox with the Mediator. Again a scope can be very helpful to shoot it from farther away. You are likely to find the fox near one of the small ponds in the area, potentially right beside the highway.
+- Snapmatic Wild Boar
+> @ico 🐆
+> @tag #7
+> Clue: Bret said it roams somewhere near the old radar station on Wild Hog Point.
+> Reward: $10,500 – $18,250
+> Take the Mediator or a bow with heavy arrows and check the muddy brush just south of the old radar dish for scent trails. It will charge if you spook it, so drop it from mid-range and either haul the body to Bret’s shop or take a photo if you don’t have a truck with you.
+- Snapmatic Swamp Alligator
+> @ico 🐆
+> @tag #8
+> Clue: Bret mentioned it can be spotted somewhere deep inside Buckskin Swamp.
+> Reward: $7,900 – $13,750
+> Walk along the shallow mudbanks near the sunken shack in the middle of the swamp and keep your tracking sense up so it doesn’t jump you from the water. Aim right behind the eyes with the Mediator, then take a Snapmatic photo of the body to claim your reward.
+- Snapmatic Buck
+> @ico 🐆
+> @tag #9
+> Clue: Bret mentioned it might be found near the coast northeast of Grayson.
+> Reward: $6,400 – $11,250
+> Use the Mediator with a scope so you can line up a clean headshot before it bolts. Check the wooded clearing just past the coastal cliffs for tracks, then load the carcass into your vehicle and drive it back to Bret’s shop yourself.
+## Garagens à venda – 8 (troféu Little Boxes)
+> Compradas no app Vice City Real Estate, depois de Daily Driver (Cap. 2). Total $160.000. As garagens de história e de recompensa não contam.
+- Mitchell Auto Center
+> @ico 🅿️
+> @tag #1
+> @tag $4000
+> $4000 · 1 Parking Spot
+- 7th Avenue Garage
+> @ico 🅿️
+> @tag #2
+> @tag $12,000
+> $12,000 · 1 Parking Spot
+- Vela Rota Driver Garage
+> @ico 🅿️
+> @tag #3
+> @tag $24,000
+> $24,000 · 1 Parking Spot
+- Persistence Road Garage
+> @ico 🅿️
+> @tag #4
+> @tag $7,600
+> $7,600 · 1 Parking Spot
+- Wyatt Motors
+> @ico 🅿️
+> @tag #5
+> @tag $21,600
+> $21,600 · 1 Parking Spot
+- Bonita Court Garage
+> @ico 🅿️
+> @tag #6
+> @tag $34,000
+> $34,000 · 1 Parking Spot
+- Atlantic Court Garage
+> @ico 🅿️
+> @tag #7
+> @tag $40,000
+> $40,000 · 1 Parking Spot
+- Store n’ Bolt
+> @ico 🅿️
+> @tag #8
+> @tag $16,800
+> $16,800 · 1 Parking Spot

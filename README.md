@@ -26,6 +26,22 @@ The Gwent cards and players are not in the main guide: `tools/strip_gwent.py` re
 
 `tools/build_trophies.py` builds `guides/trofeus.txt` (all 78 achievements plus the PlayStation platinum, missable ones flagged as the guide marks them), each linked to the main guide.
 
+## GTA VI guides
+
+`tools/build_gta6.py` builds five guides in `guides/gta6-*.txt` from the PowerPyx GTA VI guides (personal use; the pages are downloaded on demand and cached in the git-ignored `private/gta6-cache`):
+
+1. Trophies up to the platinum (55; written in Portuguese in `tools/gta6_trophies.py`; no trophy is flagged missable, because PowerPyx says there are none)
+2. The 100% checklist (35 requirements, `tools/gta6_checklist.py`)
+3. The 80 challenges (goals in Portuguese in `tools/gta6_challenges.py`, tips kept in English)
+4. Strangers & Freaks (which strands count for the trophy, missable and time-sensitive quests flagged)
+5. Collectibles and activities (about 1,200 locations: stunts, hoops, scans, robberies, races, shooting ranges and so on)
+
+Trophy items that finish a character questline are linked to the matching quest in guide 4, and the story trophy to "Story Completion" in guide 2. Location names and descriptions stay in English, as in the source. The script prints a count check for every list.
+
+## Themes
+
+Each game has its own look, picked by the game name (`themeOf` in `app.js`): The Witcher 3 (steel, red, gold), GTA VI (Vice City sunset) and a PlayStation-style home screen with a game row, a progress ring and the selected game panel. The CSS uses shadcn/ui-style tokens (card, badge, progress, radius) in plain CSS; the app has no build step, so shadcn itself (React and Tailwind) is not used.
+
 ## Progress safety
 
 Marks are stored with stable keys (item title + occurrence), so a guide update that moves items does not lose them. The app keeps up to 6 automatic copies of the progress (one per 6 hours, restore via Backup > "restaurar"), asks the browser for persistent storage, and "Backup" > "baixar" saves a file.
@@ -42,4 +58,4 @@ Repo Settings > Pages > Source: "Deploy from a branch". Pick the branch (for exa
 
 Connect the repo in Cloudflare Pages. Framework preset: none. Build command: empty. Output directory: `/`.
 
-When changing cached files, bump `CACHE` in `sw.js`.
+When changing cached files, bump `CACHE` in `sw.js`. The service worker serves the app offline (network first) and caches the Gwent art separately (`platinas-img`).

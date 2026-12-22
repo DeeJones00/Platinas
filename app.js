@@ -495,7 +495,7 @@ function vitrine() {
   const card = (it, i) => {
     const gameCap = it.game ? coverImg(it.game) : '';
     const ini = `<div class="ini" style="--h:${hue(it.name)}"><b>${initials(it.name)}</b></div>`;
-    const cover = gameCap || (it.src ? `${ini}<img alt="" src="${psnCover(it.src)}" loading="lazy" decoding="async" onerror="this.remove()">` : ini);
+    const cover = gameCap || (it.src ? `${ini}<img class="bgb" alt="" aria-hidden="true" src="${psnCover(it.src)}" loading="lazy" decoding="async" onerror="this.remove()"><img alt="" src="${psnCover(it.src)}" loading="lazy" decoding="async" onerror="this.remove()">` : ini);
     const has = it.done != null;
     const full = has && it.done === it.total;
     const badge = has ? `<div class="badge"><span class="count">${it.done}<small>/${it.total}</small></span>${cupSvg('plat' + (it.plat ? ' on' : ''), 'var(--plat)')}</div>` : '';

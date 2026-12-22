@@ -333,11 +333,14 @@ function sheet(titulo, opcoes) {
   };
   document.body.appendChild(bg);
 }
+const curTab = () => { try { return sessionStorage.getItem('tab') === 'vitrine' ? 'vitrine' : 'guias'; } catch { return 'guias'; } };
 const lastRead = () => { try { return JSON.parse(localStorage.getItem('lastRead') || 'null'); } catch { return null; } };
 
 // ---------- Navegacao ----------
 function go(r, pop) {
-  route = r; render(); window.scrollTo(0, 0);
+  if (r.name === 'home' && !r.tab) r = { ...r, tab: curTab() };
+  if (r.name === 'home') try { sessionStorage.setItem('tab', r.tab); } catch { /* sem storage */ }
+  route = r; if (r.name === 'home' && !r.tab) r.tab = curTab(); render(); window.scrollTo(0, 0);
   // historico do navegador: o gesto/botao Voltar do celular volta uma tela em vez de fechar o app
   if (!pop) try { history.pushState(r, ''); } catch { /* sem history */ }
 }
@@ -345,11 +348,11 @@ window.addEventListener('popstate', (e) => {
   const r = e.state && e.state.name && (e.state.name === 'home' || guides[e.state.id] || e.state.game) ? e.state : { name: 'home' };
   go(r, true);
 });
-try { history.replaceState({ name: 'home' }, ''); } catch { /* sem history */ }
+try { history.replaceState({ name: 'home', tab: 'guias' }, ''); } catch { /* sem history */ }
 back.onclick = () => {
-  if (route.name === 'read' || (route.name === 'edit' && route.id)) go({ name: 'game', game: guides[route.id]?.game });
+  if (route.name === 'read' || (route.name === 'edit' && route.id)) go({ name: 'game', game: guides[route.id]?.game, from: route.from });
   else if (route.name === 'edit') go({ name: 'game', game: route.game });
-  else go({ name: 'home' });
+  else go({ name: 'home', tab: route.from });
 };
 
 // Tema visual por jogo: a tela inicial usa o estilo PlayStation; dentro de um jogo vale o visual dele.
@@ -365,6 +368,8 @@ function applyTheme() {
 function render() {
   back.hidden = route.name === 'home' || route.name === 'game';
   document.querySelector('body > header').style.display = route.name === 'home' || route.name === 'game' ? 'none' : '';
+  if (route.name === 'home' && !route.tab) route.tab = curTab();
+  tabbar();
   actions.innerHTML = '';
   $('#hbar').innerHTML = '';
   applyTheme();
@@ -466,7 +471,7 @@ function bindSecs() {
   const m = $('#secall');
   if (m) m.onclick = () => { const open = all.some((b) => b.getAttribute('aria-expanded') === 'false'); all.forEach((b) => set(b, open)); m.textContent = open ? 'Recolher tudo' : 'Expandir tudo'; save(); };
 }
-function home() {
+function vitrine() {
   title.textContent = 'Platinas';
   const tot = { platina: 0, ouro: 0, prata: 0, bronze: 0 };
   let items, nTrof, nJogos;
@@ -524,7 +529,48 @@ function home() {
     ${nJogos ? `<button class="secall" id="secall">${secClosed().length ? 'Expandir tudo' : 'Recolher tudo'}</button>${shelves}` : '<p class="empty">Sua vitrine começa aqui.</p>'}`;
   const act = (el, fn) => { el.onclick = (e) => { e.preventDefault(); fn(); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
   bindSecs();
-  view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game })));
+  view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game, from: 'vitrine' })));
+}
+
+// ---------- Home: abas Guias / Vitrine ----------
+const TAB_ICONS = {
+  guias: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+  vitrine: '<path d="M7 3h10v4a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 12v5M8 21h8M10 17h4"/>',
+};
+function tabbar() {
+  let el = $('#tabbar');
+  if (route.name !== 'home') { if (el) el.hidden = true; document.body.classList.remove('hastabs'); return; }
+  if (!el) { el = document.createElement('nav'); el.id = 'tabbar'; el.setAttribute('aria-label', 'Seções'); document.body.appendChild(el); }
+  el.hidden = false;
+  document.body.classList.add('hastabs');
+  el.innerHTML = [['guias', 'Guias'], ['vitrine', 'Vitrine']].map(([k, t]) =>
+    `<button data-tab="${k}"${route.tab === k ? ' class="on" aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[k]}</svg><span>${t}</span></button>`).join('');
+  el.querySelectorAll('button').forEach((b) => (b.onclick = () => { if (route.tab !== b.dataset.tab) go({ name: 'home', tab: b.dataset.tab }); }));
+}
+function contCard() {
+  const lr = lastRead(), g = lr && guides[lr.id];
+  if (!g) return '';
+  const s = guideStats(g);
+  return `<a class="cont" href="#" data-id="${g.id}"><span class="k">Continuar</span><b>${esc(g.name.replace(/^\d+\s*·\s*/, ''))}</b><span class="sub">${esc(g.game)}${s.t ? ` · ${s.d}/${s.t}` : ''}</span>${s.t ? `<div class="thin"><i style="width:${s.pct}%"></i></div>` : ''}</a>`;
+}
+function home() {
+  if (route.tab === 'vitrine') return vitrine();
+  title.textContent = 'Platinas';
+  const names = [...new Set(Object.values(guides).map((g) => g.game).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
+  const cards = names.map((game) => {
+    const gs = Object.values(guides).filter((g) => g.game === game);
+    let d = 0, t = 0;
+    gs.forEach((g) => { const s = guideStats(g); d += s.d; t += s.t; });
+    const pp = psnOf(game), st = pp ? null : trophyStats(game), hd = pp ? { done: pp.earned, total: pp.total, plat: pp.plat } : st;
+    const cap = coverImg(game);
+    const art = cap || `<div class="ini" style="--h:${hue(game)}"><b>${initials(game)}</b></div>`;
+    const tr = hd ? `<span class="tr">${cupSvg('', 'var(--plat)')}${hd.done}/${hd.total} troféus${hd.plat ? ' · platina' : ''}</span>` : '';
+    return `<a class="gcard" href="#" data-game="${esc(game)}"><div class="gart${cap ? '' : ' no-art'}">${art}</div><div class="gmeta"><b>${esc(game)}</b><span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'} · ${d}/${t} itens</span>${t ? `<div class="thin"><i style="width:${Math.round((d / t) * 100)}%"></i></div>` : ''}${tr}</div><span class="ch" aria-hidden="true">›</span></a>`;
+  }).join('');
+  view.innerHTML = `<header class="top"><span class="brand">Platinas</span></header>${contCard()}${cards ? `<div class="gcards">${cards}</div>` : '<p class="empty">Nenhum guia ainda.</p>'}`;
+  const c = view.querySelector('.cont');
+  if (c) c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: 'guias' }); };
+  view.querySelectorAll('.gcard').forEach((a) => (a.onclick = (e) => { e.preventDefault(); go({ name: 'game', game: a.dataset.game, from: 'guias' }); }));
 }
 
 function gameView() {
@@ -549,8 +595,8 @@ function gameView() {
       <div class="meta"><h1>${esc(game)}</h1><div class="row">${sub}</div></div></div>
     <h2>Guias</h2>
     ${gs.length ? `<nav class="guides">${lista}</nav>` : '<p class="empty">Pasta vazia.</p>'}`;
-  $('#vback').onclick = () => go({ name: 'home' });
-  view.querySelectorAll('.guide').forEach((c) => (c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id }); }));
+  $('#vback').onclick = () => go({ name: 'home', tab: route.from });
+  view.querySelectorAll('.guide').forEach((c) => (c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: route.from }); }));
 }
 
 // ---------- Editor ----------
@@ -924,4 +970,18 @@ async function importBackup(text) {
 }
 
 init();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+// Atualizacao: checa nova versao ao abrir e ao voltar para o app; recarrega uma vez quando a nova assume.
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    const chk = () => reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); });
+    setInterval(chk, 30 * 60 * 1000);
+  });
+  let had = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had) { had = true; return; } // primeira instalacao: nada a recarregar
+    if (reloaded) return;
+    reloaded = true;
+    location.reload();
+  });
+}

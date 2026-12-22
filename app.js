@@ -32,6 +32,7 @@ const all = async (s) => {
 
 let guides = {};   // id -> {id, game, name, tree, total}
 let progress = {}; // id -> {done:{ordinal:1}, open:{groupId:1}}
+let platExtra = 0; // platinas de fora do app (meta 'profile'), gravadas pelo dono via chat
 let games = [];    // nomes das pastas
 let route = { name: 'home' };
 
@@ -215,6 +216,7 @@ async function init() {
   guides = await all('guides');
   progress = await all('progress');
   games = (await get('meta', 'games')) || [];
+  platExtra = +((await get('meta', 'profile')) || {}).platExtra || 0;
   await snapshotProgress();
   await migrateOld();
   await syncLibrary();
@@ -331,13 +333,6 @@ function sheet(titulo, opcoes) {
   document.body.appendChild(bg);
 }
 const lastRead = () => { try { return JSON.parse(localStorage.getItem('lastRead') || 'null'); } catch { return null; } };
-const contCard = (game) => {
-  const l = lastRead(), g = l && guides[l.id];
-  if (!g || (game && g.game !== game)) return '';
-  const s = guideStats(g);
-  return `<div class="shell cont" id="cont" role="button" tabindex="0"><div><small>Continuar</small><b>${esc(g.name)}</b><p>${esc(g.game)} · ${s.d}/${s.t} · ${s.pct}%</p></div><span aria-hidden="true">▶</span></div>`;
-};
-const bindCont = () => { const c = $('#cont'); if (c) c.onclick = () => go({ name: 'read', id: lastRead().id }); };
 
 // ---------- Navegacao ----------
 function go(r, pop) {
@@ -367,7 +362,8 @@ function applyTheme() {
   if (m) m.content = THEME_COLOR[t];
 }
 function render() {
-  back.hidden = route.name === 'home';
+  back.hidden = route.name === 'home' || route.name === 'game';
+  document.querySelector('body > header').style.display = route.name === 'home' || route.name === 'game' ? 'none' : '';
   actions.innerHTML = '';
   $('#hbar').innerHTML = '';
   applyTheme();
@@ -409,130 +405,97 @@ const groupIcon = (t, depth) => (GROUP_ICONS.find(([r]) => r.test(t)) || [0, dep
 const tagCls = (t) => (/perd/i.test(t) ? ' warn' : /jason/i.test(t) ? ' jason' : /lucia/i.test(t) ? ' lucia' : /noite|dia\b/i.test(t) ? ' night' : '');
 const pctOf = (d, t) => (t ? Math.round((d / t) * 100) : 0);
 
-// ---------- Pastas de jogos ----------
+// ---------- Trofeus (vitrine) ----------
+const GRAUS = ['platina', 'ouro', 'prata', 'bronze'];
+const semAcento = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+// Funcao pura: conta os trofeus de um jogo a partir do guia cujo nome contem "Troféus".
+// Retorna null se o jogo nao tem guia de troféus. {done,total,plat,grau:{platina,ouro,prata,bronze:{d,t}},semGrau,guideId}
+function trophyStats(game, gs = guides, pr = progress) {
+  const name = game;
+  const g = Object.values(gs).filter((x) => x.game === name && /trofeus/.test(semAcento(x.name)))
+    .sort((a, b) => a.name.localeCompare(b.name, 'pt'))[0];
+  if (!g) return null;
+  const done = pr[g.id]?.done || {};
+  const items = [];
+  const walk = (nodes) => nodes.forEach((x) => (x.g ? walk(x.c) : items.push(x)));
+  walk(g.tree);
+  const grau = Object.fromEntries(GRAUS.map((k) => [k, { d: 0, t: 0 }]));
+  let semGrau = 0, d = 0, platItem = null;
+  items.forEach((it) => {
+    const isDone = !!done[it.n];
+    if (isDone) d++;
+    const tag = (it.t || []).map(semAcento).find((t) => GRAUS.includes(t));
+    if (tag) { grau[tag].t++; if (isDone) grau[tag].d++; } else semGrau++;
+    if (tag === 'platina') platItem = it;
+  });
+  if (!platItem) for (let i = items.length - 1; i >= 0; i--) if (/platina/i.test(items[i].x)) { platItem = items[i]; break; }
+  return { done: d, total: items.length, plat: !!(platItem && done[platItem.n]), grau, semGrau, guideId: g.id };
+}
+const CUP = '<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>';
+const cupSvg = (cls, color) => `<svg class="${cls}" ${color ? `style="color:${color}" ` : ''}viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>`;
+const BACK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const hue = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+// Capas oficiais (uso pessoal), carregadas da Wikipedia e guardadas no aparelho; sem rede, entra o logo local.
+const COVER = {
+  gta6: 'https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png',
+  witcher: 'https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Witcher_3_-_Standard_Edition_Unboxing_%28Official_Trailer%29_cover.jpg',
+};
+const LOGO = { gta6: 'icons/logo-gta6.svg', witcher: 'icons/logo-witcher.svg' };
+const coverImg = (game) => {
+  const t = themeOf(game);
+  return COVER[t] ? `<img alt="" src="${COVER[t]}" loading="lazy" onerror="this.onerror=null;this.src='${LOGO[t]}';this.parentNode.classList.add('has-logo')">` : '';
+};
+const initials = (n) => esc((n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase());
+
 function home() {
   title.textContent = 'Platinas';
-  actions.innerHTML = '<button id="bk">Backup</button><button id="imp">Importar</button><button class="primary" id="newgame">+ Jogo</button>';
-  $('#newgame').onclick = async () => {
-    const n = (prompt('Nome do jogo:') || '').trim();
-    if (n && !games.includes(n)) { games.push(n); await saveGames(); render(); }
-  };
-  $('#imp').onclick = () => importFile();
-  $('#bk').onclick = async () => {
-    const snaps = (await get('meta', 'snaps')) || [];
-    const ops = [['Baixar backup (arquivo)', exportBackup]];
-    snaps.forEach((s, i) => {
-      const n = Object.values(s.progress).reduce((x, p) => x + Object.keys(p.done || {}).length, 0);
-      ops.push([`Restaurar cópia de ${new Date(s.t).toLocaleString('pt-BR')} (${n} marcações)`, async () => {
-        if (!confirm('Restaurar essa cópia? O progresso atual será substituído.')) return;
-        await snapshotProgress();
-        for (const [id, p] of Object.entries(s.progress)) { progress[id] = p; await put('progress', id, p); }
-        go({ name: 'home' });
-      }, 'danger']);
-    });
-    sheet('Backup', ops);
-  };
-  const stats = (n) => {
-    const gs = Object.values(guides).filter((g) => g.game === n);
-    const s = gs.map(guideStats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t }), { d: 0, t: 0 });
-    return { gs, d: s.d, t: s.t, pct: s.t ? Math.round((s.d / s.t) * 100) : 0 };
-  };
-  if (!games.length) {
-    view.innerHTML = '<p class="empty">Nenhum jogo ainda.<br>Toque em "+ Jogo" para criar uma pasta,<br>ou em "Importar" para abrir um guia ou backup.</p>';
-    return;
-  }
-  let sel = null;
-  try { sel = localStorage.getItem('homeSel'); } catch { /* sem storage */ }
-  if (!games.includes(sel)) sel = games[0];
-  const all = games.map(stats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t, g: a.g + x.gs.length }), { d: 0, t: 0, g: 0 });
-  const allPct = pctOf(all.d, all.t);
-  const hue = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
-  // Capas oficiais (uso pessoal), carregadas da Wikipedia e guardadas no aparelho; sem rede, entra o logo local.
-  const COVER = {
-    gta6: 'https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png',
-    witcher: 'https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Witcher_3_-_Standard_Edition_Unboxing_%28Official_Trailer%29_cover.jpg',
-  };
-  const art = (url, fb) => `<img src="${url}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fb}';this.closest('.cover').classList.add('has-logo')">`;
-  const cover = (n) => {
-    const t = themeOf(n);
-    if (t === 'witcher') return ['cv-witcher art', art(COVER.witcher, 'icons/logo-witcher.svg'), ''];
-    if (t === 'gta6') return ['cv-gta6 art', art(COVER.gta6, 'icons/logo-gta6.svg'), ''];
-    return ['cv-x', `<b>${esc((n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase())}</b>`, `--h:${hue(n)}`];
-  };
-  const tiles = games.map((n) => {
-    const st = stats(n), [cls, lab, style] = cover(n);
-    return `<div class="tile${n === sel ? ' sel' : ''}" data-game="${esc(n)}" role="button" tabindex="0">
-      <div class="cover ${cls}" style="${style}">${lab}</div>
-      <div class="tname">${esc(n)}</div>
-      ${st.t ? `<div class="progress tpct${st.pct >= 100 ? ' full' : ''}"><i style="width:${st.pct}%"></i></div>` : ''}
-    </div>`;
+  const tot = { platina: 0, ouro: 0, prata: 0, bronze: 0 };
+  
+  const cards = games.map((n, i) => {
+    const st = trophyStats(n);
+    if (st) { GRAUS.forEach((k) => (tot[k] += st.grau[k].d)); }
+    const cap = coverImg(n);
+    const cover = cap || `<div class="ini" style="--h:${hue(n)}"><b>${initials(n)}</b></div>`;
+    const badge = st ? `<div class="badge"><span class="count">${st.done}<small>/${st.total}</small></span>${cupSvg('plat' + (st.plat ? ' on' : ''), 'var(--plat)')}</div>` : '';
+    return `<a class="shelf-card${st && st.plat ? ' done' : ''}" href="#" role="button" tabindex="0" data-game="${esc(n)}" style="--i:${i}" aria-label="${esc(n)}${st ? `, ${st.done} de ${st.total} troféus${st.plat ? ', platinado' : ''}` : ''}"><div class="cover${cap ? '' : ' no-art'}">${cover}${badge}</div><div class="name">${esc(n)}</div></a>`;
   }).join('');
-  const cur = stats(sel);
+  const platTotal = tot.platina + platExtra;
+  const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b>${k === 'platina' ? platTotal : tot[k]}</b><i>${k.toUpperCase()}</i></div>`).join('');
   view.innerHTML = `
-    <div class="shell psn-sum">
-      <div class="ring${allPct >= 100 ? ' full' : ''}" style="--p:${allPct}"><b>${allPct}%</b></div>
-      <div><h2>Progresso total</h2><p>${all.d} de ${all.t} itens · ${games.length} jogo(s) · ${all.g} guia(s)</p></div>
-    </div>
-    ${contCard()}
-    <div class="psn-label">Jogos</div>
-    <div class="tiles" id="tiles">${tiles}<div class="tile" id="addgame" role="button" tabindex="0"><div class="cover cv-new"><b>+</b></div><div class="tname">Novo jogo</div></div></div>
-    <div class="shell psn-panel">
-      <div class="grow">
-        <h3>${esc(sel)}</h3>
-        <p>${cur.gs.length} guia(s)${cur.t ? ` · ${cur.d}/${cur.t} itens · ${cur.pct}%` : ''}</p>
-        ${cur.t ? `<div class="progress${cur.pct >= 100 ? ' full' : ''}"><i style="width:${cur.pct}%"></i></div>` : ''}
-        <button class="primary btn-open" id="openGame">Abrir</button>
-      </div>
-      <div class="ring${cur.pct >= 100 ? ' full' : ''}" style="--p:${cur.pct}"><b>${cur.pct}%</b></div>
-    </div>
-    <div class="glyphs" aria-hidden="true"><i class="tr">△</i><i class="ci">○</i><i class="cr">✕</i><i class="sq2">□</i></div>`;
-  bindCont();
-  $('#openGame').onclick = () => go({ name: 'game', game: sel });
-  $('#addgame').onclick = () => $('#newgame').click();
-  view.querySelectorAll('.tile[data-game]').forEach((t) => {
-    t.onclick = () => {
-      if (t.dataset.game === sel) return go({ name: 'game', game: sel });
-      try { localStorage.setItem('homeSel', t.dataset.game); } catch { /* sem storage */ }
-      render();
-    };
-  });
+    <header class="top"><span class="brand">Platinas</span></header>
+    <section class="profile"><div class="plat-big" role="img" aria-label="${platTotal} platinas">${cupSvg('', 'var(--plat)')}<b>${platTotal}</b></div>
+      <div><h1>Minha coleção</h1><small>${platTotal} ${platTotal === 1 ? 'platina' : 'platinas'} · ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'}</small></div></section>
+    <section class="totals" aria-label="Troféus por grau">${totais}</section>
+    <h2>Meus jogos</h2>
+    ${games.length ? '' : '<p class="empty">Sua vitrine começa aqui.</p>'}
+    <div class="shelf">${cards}</div>`;
+  const act = (el, fn) => { el.onclick = (e) => { e.preventDefault(); fn(); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
+  view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game })));
 }
 
 function gameView() {
   const game = route.game;
   title.textContent = game;
-  actions.innerHTML = '<button id="more">⋯</button><button id="imp">Importar</button><button class="primary" id="new">+ Guia</button>';
-  $('#new').onclick = () => go({ name: 'edit', game });
-  $('#imp').onclick = () => importFile(game);
-  $('#more').onclick = () => sheet(game, [
-    ['Renomear pasta', async () => {
-      const n = (prompt('Novo nome:', game) || '').trim();
-      if (!n || games.includes(n)) return;
-      games[games.indexOf(game)] = n;
-      for (const g of Object.values(guides)) if (g.game === game) { g.game = n; await saveGuide(g); }
-      await saveGames(); go({ name: 'game', game: n });
-    }],
-    ['Excluir pasta e todos os guias', async () => {
-      if (!confirm(`Excluir "${game}" e todos os guias dentro? O progresso desses guias também some. Faça um backup antes se tiver dúvida.`)) return;
-      await snapshotProgress();
-      for (const g of Object.values(guides)) if (g.game === game) { await del('guides', g.id); await del('progress', g.id); delete guides[g.id]; delete progress[g.id]; }
-      games = games.filter((x) => x !== game); await saveGames(); go({ name: 'home' });
-    }, 'danger'],
-  ]);
   const gs = Object.values(guides).filter((g) => g.game === game).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
-  const tot = gs.map(guideStats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t }), { d: 0, t: 0 });
-  const gp = pctOf(tot.d, tot.t);
-  const th = themeOf(game);
-  const kicker = th === 'gta6' ? 'Leonida · Vice City' : th === 'witcher' ? 'O Lobo Branco' : 'Seu jogo';
-  const hero = `<div class="hero"><div><small>${kicker}</small><h2>${esc(game)}</h2><p>${gs.length} guia(s)${tot.t ? ` · ${tot.d}/${tot.t} itens` : ''}</p></div>
-    <div class="ring${gp >= 100 ? ' full' : ''}" style="--p:${gp}"><b>${gp}%</b></div></div>`;
-  if (!gs.length) { view.innerHTML = hero + '<p class="empty" style="margin-top:12vh">Pasta vazia.<br>Toque em "+ Guia" ou "Importar".</p>'; return; }
-  view.innerHTML = hero + contCard(game) + gs.map((g) => {
-    const s = guideStats(g);
-    return `<div class="card" data-id="${g.id}"><div style="flex:1"><b>${esc(g.name)}</b><small>${s.d}/${s.t} · ${s.pct}%</small>${bar(s.pct)}</div></div>`;
+  const st = trophyStats(game);
+  if (st) { const i = gs.findIndex((g) => g.id === st.guideId); gs.unshift(...gs.splice(i, 1)); }
+  const t = themeOf(game), cap = coverImg(game);
+  const bgUrl = COVER[t] ? `style="background-image:url('${COVER[t]}')"` : '';
+  const art = cap || `<div class="ini" style="--h:${hue(game)}"><b>${initials(game)}</b></div>`;
+  const sub = st ? `${cupSvg('cup' + (st.plat ? ' on' : ''), 'var(--plat)')}<span>${st.done} / ${st.total} troféus</span>` : `<span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'}</span>`;
+  const lista = gs.map((g) => {
+    const s = guideStats(g), trof = st && g.id === st.guideId;
+    return `<a class="guide${trof ? ' trof' : ''}" href="#" data-id="${g.id}">${trof ? cupSvg('', '#ffd3b0').replace('<svg ', '<svg width="22" height="22" ') : ''}<span class="n">${esc(g.name.replace(/^\d+\s*·\s*/, ''))}</span>${s.t ? `<span class="c">${s.d}/${s.t}</span>` : ''}<span class="ch" aria-hidden="true">›</span></a>`;
   }).join('');
-  bindCont();
-  view.querySelectorAll('.card').forEach((c) => (c.onclick = () => go({ name: 'read', id: c.dataset.id })));
+  view.innerHTML = `
+    <div class="hero"><div class="bg" ${bgUrl}></div>
+      <button class="back" id="vback" aria-label="Voltar">${BACK_SVG}</button>
+      <div class="art${cap ? '' : ' no-art'}">${art}</div>
+      <div class="meta"><h1>${esc(game)}</h1><div class="row">${sub}</div></div></div>
+    <h2>Guias</h2>
+    ${gs.length ? `<nav class="guides">${lista}</nav>` : '<p class="empty">Pasta vazia.</p>'}`;
+  $('#vback').onclick = () => go({ name: 'home' });
+  view.querySelectorAll('.guide').forEach((c) => (c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id }); }));
 }
 
 // ---------- Editor ----------

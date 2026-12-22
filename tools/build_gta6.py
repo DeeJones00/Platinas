@@ -146,7 +146,9 @@ def build_trophies():
                 link = ('sf', QUEST_TROPHY[name])
             if name == 'You Gotta Know When to Get Off':
                 link = ('ck', 'story')
-            add(g, 'T:' + name, name, det, [TR.TIER[tier][1]] + list(tags), ico[tier], link)
+            pt = TR.PT_NAME[name]
+            det = ([f'Original: {name}'] if pt != name else []) + det
+            add(g, 'T:' + name, pt, det, [TR.TIER[tier][1]] + list(tags), ico[tier], link)
     return g
 
 
@@ -178,10 +180,8 @@ def build_checklist():
 def build_challenges():
     g = new_guide('ch', 'gta6-desafios.txt', '3 · Desafios (70 de 80)')
     g.notes = [
-        SRC + 'gta-6-all-challenges-guide/',
-        '80 desafios em 8 categorias de 10. Para o 100% bastam 70; o troféu One Last Thing pede 50. Todos ficam disponíveis desde o começo. Progresso > Desafios no jogo.',
-        'As metas estão em português. As dicas de cada desafio ficam no original (inglês), dentro de ⓘ.',
-        'Muitos caem sozinhos enquanto você faz o resto. Deixe este guia para o final e escolha os mais fáceis para completar os 70.',
+        '80 desafios em 8 categorias de 10. Para o 100% bastam 70; o troféu "Só mais uma coisa" pede 50. Todos ficam disponíveis desde o começo. Progresso > Desafios no jogo.',
+                'Muitos caem sozinhos enquanto você faz o resto. Deixe este guia para o final e escolha os mais fáceis para completar os 70.',
     ]
     text = [l.replace('\xa0', ' ') for l in to_text(fetch('gta-6-all-challenges-guide')).split('\n')]
     cat_en = {c[0]: c for c in CH.CATS}
@@ -226,13 +226,10 @@ def build_challenges():
 def build_strangers():
     g = new_guide('sf', 'gta6-strangers.txt', '4 · Strangers & Freaks')
     g.notes = [
-        SRC + 'gta-6-all-strangers-freaks-side-missions/',
         "Missões secundárias do mundo aberto. O troféu 'Strangers & Freaks' pede 8 linhas de missão (strands) de estranhos; só algumas contam. A única forma de conferir é o contador do troféu na lista de troféus, antes e depois da última missão de cada linha.",
         "Cada linha que conta é um grupo: quando todas as missões dele ficam marcadas, o grupo fica verde. Há 9 linhas que contam e 8 bastam.",
         "Depois de terminar uma missão, a próxima leva um tempo para aparecer: faça outras coisas até a pessoa ligar. Pode levar semanas no jogo ou virar de capítulo. As linhas ficam marcadas no mapa para sempre.",
-        "Todas as questlines de troféu continuam disponíveis depois da história. Os nomes das missões ficam no original (inglês).",
         "PERDÍVEIS (não afetam troféus nem o 100%): as missões de Shirley no Capítulo 1 (Get Shirley's Rum e Steal the Scooter), Race Against Yago (sensível ao tempo), 'This is a Free Call From…' de Shayna (só Lucia, sensível ao tempo) e o easter egg 'No Paws Clause' (Furries).",
-        "Todas contam para as 100 Optional Tasks do checklist de 100%.",
     ]
     lines = lines_of('gta-6-all-strangers-freaks-side-missions')
     start = lines.index('Any Chapter')
@@ -385,10 +382,9 @@ def emit_regions(g, level, sections, key_prefix, tag_fmt='#{n}', ico=None, flat=
 def build_collect():
     g = new_guide('co', 'gta6-colecionaveis.txt', '5 · Colecionáveis e atividades')
     g.notes = [
-        SRC,
-        'Todas as listas de locais do 100% e dos troféus, com um item para cada local. Os grupos mostram quantos você já fez; a meta do jogo está no título de cada grupo.',
-        'Nomes e descrições dos locais ficam no original (inglês), como no PowerPyx. As telas e imagens estão no site de origem.',
-        'Não estão aqui as listas de veículos (277), armas (66) e animais (255): o jogo mostra o progresso em Progresso > Veículos / Armas / Animais.',
+        'Um item por local. A meta do jogo está no título de cada grupo.',
+        'Nomes e descrições dos locais ficam em inglês.',
+        'Veículos, armas e animais: veja Progresso no jogo.',
     ]
     checks = []
 

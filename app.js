@@ -304,7 +304,16 @@ async function migrateOld() {
 }
 
 // ---------- Navegacao ----------
-function go(r) { route = r; render(); window.scrollTo(0, 0); }
+function go(r, pop) {
+  route = r; render(); window.scrollTo(0, 0);
+  // historico do navegador: o gesto/botao Voltar do celular volta uma tela em vez de fechar o app
+  if (!pop) try { history.pushState(r, ''); } catch { /* sem history */ }
+}
+window.addEventListener('popstate', (e) => {
+  const r = e.state && e.state.name && (e.state.name === 'home' || guides[e.state.id] || e.state.game) ? e.state : { name: 'home' };
+  go(r, true);
+});
+try { history.replaceState({ name: 'home' }, ''); } catch { /* sem history */ }
 back.onclick = () => {
   if (route.name === 'read' || (route.name === 'edit' && route.id)) go({ name: 'game', game: guides[route.id]?.game });
   else if (route.name === 'edit') go({ name: 'game', game: route.game });
@@ -360,6 +369,8 @@ const GROUP_ICONS = [
   [/Toussaint|Beauclair/, '🍷'], [/Kaer Morhen/, '🏰'], [/White Orchard/, '🌾'], [/Vizima/, '👑'], [/Eastern|Painted/, '🌫️'],
 ];
 const groupIcon = (t, depth) => (GROUP_ICONS.find(([r]) => r.test(t)) || [0, depth === 1 ? '📖' : '◈'])[1];
+// Cor por tipo de etiqueta: perdivel (alerta), personagem, horario.
+const tagCls = (t) => (/perd/i.test(t) ? ' warn' : /jason/i.test(t) ? ' jason' : /lucia/i.test(t) ? ' lucia' : /noite|dia\b/i.test(t) ? ' night' : '');
 const pctOf = (d, t) => (t ? Math.round((d / t) * 100) : 0);
 
 // ---------- Pastas de jogos ----------
@@ -399,16 +410,22 @@ function home() {
   const all = games.map(stats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t, g: a.g + x.gs.length }), { d: 0, t: 0, g: 0 });
   const allPct = pctOf(all.d, all.t);
   const hue = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
+  // Capas oficiais (uso pessoal), carregadas da Wikipedia e guardadas no aparelho; sem rede, entra o logo local.
+  const COVER = {
+    gta6: 'https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png',
+    witcher: 'https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Witcher_3_-_Standard_Edition_Unboxing_%28Official_Trailer%29_cover.jpg',
+  };
+  const art = (url, fb) => `<img src="${url}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fb}';this.closest('.cover').classList.add('has-logo')">`;
   const cover = (n) => {
     const t = themeOf(n);
-    if (t === 'witcher') return ['cv-witcher', 'W3', ''];
-    if (t === 'gta6') return ['cv-gta6', 'VI', ''];
-    return ['cv-x', (n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase(), `--h:${hue(n)}`];
+    if (t === 'witcher') return ['cv-witcher art', art(COVER.witcher, 'icons/logo-witcher.svg'), ''];
+    if (t === 'gta6') return ['cv-gta6 art', art(COVER.gta6, 'icons/logo-gta6.svg'), ''];
+    return ['cv-x', `<b>${esc((n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase())}</b>`, `--h:${hue(n)}`];
   };
   const tiles = games.map((n) => {
     const st = stats(n), [cls, lab, style] = cover(n);
     return `<div class="tile${n === sel ? ' sel' : ''}" data-game="${esc(n)}" role="button" tabindex="0">
-      <div class="cover ${cls}" style="${style}"><b>${esc(lab)}</b></div>
+      <div class="cover ${cls}" style="${style}">${lab}</div>
       <div class="tname">${esc(n)}</div>
       ${st.t ? `<div class="progress tpct${st.pct >= 100 ? ' full' : ''}"><i style="width:${st.pct}%"></i></div>` : ''}
     </div>`;
@@ -600,7 +617,7 @@ function read() {
     const hasD = it.d && it.d.length;
     const img = it.i ? `<img class="thumb" loading="lazy" crossorigin="anonymous" alt="" src="${esc(it.i)}">` : '';
     const thumb = it.i ? `<div class="tw">${img}${it.p ? `<b class="pow" title="Poder">${esc(it.p)}</b>` : ''}</div>` : `<span class="ico">${it.ico || itemIcon(it.x)}</span>`;
-    const meta = (it.t || it.c2) ? `<div class="meta">${(it.t || []).map((t) => `<span class="tag${/perd/i.test(t) ? ' warn' : ''}">${esc(t)}</span>`).join('')}${it.c2 ? `<span class="tag copy">cópia ${esc(it.c2)}</span>` : ''}</div>` : '';
+    const meta = (it.t || it.c2) ? `<div class="meta">${(it.t || []).map((t) => `<span class="tag${tagCls(t)}">${esc(t)}</span>`).join('')}${it.c2 ? `<span class="tag copy">cópia ${esc(it.c2)}</span>` : ''}</div>` : '';
     el.innerHTML = `<span class="box"></span>${thumb}<div class="txt"><div class="ttl">${esc(it.x)}</div>${meta}${hasD ? '<div class="detail" hidden>' + noteHtml(it.d) + '</div>' : ''}</div>${hasD ? '<span class="more">ⓘ</span>' : ''}`;
     el.querySelector('.box').onclick = () => {
       if (pr.done[it.n]) delete pr.done[it.n]; else pr.done[it.n] = 1;

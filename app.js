@@ -218,6 +218,7 @@ async function init() {
   progress = await all('progress');
   games = (await get('meta', 'games')) || [];
   try { const r = await fetch('data/psn.json'); if (r.ok) psn = await r.json(); } catch { psn = null; }
+  if (psn) setTimeout(loadWikiCovers, 300);
   await snapshotProgress();
   await migrateOld();
   await syncLibrary();
@@ -438,7 +439,11 @@ function trophyStats(game, gs = guides, pr = progress) {
   return { done: d, total: items.length, plat: !!(platItem && done[platItem.n]), grau, semGrau, guideId: g.id };
 }
 const CUP = '<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>';
-const cupSvg = (cls, color) => `<svg class="${cls}" ${color ? `style="color:${color}" ` : ''}viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>`;
+const CUPK = { plat: 'p', gold: 'g', silver: 's', bronze: 'b' };
+const cupSvg = (cls, color) => {
+  const k = CUPK[(String(color || '').match(/--(plat|gold|silver|bronze)/) || [])[1]];
+  return k ? `<svg class="${cls} tier-${k}" viewBox="0 0 24 24" aria-hidden="true"><use href="#cup-${k}"/></svg>` : `<svg class="${cls}" ${color ? `style="color:${color}" ` : ''}viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>`;
+};
 const BACK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const hue = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
 // Capas oficiais (uso pessoal), carregadas da Wikipedia e guardadas no aparelho; sem rede, entra o logo local.
@@ -463,6 +468,15 @@ const secHtml = (t, n, cards) => {
   const closed = secClosed().includes(t);
   return `<button class="sec secbtn" data-sec="${esc(t)}" aria-expanded="${!closed}"><span>${esc(t)}</span><em>${n}</em><span class="chev" aria-hidden="true">▾</span></button><div class="shelf"${closed ? ' hidden' : ''}>${cards}</div>`;
 };
+function countUp() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  view.querySelectorAll('[data-n]').forEach((el) => {
+    const n = +el.dataset.n, t0 = performance.now(), dur = 1100;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(n * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(step); };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  });
+}
 function bindSecs() {
   const all = [...view.querySelectorAll('.secbtn')];
   const save = () => { try { localStorage.setItem('secClosed', JSON.stringify(all.filter((b) => b.getAttribute('aria-expanded') === 'false').map((b) => b.dataset.sec))); } catch { /* sem storage */ } };
@@ -470,6 +484,53 @@ function bindSecs() {
   all.forEach((b) => (b.onclick = () => { set(b, b.getAttribute('aria-expanded') !== 'true'); save(); }));
   const m = $('#secall');
   if (m) m.onclick = () => { const open = all.some((b) => b.getAttribute('aria-expanded') === 'false'); all.forEach((b) => set(b, open)); m.textContent = open ? 'Recolher tudo' : 'Expandir tudo'; save(); };
+}
+const WIKI = {
+  'A Plague Tale: Innocence': 'A Plague Tale: Innocence', 'Animal Well': 'Animal Well', "Another Crab's Treasure": "Another Crab's Treasure",
+  'Astro Bot': 'Astro Bot', "Astro's Playroom": "Astro's Playroom", Balatro: 'Balatro', BioShock: 'BioShock', 'Black Myth: Wukong': 'Black Myth: Wukong',
+  Blasphemous: 'Blasphemous (video game)', 'Blue Prince': 'Blue Prince', 'Clair Obscur: Expedition 33': 'Clair Obscur: Expedition 33',
+  Control: 'Control (video game)', 'Cult of the Lamb': 'Cult of the Lamb', Darksiders: 'Darksiders', 'Darksiders II': 'Darksiders II',
+  'Days Gone': 'Days Gone', "Death's Door": "Death's Door (video game)", "Demon's Souls": "Demon's Souls (2020 video game)",
+  'Digimon Story: Time Stranger': 'Digimon Story: Time Stranger', Dredge: 'Dredge (video game)', 'Dying Light': 'Dying Light',
+  'Far Cry 3: Classic Edition': 'Far Cry 3', 'Far Cry 4': 'Far Cry 4', 'Far Cry 5': 'Far Cry 5', 'Far Cry 6': 'Far Cry 6', 'Far Cry Primal': 'Far Cry Primal',
+  Firewatch: 'Firewatch', Forspoken: 'Forspoken', 'Ghost of Tsushima': 'Ghost of Tsushima', 'God of War': 'God of War (2018 video game)',
+  'God of War III Remastered': 'God of War III', 'God of War Ragnarök': 'God of War Ragnarök', 'Graveyard Keeper': 'Graveyard Keeper',
+  Hades: 'Hades (video game)', 'Hell is Us': 'Hell Is Us', "Hellblade: Senua's Sacrifice": "Hellblade: Senua's Sacrifice", 'High on Life': 'High on Life',
+  'Horizon Forbidden West': 'Horizon Forbidden West', 'Horizon Zero Dawn': 'Horizon Zero Dawn', 'Hotline Miami': 'Hotline Miami',
+  'Immortals Fenyx Rising': 'Immortals Fenyx Rising', Journey: 'Journey (2012 video game)', 'LittleBigPlanet 3': 'LittleBigPlanet 3',
+  Maneater: 'Maneater (video game)', "Marvel's Spider-Man 2": "Marvel's Spider-Man 2", "Marvel's Spider-Man Remastered": "Marvel's Spider-Man (2018 video game)",
+  "Marvel's Spider-Man: Miles Morales": "Marvel's Spider-Man: Miles Morales", 'Moving Out': 'Moving Out (video game)', Nexomon: 'Nexomon',
+  'Outer Wilds': 'Outer Wilds', Patapon: 'Patapon', 'Patapon 1 + 2 Replay': 'Patapon', 'PowerWash Simulator 2': 'PowerWash Simulator 2',
+  'Ratchet & Clank: Rift Apart': 'Ratchet & Clank: Rift Apart', Returnal: 'Returnal', 'RoboCop: Rogue City': 'RoboCop: Rogue City',
+  'Slime Rancher 2': 'Slime Rancher 2', 'Split Fiction': 'Split Fiction', Stray: 'Stray (video game)', 'The Elder Scrolls IV: Oblivion': 'The Elder Scrolls IV: Oblivion',
+  'The Elder Scrolls V: Skyrim': 'The Elder Scrolls V: Skyrim', 'The Gardens Between': 'The Gardens Between', 'The Last of Us Part I': 'The Last of Us Part I',
+  'The Last of Us Part II Remastered': 'The Last of Us Part II', 'The Plucky Squire': 'The Plucky Squire', 'The Witcher 3: Wild Hunt': 'The Witcher 3: Wild Hunt',
+  'The Witness': 'The Witness (2016 video game)', Tunic: 'Tunic (video game)', 'Uncharted 2: Among Thieves Remastered': 'Uncharted 2: Among Thieves',
+  "Uncharted 3: Drake's Deception Remastered": "Uncharted 3: Drake's Deception", "Uncharted: Drake's Fortune Remastered": "Uncharted: Drake's Fortune",
+  'Uncharted: Legacy of Thieves Collection': 'Uncharted: Legacy of Thieves Collection', Unpacking: 'Unpacking (video game)', 'Unravel Two': 'Unravel Two',
+  'Grand Theft Auto VI': 'Grand Theft Auto VI',
+};
+// Capas (box art) da Wikipedia: uma consulta em lote, guardada no aparelho; sem rede cai na capa da PSN.
+const wikiCache = () => { try { return JSON.parse(localStorage.getItem('wikicov2') || '{}'); } catch { return {}; } };
+async function loadWikiCovers() {
+  const c = wikiCache();
+  if (c.t && Date.now() - c.t < 14 * 864e5 && c.m && Object.keys(c.m).length > 20) return;
+  const names = Object.keys(WIKI), m = {};
+  try {
+    for (let i = 0; i < names.length; i += 40) {
+      const part = names.slice(i, i + 40);
+      const u = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=400&titles=' + encodeURIComponent(part.map((n) => WIKI[n]).join('|'));
+      const r = await (await fetch(u)).json();
+      const q = r.query || {}, to = {};
+      (q.normalized || []).forEach((x) => (to[x.from] = x.to));
+      (q.redirects || []).forEach((x) => (to[x.from] = x.to));
+      const by = {};
+      Object.values(q.pages || {}).forEach((p) => { if (p.thumbnail) by[p.title] = p.thumbnail.source; });
+      part.forEach((n) => { let t = WIKI[n]; t = to[t] || t; t = to[t] || t; if (by[t]) m[n] = by[t]; });
+    }
+    localStorage.setItem('wikicov2', JSON.stringify({ t: Date.now(), m }));
+    if (route.name === 'home' && route.tab === 'vitrine') render();
+  } catch { /* offline: fica a capa da PSN */ }
 }
 function vitrine() {
   title.textContent = 'Platinas';
@@ -495,7 +556,9 @@ function vitrine() {
   const card = (it, i) => {
     const gameCap = it.game ? coverImg(it.game) : '';
     const ini = `<div class="ini" style="--h:${hue(it.name)}"><b>${initials(it.name)}</b></div>`;
-    const cover = gameCap || (it.src ? `${ini}<img class="bgb" alt="" aria-hidden="true" src="${psnCover(it.src)}" loading="lazy" decoding="async" onerror="this.remove()"><img alt="" src="${psnCover(it.src)}" loading="lazy" decoding="async" onerror="this.remove()">` : ini);
+    const wk = it.src && wikiCache().m && wikiCache().m[it.src.name];
+    const psnImg = it.src ? `<img class="bgb" alt="" aria-hidden="true" src="${psnCover(it.src)}" loading="lazy" decoding="async" onerror="this.remove()"><img alt="" src="${psnCover(it.src)}" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+    const cover = gameCap || (wk ? `${ini}<img class="box" alt="" src="${wk}" loading="lazy" decoding="async" onerror="this.outerHTML=this.dataset.f" data-f="${esc(psnImg)}">` : it.src ? `${ini}${psnImg}` : ini);
     const has = it.done != null;
     const full = has && it.done === it.total;
     const badge = has ? `<div class="badge"><span class="count">${it.done}<small>/${it.total}</small></span>${cupSvg('plat' + (it.plat ? ' on' : ''), 'var(--plat)')}</div>` : '';
@@ -520,15 +583,16 @@ function vitrine() {
   } else {
     shelves = secHtml('Meus jogos', items.length, items.map(card).join(''));
   }
-  const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b>${fmt(tot[k])}</b><i>${k.toUpperCase()}</i></div>`).join('');
+  const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b data-n="${tot[k]}">${fmt(tot[k])}</b><i>${k.toUpperCase()}</i></div>`).join('');
   view.innerHTML = `
     <header class="top"><span class="brand">Platinas</span></header>
-    <section class="profile"><div class="plat-big" role="img" aria-label="${nPlat} platinas">${cupSvg('', 'var(--plat)')}<b>${nPlat}</b></div>
+    <section class="profile"><div class="plat-big" role="img" aria-label="${nPlat} platinas">${cupSvg('', 'var(--plat)')}<b data-n="${nPlat}">${nPlat}</b></div>
       <div><h1>Minha coleção</h1><small>${nJogos} ${nJogos === 1 ? 'jogo' : 'jogos'} · ${fmt(nTrof)} troféus</small></div></section>
     <section class="totals" aria-label="Troféus por grau">${totais}</section>
     ${nJogos ? `<button class="secall" id="secall">${secClosed().length ? 'Expandir tudo' : 'Recolher tudo'}</button>${shelves}` : '<p class="empty">Sua vitrine começa aqui.</p>'}`;
   const act = (el, fn) => { el.onclick = (e) => { e.preventDefault(); fn(); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
   bindSecs();
+  countUp();
   view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game, from: 'vitrine' })));
 }
 

@@ -350,3 +350,10 @@ body.hastabs{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .gmeta .tr{display:flex;align-items:center;gap:6px;color:var(--steel);margin-top:6px}
 .gmeta .tr svg{width:16px;height:16px}
 .gcard .ch{color:var(--mute);font-size:1.4rem}
+
+/* capas da vitrine: a imagem inteira cabe no quadrado; capa com fundo transparente não mostra as iniciais por trás */
+.shelf .cover{background:linear-gradient(160deg,#1a2548,#0c1426)}
+.shelf .cover img{object-fit:contain;object-position:center}
+.cover:has(img) .ini{display:none}
+.cover.has-logo img{object-fit:contain;padding:22%}
+.shelf .cover img.bgb{position:absolute;z-index:0;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(14px) brightness(.5) saturate(1.2)}

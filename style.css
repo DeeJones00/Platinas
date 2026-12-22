@@ -25,7 +25,7 @@ button{background:var(--card2);border:1px solid var(--line);border-radius:8px;pa
 button:active{background:var(--press)}
 button.primary{background:var(--prim-bg);border-color:var(--prim-line);color:#fff;font-weight:600}
 button.danger{color:#ff6b6b}
-main{max-width:720px;margin:0 auto;padding:14px}
+main{max-width:720px;margin:0 auto;padding:14px 16px}
 input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0}
 textarea{min-height:50vh;font-family:ui-monospace,monospace;font-size:15px}
 .row{display:flex;gap:8px;align-items:center}
@@ -154,7 +154,8 @@ body[data-theme=gta6]{
   --head:'Arial Black','Helvetica Neue',Impact,system-ui,sans-serif;--radius:14px;--theme-color:#12061f;
 }
 body[data-theme=psn]{
-  --bg:#040b1c;--card:#0d1b3a;--card2:#12254d;--line:#1f3a74;--line2:#142a57;
+  --bg:#070b16;--bg2:#0c1426;--plat:#9fd0ff;--silver:#c5ccd6;--bronze:#d08a52;--blue:#0070d1;--blue-hi:#3da0ff;
+  --bgx:#040b1c;--card:#0d1b3a;--card2:#12254d;--line:#1f3a74;--line2:#142a57;
   --fg:#eef4ff;--mute:#8da6d4;--steel:#d3e3ff;
   --red:#0070d1;--red-hi:#2f9bff;--gold:#bcd7ff;--ok:#43d99a;
   --well:#030814;--well2:#081330;--edge:#4b6ca8;--press:#1a3366;--goldline:#3a5b99;--okline:#1f8a63;
@@ -190,84 +191,8 @@ body[data-theme=psn] .card{border-radius:var(--radius)}
 .ring b{position:relative;font:700 .95rem/1 var(--head);font-style:normal;text-transform:none;color:var(--fg)}
 .ring.full{--ringc:var(--ok)}
 
-/* banner do jogo (entrada da seção) */
-.hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;justify-content:space-between;
-  border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);padding:20px 16px;margin:0 0 14px;min-height:128px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
-.hero>*{position:relative}
-.hero small{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.hero h2{margin:2px 0 4px;font:900 2rem/1.05 var(--head);letter-spacing:.02em}
-.hero p{margin:0;color:var(--mute);font-size:.85rem}
-body[data-theme=witcher] .hero{background:linear-gradient(120deg,rgba(196,22,31,.30),transparent 55%),linear-gradient(180deg,#1a2229,#0d1013)}
-body[data-theme=witcher] .hero h2{color:var(--steel)}
-body[data-theme=gta6] .hero{border-color:#ff6db0;background:
-  radial-gradient(circle at 78% 38%,#ffe27a 0 22px,#ffb347 23px 40px,transparent 41px),
-  repeating-linear-gradient(180deg,transparent 0 9px,rgba(18,6,31,.55) 9px 12px) 0 60%/100% 45% no-repeat,
-  linear-gradient(180deg,#ff2e88 0,#ff7a59 45%,#7b2ff7 100%)}
-body[data-theme=gta6] .hero h2{font-style:italic;color:#fff;text-shadow:0 2px 0 #12061f,0 0 18px rgba(18,6,31,.6)}
-body[data-theme=gta6] .hero small,body[data-theme=gta6] .hero p{color:#fff;text-shadow:0 1px 6px rgba(18,6,31,.7)}
-
-body[data-theme=psn] .hero{background:linear-gradient(135deg,#0a3a95,#040b1c)}
-
-/* ===== Tela inicial estilo PlayStation ===== */
-.psn-sum{display:flex;align-items:center;gap:14px;margin:2px 0 14px;padding:14px}
-.psn-sum h2{margin:0;font-size:1.15rem;font-weight:700;color:#fff}
-.psn-sum p{margin:2px 0 0;color:var(--mute);font-size:.85rem}
-.psn-sum .ring{--ringc:#cfe3ff}
-.psn-label{margin:10px 2px 8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.tiles{display:flex;gap:12px;overflow-x:auto;padding:8px 4px 14px;margin:0 -14px;padding-left:14px;padding-right:14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.tiles::-webkit-scrollbar{display:none}
-.tile{flex:none;width:132px;scroll-snap-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
-.tile .cover{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;
-  border:1px solid rgba(255,255,255,.12);box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s}
-.tile .cover b{font:900 1.7rem/1 var(--head);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.tile .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 40%)}
-.tile.sel .cover{transform:scale(1.07);box-shadow:0 0 0 3px #fff,0 0 22px rgba(120,180,255,.7),0 10px 24px rgba(0,0,0,.6)}
-.tile .tname{margin:10px 2px 0;font-size:.82rem;font-weight:600;color:var(--steel);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .tpct{margin:4px 6px 0}
-.cv-witcher{background:radial-gradient(circle at 70% 30%,rgba(201,168,76,.55),transparent 38%),linear-gradient(150deg,#7b0f16,#1a2229 70%)}
-.cv-gta6{background:radial-gradient(circle at 72% 30%,#ffe27a 0 14px,#ffb347 15px 28px,transparent 29px),repeating-linear-gradient(180deg,transparent 0 7px,rgba(18,6,31,.5) 7px 10px) 0 62%/100% 40% no-repeat,linear-gradient(180deg,#ff2e88,#ff7a59 50%,#7b2ff7)}
-.cv-x{background:linear-gradient(150deg,hsl(var(--h) 70% 45%),hsl(calc(var(--h) + 40) 70% 22%))}
-.cv-new{background:transparent;border:2px dashed var(--line)!important;align-items:center;justify-content:center;box-shadow:none}
-.cv-new b{font-size:2rem;color:var(--mute);text-shadow:none}
-.psn-panel{display:flex;align-items:center;gap:14px;padding:16px;margin-top:2px}
-.psn-panel .grow{flex:1;min-width:0}
-.psn-panel h3{margin:0;font-size:1.2rem;color:#fff;font-weight:700}
-.psn-panel p{margin:4px 0 8px;color:var(--mute);font-size:.85rem}
-.psn-panel .btn-open{margin-top:10px;width:100%;padding:11px;font-weight:700}
-.glyphs{display:flex;gap:18px;justify-content:center;margin:22px 0 6px;font-size:1.25rem;opacity:.8}
-.glyphs i{font-style:normal}.glyphs .tr{color:#3ad6b0}.glyphs .ci{color:#ff5c6a}.glyphs .cr{color:#6ea8ff}.glyphs .sq2{color:#ff8bd0}
-.homebar{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin:6px 0 0}
-
-/* anel translúcido sobre o banner do jogo + logos nas capas */
-.hero .ring{width:84px;height:84px;--ringc:#fff;background:conic-gradient(var(--ringc) calc(var(--p)*1%),rgba(255,255,255,.3) 0);box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.hero .ring::before{inset:8px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.hero .ring b{font-size:1.15rem;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.hero .ring b::after{content:"concluído";display:block;margin-top:3px;font:600 .5rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
-body[data-theme=gta6] .hero .ring{--ringc:#8dffd0}
-body[data-theme=witcher] .hero .ring{--ringc:var(--gold)}
-body[data-theme=witcher] .hero .ring::before{background:rgba(13,16,19,.55)}
-.hero .ring.full{--ringc:#8dffd0}
-body[data-theme=gta6] .hero{background:
-  radial-gradient(circle at 80% 42%,#ffe27a 0 24px,#ffb347 25px 44px,transparent 45px),
-  repeating-linear-gradient(180deg,transparent 0 9px,rgba(18,6,31,.55) 9px 12px) 0 60%/100% 45% no-repeat,
-  linear-gradient(180deg,#ff2e88 0,#ff7a59 45%,#7b2ff7 100%)}
-.tile .cover.has-logo{align-items:center;justify-content:center;padding:14px}
-.tile .cover.has-logo img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
-.cv-witcher.has-logo{background:radial-gradient(circle at 50% 40%,rgba(201,168,76,.35),transparent 60%),linear-gradient(150deg,#5a0b11,#12171b 75%)}
-.cv-gta6.has-logo{background:linear-gradient(160deg,#2a0a45,#12061f)}
-.psn-panel .glogo{width:44px;height:44px;flex:none;margin-right:12px}
-
-body[data-theme=gta6] .hero .ring{--ringc:#2a0a45;background:conic-gradient(var(--ringc) calc(var(--p)*1%),rgba(255,255,255,.4) 0)}
-body[data-theme=gta6] .hero .ring::before{background:rgba(255,255,255,.72)}
-body[data-theme=gta6] .hero .ring b{color:#2a0a45;text-shadow:none}
-body[data-theme=gta6] .hero .ring.full{--ringc:#0a8f5a}
-.tile .cover.art{padding:0}
-.tile .cover.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.tile .cover.art.has-logo img{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
 
 /* ---- ajustes da revisão de UI/UX ---- */
-.tiles{padding:20px 14px 18px;margin:-12px -14px -4px;scroll-padding-left:14px}
-.tile.sel .cover{transform:scale(1.04);box-shadow:0 0 0 3px #fff,0 8px 20px rgba(0,0,0,.55)}
 body[data-theme=gta6]{--hdr:rgba(18,6,31,.98)}
 header h1{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 body[data-theme=gta6] header h1{text-shadow:0 0 8px rgba(255,46,136,.4)}
@@ -275,14 +200,6 @@ body[data-theme=gta6] header h1{text-shadow:0 0 8px rgba(255,46,136,.4)}
 body[data-theme=psn]{--prim-bg:linear-gradient(#0a74d6,#0062b8)}
 body[data-theme=gta6]{--prim-bg:linear-gradient(90deg,#d6126a,#e0561f)}
 button.primary{text-shadow:0 1px 2px rgba(0,0,0,.35)}
-body[data-theme=gta6] .hero{background:
-  linear-gradient(90deg,rgba(18,6,31,.5),transparent 70%),
-  radial-gradient(circle at 60% 62%,#ffe27a 0 18px,#ffb347 19px 34px,transparent 35px),
-  repeating-linear-gradient(180deg,transparent 0 9px,rgba(18,6,31,.45) 9px 12px) 55% 62%/45% 40% no-repeat,
-  linear-gradient(180deg,#ff2e88 0,#ff7a59 45%,#7b2ff7 100%)}
-body[data-theme=gta6] .hero small,body[data-theme=gta6] .hero p{text-shadow:0 1px 3px #12061f,0 0 10px rgba(18,6,31,.8);font-weight:600}
-.hero small{font-size:.78rem}
-.hero .ring b::after{font-size:.58rem;letter-spacing:.06em}
 .ring{--track:rgba(255,255,255,.28)}
 .tag{font-size:.78rem;padding:2px 9px}
 body[data-theme=gta6] .tag{background:rgba(255,255,255,.09)}
@@ -294,12 +211,7 @@ body[data-theme=gta6] .tag{background:rgba(255,255,255,.09)}
 .ib,.sq{width:44px;height:44px}
 header button{min-height:44px}
 .sq{color:var(--fg)}
-.psn-sum p,.psn-panel p{text-wrap:balance}
-.psn-panel .btn-open{max-width:320px}
-.cv-new::after{display:none}
-.tile .cover.cv-new{align-items:center;justify-content:center;padding:0}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.tile:focus-visible .cover{outline:2px solid #fff;outline-offset:3px}
 .empty{margin-top:12vh}
 
 /* aviso com desfazer, menu de ações, cartão continuar, marcar grupo */
@@ -315,9 +227,97 @@ header button{min-height:44px}
 .sheet button{min-height:50px;text-align:left;padding:0 16px;font-size:1rem}
 .sheet button.danger{color:#ff8a8a;border-color:#4a2a2e}
 .sheet button.cancel{text-align:center;color:var(--mute)}
-.cont{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin:0 0 14px;cursor:pointer}
-.cont small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.cont b{display:block;margin:2px 0;font-size:1.05rem;color:var(--steel)}
-.cont p{margin:0;font-size:.82rem;color:var(--mute)}
-.cont span{font-size:1.3rem;color:var(--gold)}
 .gall{flex:none;margin-left:6px;width:36px;height:32px;padding:0;border-radius:8px;color:var(--mute)}
+
+/* ===== Vitrine de troféus (home psn + tela do jogo) ===== */
+body[data-theme=psn]{
+  --card:#121b30;--line:#22304f;--line2:#1a2540;--fg:#eef3fb;--mute:#97a6c2;--gold:#f2c14e;--steel:#d3e3ff;
+  --page:radial-gradient(500px 320px at 20% -60px,#14305e,transparent 70%),radial-gradient(400px 300px at 100% 0,#1a2a5a55,transparent 70%),var(--bg);
+  --hdr:transparent;--theme-color:#070b16}
+body[data-theme=psn] #view>h2:not(.sec),#view .guides-h{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;font-weight:600;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-style:normal}
+.cup{display:block;flex:none;width:22px;height:22px}
+.top{position:static;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;height:58px;padding:14px 0 0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+.top::after{display:none}
+.brand{font-weight:700;letter-spacing:.14em;font-size:.8rem;color:var(--mute);text-transform:uppercase}
+.profile{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+.plat-big{position:relative;width:64px;height:64px;flex:none;display:grid;place-items:center;color:var(--plat);filter:drop-shadow(0 0 10px #5aa8ff88)}
+.plat-big svg{position:absolute;inset:0;width:64px;height:64px;opacity:.9}
+.plat-big b{position:relative;z-index:1;margin-top:-6px;font:800 1.15rem/1 system-ui,sans-serif;color:#06142b;font-variant-numeric:tabular-nums}
+.profile h1{margin:0;font:600 1.25rem/1.25 system-ui,sans-serif;color:var(--fg);text-transform:none;letter-spacing:0;white-space:normal}
+.profile small{color:var(--mute);font-size:.85rem}
+.totals{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;margin-bottom:26px}
+.t{background:linear-gradient(var(--card),#0e1628);border:1px solid var(--line);border-radius:12px;padding:10px 6px 8px;text-align:center;min-width:0}
+.t.p{background:linear-gradient(#1a3a68,#102342);border-color:#2f5d97}
+.t svg{width:22px;height:22px;display:block;margin:0 auto 2px;color:var(--gold)}
+.t.p svg{color:var(--plat)}
+.t:nth-child(3) svg{color:var(--silver)}.t:nth-child(4) svg{color:var(--bronze)}
+.t b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.t i{font-style:normal;font-size:.72rem;color:var(--mute);letter-spacing:.04em}
+.t.p i{color:#bcd7f5}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-bottom:26px}
+body[data-theme=psn] #view>h2.sec{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:6px 0 12px;font-weight:600;font-family:system-ui,-apple-system,sans-serif;font-style:normal}
+.shelf-card{display:block;color:inherit;text-decoration:none;position:relative;border-radius:14px;min-height:44px;-webkit-tap-highlight-color:transparent;animation:rise .35s both;animation-delay:calc(var(--i,0)*30ms)}
+.shelf-card.link{cursor:pointer}
+.cover{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--card) center/cover;position:relative;box-shadow:0 10px 22px #000a,0 0 0 1px #ffffff14 inset;transition:transform .2s}
+.shelf-card.link:active .cover{transform:scale(.97)}
+.cover img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.cover.has-logo{background:linear-gradient(160deg,#1a2548,#0c1426)}
+.cover.has-logo img{object-fit:contain;padding:22%}
+.cover .ini{position:absolute;inset:0;display:grid;place-items:center;font:800 2.4rem/1 system-ui,sans-serif;color:#fff;text-shadow:0 2px 10px #0008;background:linear-gradient(150deg,hsl(var(--h,220) 70% 45%),hsl(calc(var(--h,220) + 40) 70% 22%))}
+.cover::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(transparent 55%,#000c);pointer-events:none}
+.shelf-card .badge{position:absolute;left:6px;right:6px;bottom:6px;z-index:3;display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:0;border-radius:0}
+.count{font:700 .78rem system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 3px #000}
+.count small{font-weight:500;color:#d6deec;font-size:inherit}
+.plat{width:22px;height:22px;color:var(--plat);filter:grayscale(1) brightness(.55);opacity:.8}
+.plat.on{filter:drop-shadow(0 0 6px #6cb8ffcc);opacity:1;animation:glow 3s ease-in-out infinite}
+.shelf-card.done .cover{box-shadow:0 10px 22px #000a,0 0 0 2px var(--plat),0 0 24px #5aa8ff55}
+.shelf-card.full .cover::before{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 1px #9fd0ffaa,inset 0 0 14px #5aa8ff66;pointer-events:none}
+.name{margin:6px 2px 0;font-weight:600;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg)}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #9fd0ffee)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* tela do jogo */
+.hero{display:block;padding:0;border:0;border-radius:0;box-shadow:none;margin:-14px -16px 0;min-height:0;height:300px;position:relative;background:var(--card);overflow:hidden}
+.hero>*{position:absolute}
+.hero .bg{inset:-20px;background:center 30%/cover;filter:blur(18px) saturate(1.3);opacity:.8}
+.hero::before{content:"";position:absolute;inset:0;z-index:1}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;background:linear-gradient(transparent,var(--bg))}
+body[data-theme=gta6] .hero{background:#2a0f4a}
+body[data-theme=gta6] .hero::before{background:linear-gradient(180deg,#ff2e8855,#ff8a4c33 45%,#12061f)}
+body[data-theme=witcher] .hero::before{background:linear-gradient(180deg,#0d1013cc,#c4161f55 35%,#0d1013)}
+body[data-theme=witcher] .hero{box-shadow:inset 0 -1px 0 var(--gold)}
+.hero .art{z-index:2;left:16px;bottom:18px;width:128px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;box-shadow:0 12px 28px #000b,0 0 0 1px #fff2 inset;background:var(--card2)}
+.hero .art img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.hero .art.has-logo img{object-fit:contain;padding:18%}
+.hero .meta{display:block;position:absolute;z-index:2;left:158px;right:16px;bottom:22px;margin:0}
+.hero h1{display:block;margin:0 0 6px;font:800 1.5rem/1.1 var(--head);text-shadow:0 2px 12px #000a;white-space:normal;color:#fff;overflow-wrap:anywhere;letter-spacing:0;text-transform:none;-webkit-line-clamp:3}
+.hero .row{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;color:#fff;text-shadow:0 1px 4px #000a}
+.hero .row svg{width:26px;height:26px;flex:none;color:var(--plat,#9fd0ff);filter:grayscale(1) brightness(.6)}
+.hero .row svg.on{filter:drop-shadow(0 0 6px #6cb8ffcc)}
+.back{z-index:3;top:12px;left:8px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#0006;color:#fff;display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.guides{margin-top:18px;display:grid;gap:10px}
+.guide{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:14px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#ff2e8822,#7b2ff722);border:1px solid #ff8a4c44;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.guide:active{transform:scale(.985)}
+.guide .n{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.guide .c{font-variant-numeric:tabular-nums;color:#ffd3b0;font-size:.9rem}
+.guide .ch{color:#ffb98a;font-size:1.2rem}
+.guide .cup{width:22px;height:22px;color:#ffd3b0}
+.guide.trof{background:linear-gradient(90deg,#ff2e8855,#ff8a4c44);border-color:#ff8a4c}
+body[data-theme=witcher] .guide{background:linear-gradient(90deg,#c4161f14,#ffffff06);border-color:var(--line);color:var(--fg)}
+body[data-theme=witcher] .guide .c{color:var(--steel)}
+body[data-theme=witcher] .guide .ch,body[data-theme=witcher] .guide .cup{color:var(--gold)}
+body[data-theme=witcher] .guide.trof{background:linear-gradient(90deg,#c4161f55,#c9a84c22);border-color:var(--gold)}
+body[data-theme=gta6] #view>h2:not(.sec){color:#e8b9d8}
+body[data-theme=witcher] #view>h2:not(.sec){color:var(--gold)}
+body:not([data-theme=psn]) #view>h2:not(.sec){font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 12px;font-weight:600;font-style:normal;font-family:system-ui,sans-serif}
+@media (min-width:600px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{border-radius:0 0 18px 18px}}
+@media (max-width:340px){.count{font-size:.7rem}.plat{width:18px;height:18px}.totals{gap:6px}.t b{font-size:1.1rem}.t i{font-size:.64rem;letter-spacing:0}.hero .meta{left:146px}.hero .art{width:116px}.hero h1{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.shelf-card,.plat.on,.cover,.guide{animation:none!important;transition:none!important}}
+
+/* seções recolhíveis da vitrine */
+.secbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 8px;padding:0 4px;background:none;border:0;border-radius:10px;text-align:left;color:var(--mute);font:600 .8rem/1 var(--head,system-ui);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.secbtn em{font-style:normal;color:var(--steel);letter-spacing:0}
+.secbtn .chev{margin-left:auto;font-size:1rem;transition:transform .2s}
+.secbtn[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.secall{display:block;margin:0 0 6px auto;min-height:36px;padding:0 12px;background:none;border:1px solid var(--line);border-radius:18px;color:var(--mute);font-size:.8rem}
+.shelf[hidden]{display:none}

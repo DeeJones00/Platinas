@@ -357,3 +357,24 @@ body.hastabs{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .cover:has(img) .ini{display:none}
 .cover.has-logo img{object-fit:contain;padding:22%}
 .shelf .cover img.bgb{position:absolute;z-index:0;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(14px) brightness(.5) saturate(1.2)}
+
+/* vitrine animada */
+.tier-p,.tier-g,.tier-s,.tier-b{filter:drop-shadow(0 2px 4px #0008)}
+.plat-big{animation:bob 4s ease-in-out infinite}
+.plat-big svg{filter:drop-shadow(0 0 14px #5aa8ffaa)}
+.plat-big::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,#9fd0ff66 85%,transparent 100%);animation:spin 5s linear infinite;z-index:-1;filter:blur(6px)}
+.totals .t{position:relative;overflow:hidden;animation:rise .5s both}
+.totals .t:nth-child(2){animation-delay:.08s}.totals .t:nth-child(3){animation-delay:.16s}.totals .t:nth-child(4){animation-delay:.24s}
+.totals .t::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff26,transparent);animation:sweep 6s ease-in-out infinite}
+.totals .t:nth-child(2)::after{animation-delay:.6s}.totals .t:nth-child(3)::after{animation-delay:1.2s}.totals .t:nth-child(4)::after{animation-delay:1.8s}
+.totals .t svg{animation:bob 3.6s ease-in-out infinite}
+.shelf-card.done .cover::after{background:linear-gradient(transparent 55%,#000c)}
+.shelf-card.done::after{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:1;border-radius:12px;z-index:5;pointer-events:none;background:linear-gradient(100deg,transparent 35%,#ffffff2e 50%,transparent 65%) 160% 0/250% 100% no-repeat;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,55%{background-position:160% 0}100%{background-position:-60% 0}}
+.plat.on{animation:glow 3s ease-in-out infinite}
+.plat:not(.on){filter:grayscale(1) brightness(.5);opacity:.7}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{0%,55%{left:-70%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.plat-big,.plat-big::after,.totals .t,.totals .t::after,.totals .t svg,.shelf-card.done::after{animation:none!important}}
+.shelf .cover img.box{object-fit:cover;object-position:center 28%;z-index:1}

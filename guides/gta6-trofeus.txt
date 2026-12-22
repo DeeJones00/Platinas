@@ -1,71 +1,81 @@
-> Adaptado do PowerPyx (uso pessoal). Os nomes dos troféus ficam no original (inglês): não achei o registro PT-BR da Sony.
-> Dificuldade 4/10 · cerca de 200 h · 55 troféus (1 platina, 2 ouro, 6 prata, 46 bronze) · 0 online · 0 perdíveis. Sem replay de missão: guarde um save no início e no fim de cada capítulo (15 slots manuais + 1 autosave). Trapaças desativam troféus e saves.
-> Roteiro: 1) história + missões opcionais, escanear veículos e estudar animais [60-80 h]; 2) checklist 100% (Progresso > Estatísticas > 100% de conclusão) e 70 de 80 desafios [~100 h]; 3) Strangers & Freaks e limpeza [~10 h].
-> Nenhum troféu é perdível (segundo o PowerPyx). O conteúdo perdível, que não afeta troféus nem o 100%, está nas notas do guia Strangers & Freaks.
+> 55 troféus (1 platina, 2 ouro, 6 prata, 46 bronze), 0 online, 0 perdíveis. Cerca de 200 h, dificuldade 4/10.
+> Não há repetição de missão: guarde um save no início e no fim de cada capítulo (15 slots manuais). Trapaças desativam troféus e saves.
+> Roteiro: 1) história e missões opcionais [60-80 h]; 2) 100% e 70 dos 80 desafios [~100 h]; 3) Strangers & Freaks e limpeza [~10 h].
+> Os nomes em português vieram de sites brasileiros e podem variar um pouco da sua lista; o nome em inglês está dentro de ⓘ.
 # Platina
 > Ganha sozinha quando os outros 54 caem.
-- Vice Got a Price!
+- Vice City cobra caro!
 > @ico 🏆
 > @tag Platina
 > @tag automático
+> Original: Vice Got a Price!
 > Platina · Parabéns! Você é uma lenda de Leonida.
 > Ganhe todos os outros troféus do single player (sem multiplayer e sem DLC).
 # História (12)
 > Todos automáticos e impossíveis de perder: caem ao terminar a missão indicada.
-- Just Like Paradise
+- Assim como no paraíso
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Just Like Paradise
 > Bronze · Complete 'Gone Fishing'.
 > Automático. Cai depois da primeira missão principal do Capítulo 1 (Gone Fishing).
-- Paradise Lost
+- Paraíso Perdido
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Paradise Lost
 > Bronze · Complete o Capítulo 1.
 > Automático. Cai depois de completar a primeira missão principal do Capítulo 2 (What's in the Bag?).
-- T**s Ass Drug Money
+- Dinheiro de drogas para bundas de peitos
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: T**s Ass Drug Money
 > Bronze · Complete o Capítulo 2.
 > Automático. Cai depois de completar a primeira missão principal do Capítulo 3 (Welcome to Vice City).
-- Vice City, Baby!
+- Vice City, meu bem!
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Vice City, Baby!
 > Bronze · Complete o Capítulo 3.
 > Automático. Cai depois das duas primeiras missões principais do Capítulo 4 (Ocean Beach e Another Life).
-- Top Of The World, Ma
+- No topo do mundo, Mãe
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Top Of The World, Ma
 > Bronze · Complete o Capítulo 4.
 > Automático. Cai depois da última missão principal do Capítulo 4 (Starting From Zero).
-- You Gotta Know When to Get Off
+- Você precisa saber a hora de descer
 > @ico 🥇
 > @tag Ouro
 > @tag história
 > @link lib-gta6-100.txt:0
 > @lt Story Completion – terminar a história
+> Original: You Gotta Know When to Get Off
 > Ouro · Complete a missão final.
 > Automático. Cai ao terminar a missão final do Capítulo 5 (The End of the Road).
-- Trust
+- Confiar
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Trust
 > Bronze · Complete 'Breakfast Run'.
 > Automático, durante a missão principal Breakfast Run (Capítulo 2).
-- Break the Bank
+- Quebrar o banco
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Break the Bank
 > Bronze · Complete 'The Cartel Heist'.
 > Automático, durante a missão principal The Cartel Heist (Capítulo 3).
-- Family Matters
+- Assuntos de Família
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Family Matters
 > Bronze · Complete 'Child's Play'.
 > Automático, durante a missão principal Child's Play (Capítulo 4).
 - DWNFALL
@@ -74,52 +84,58 @@
 > @tag história
 > Bronze · Complete 'Headliners'.
 > Automático, durante a missão principal Headliners (Capítulo 4).
-- Hi-Jacked
+- Sequestrado
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Hi-Jacked
 > Bronze · Complete 'VCIA Takedown'.
 > Automático, durante a missão principal VCIA Takedown (Capítulo 4).
-- Snow Storm
+- Tempestade de neve
 > @ico 🥉
 > @tag Bronze
 > @tag história
+> Original: Snow Storm
 > Bronze · Complete 'Operation Savage Glory'.
 > Automático, durante a missão principal Operation Savage Glory (Capítulo 5).
 # 100% e coleções (14)
 > A maioria cai sozinha enquanto você faz o checklist de 100%. Veja o guia '100% Completo'.
-- A Long Road
+- Uma longa estrada
 > @ico 🥇
 > @tag Ouro
 > @tag acumulativo
 > @tag 100%
+> Original: A Long Road
 > Ouro · Atinja 100% de conclusão.
 > O checklist de 100% abre depois da história, em Progresso > Estatísticas > 100% de conclusão. O que você fez durante a história já conta.
 > Nada é perdível: tudo dá para fazer no mundo aberto depois da história. Os requisitos são generosos: é perto de 60% de conclusão real.
 > Das coleções e atividades exigidas, em geral só 70-80% são necessários.
 > Dicas para ganhar tempo: faça as Missões Opcionais conforme aparecem (precisa de 100: ícones roxos e ícones pretos com letras rosa; as entregas de veículos de Moses e Randy contam; cada meditação feita com Jason e Lucia vale +2). Escaneie veículos com o app Waink (segure ↑ e depois R1; automático no Cap. 1): 200 dos 277 modelos base. Estude animais com o binóculo (segure L1 > ↑ > R1): 100 dos 255; não precisa caçar.
-- Cunning Stunts
+- Manobras e crânios rachados
 > @ico 🥈
 > @tag Prata
 > @tag acumulativo
 > @tag 250 de 397
+> Original: Cunning Stunts
 > Prata · Complete 250 façanhas.
 > Complete quaisquer 250 das 397 façanhas (para o 100% são 300). Há 4 categorias: 130 Stunt Jumps (rampas), 202 Under the Bridges (voar sob pontes), 40 Knife Flights (voar entre prédios) e 25 Base Jumps (paraquedas). Pode misturar. As mais rápidas são as Under the Bridges.
 > Acompanhe em Progresso > Atividades > Stunts (R3 na categoria mostra por região) e no mapa: Exploração (lupa) > Stunt Spots. Basta fazer a façanha uma vez; os desafios do ícone não são necessários.
 > Lista de locais: guia 'Colecionáveis e atividades'.
-- Master of None
+- Pau pra toda obra
 > @ico 🥉
 > @tag Bronze
 > @tag acumulativo
 > @tag automático
+> Original: Master of None
 > Bronze · Tente cada tipo de atividade uma vez.
 > O contador conta 9 tipos (Touchpad > Progresso > Atividades): Pesca, Caça, Golfe, Estande de tiro, Sinuca (vença 1 oponente), Basquete (acerte cestas), Videogame (jogue 1), Vencer uma corrida / race challenge / corrida de drone Top Fun, e uma façanha de cada tipo (Stunt Jump, Under the Bridge, Knife Flight, Base Jump).
 > Você faz tudo isso sozinho enquanto avança nos outros troféus e no 100%. Não se preocupe.
-- The Shootist
+- O atirador
 > @ico 🥈
 > @tag Prata
 > @tag acumulativo
 > @tag 42 ouros
+> Original: The Shootist
 > Prata · Ganhe medalha de ouro em todos os desafios dos estandes de tiro.
 > Todas as 42 medalhas de ouro dos 2 estandes (Griffin e Rodgers). Veja o guia 'Colecionáveis e atividades'.
 - Top Fun
@@ -129,313 +145,350 @@
 > @tag 14 locais
 > Bronze · Vença uma corrida de drone Top Fun em cada local.
 > 14 locais de Top Fun Drone, com 3 corridas cada (42). Veja o guia 'Colecionáveis e atividades'.
-- Earn Cash, Not Kudos
+- Sempre no corre
 > @ico 🥉
 > @tag Bronze
 > @tag acumulativo
 > @tag 20 corridas
+> Original: Earn Cash, Not Kudos
 > Bronze · Vença 20 corridas diferentes.
 > Existem 40 corridas únicas. Veja a lista no guia 'Colecionáveis e atividades' (para o 100% bastam 30).
-- Strangers & Freaks
+- Estranhos e doidos
 > @ico 🥈
 > @tag Prata
 > @tag acumulativo
 > @tag 8 linhas
+> Original: Strangers & Freaks
 > Prata · Complete 8 linhas de missão de estranhos pelo estado de Leonida.
 > Só algumas questlines contam. Muitas NÃO contam: Moses, Tyrone, Yasmani, Andy, Billy, Eddie etc. O jogo não as conta como 'strangers' para este troféu.
 > Confirmadas que contam (há mais de 8): Kirk, Kyle, Alvan, Yago, Pilot Pete, Dr. Merle, Freddie, Papa Audacity e Dodos Rising. Veja cada missão no guia 'Strangers & Freaks'.
 > Acompanhe pelo contador do troféu na lista de troféus.
-- Positive Mental Attitude
+- Pensamentos positivos
 > @ico 🥉
 > @tag Bronze
 > @tag acumulativo
 > @tag 18 meditações
+> Original: Positive Mental Attitude
 > Bronze · Medite em todos os pontos de Leonida.
 > São 18 meditações em 10 locais. Em cada ponto você medita com Lucia e com Jason, o que conta +2 no mesmo local (use o parceiro: segure → e aperte △). Acompanhe em Progresso > Coleções > Exploração > Meditações.
 > A meditação opcional do Capítulo 1 (na casa de Jason, Lucia quer te ensinar) foi confirmada como NÃO necessária para este troféu; só valem os pontos marcados com ícone roxo no mundo aberto.
 > O último ponto (Ascent Mountain) só aparece no mapa depois de todas as outras meditações.
-- Don't Touch My Deck
+- Não toca no meu baralho
 > @ico 🥈
 > @tag Prata
 > @tag acumulativo
 > @tag 3 conjuntos
+> Original: Don't Touch My Deck
 > Prata · Complete 3 conjuntos de cartas colecionáveis.
 > São 18 conjuntos de cartas (480 cartas no total). Complete quaisquer 3 (para o 100% são 15 de 18). Os conjuntos têm de 12 a 36 cartas. Veja o guia 'Colecionáveis e atividades'.
-- You WAiNKer!
+- Só no WAiNK
 > @ico 🥈
 > @tag Prata
 > @tag acumulativo
 > @tag 100 locais
+> Original: You WAiNKer!
 > Prata · Escaneie com o WAiNK em 100 locais.
 > Escaneie objetos do cenário segurando ↑ e R1, a pé. Há mais de 100 (108): 31 Landmarks, 35 Curiosities, 23 Sculptures, 4 Peewees Billboards e 15 No Flusher Tags. Tanto faz quais 100.
 > Acompanhe em Progresso > Coleções > Waink Locations.
-- One Last Thing
+- Só mais uma coisa
 > @ico 🥉
 > @tag Bronze
 > @tag acumulativo
 > @tag 50 de 80
+> Original: One Last Thing
 > Bronze · Complete 50 desafios.
 > Existem 80 desafios e este troféu pede 50. Para o 100% você precisa de 70, então o troféu cai sozinho. Guarde para os últimos: muitos você já terá feito.
 > Veja e acompanhe em Progresso > Desafios. Lista completa e dicas: guia 'Desafios (80)'.
-- Whip It Good
+- Autos achados
 > @ico 🥉
 > @tag Bronze
 > @tag acumulativo
 > @tag 100 veículos
+> Original: Whip It Good
 > Bronze · Descubra 100 veículos.
 > Use o app WAiNK (segure ↑) e segure R1 para escanear os veículos que passam numa rua movimentada. Basta escanear: não precisa dirigir. São 557 veículos no lançamento.
 > Acompanhe em Touchpad > Progresso > Veículos. Para o 100% você precisa de 200 dos 277 modelos base, então este cai sozinho.
-- The Goodtime State
+- O Estado da Curtição
 > @ico 🥉
 > @tag Bronze
 > @tag acumulativo
+> Original: The Goodtime State
 > Bronze · Explore todo Leonida.
 > Revele (tire a névoa de) o mapa inteiro. O melhor jeito é de avião: voe por todas as áreas pretas até o mapa todo ficar visível.
 > Salve o jogo de vez em quando enquanto faz isso (o autosave é raro). Se o combustível acabar, o avião cai.
 > Aviões: local 1 ao sul do mapa perto de Key Lento; local 2 no Condado de Mariana se não aparecer avião no primeiro; local 3 no meio do mapa no Condado de Kelly (bom para pegar outro avião depois de limpar o sul).
-- Pest Control
+- Fazendo a limpa
 > @ico 🥉
 > @tag Bronze
 > @tag acumulativo
 > @tag 9 gangues
+> Original: Pest Control
 > Bronze · Roube uma Operação Ilegal de cada gangue.
 > São 9 gangues e 39 Operações Ilegais de Gangue. Para o troféu basta 1 de cada gangue; para o 100% você faz todas as 39, então cai sozinho. Ficam marcadas em amarelo no mapa quando você chega perto; muitas ficam marcadas pela história.
 > Acompanhe em Progresso > Gangues (passe o cursor em uma gangue: o canto inferior direito mostra quantas operações você roubou).
 # Questlines de personagens (6)
 > Cada uma tem um troféu ao terminar a missão final. Todas continuam disponíveis depois da história.
-- Road to Rehabilitation
+- Caminho para a Reabilitação
 > @ico 🥉
 > @tag Bronze
 > @tag só Lucia
 > @tag Cap. 3
 > @link lib-gta6-strangers.txt:41
 > @lt Puff Puff Pass (Meet at the Warehouse)
+> Original: Road to Rehabilitation
 > Bronze · Complete a missão final de Andy.
 > A questline de Andy fica marcada sozinha no Capítulo 3 e é exclusiva da Lucia. Ela liga e depois manda o endereço, que marca a questline em Belville.
 > Complete as 5 missões: Climbing the Cellerichain (partes 1-3), Pay the Cellerica Fee, Peach! (Join the Cellerica Initiation), Read the Label (Retrieve the Cellerica Van) e Puff Puff Pass (Meet at the Warehouse) → troféu.
-- This Was No Boat Accident
+- Isto não foi um acidente de barco
 > @ico 🥉
 > @tag Bronze
 > @tag Cap. 1 → 3
 > @tag temporariamente indisponível
 > @link lib-gta6-strangers.txt:31
 > @lt Maritime Dispute (Stop by Kenton’s Shop)
+> Original: This Was No Boat Accident
 > Bronze · Complete a missão final de Kenton.
 > A questline de Kenton é marcada sozinha no Capítulo 1: um tempo depois de Island Dreams (Work for Kenton) ele liga e aparece no ícone verde 'KR' em Key Lento. Ele oferece séries de mergulhos de tesouro (naufrágios): ache os tesouros no fundo do mar (use o detector de metais) e leve a ele.
 > Depois de achar todos os tesouros dos 3 primeiros locais, ele marca o encontro 'Check in with Kenton'; depois dele marca os próximos 3 locais.
 > Kenton fica temporariamente indisponível depois do Capítulo 1 e volta entre os Capítulos 2 e 3 (como Jason ele manda mensagem). Você pode acelerar ligando para Brian como Jason mais tarde no Cap. 2. Não é perdível.
 > Missões: Search the Dive Sites (Kenton Sets / naufrágios) → Check in with Kenton → Maritime Dispute (Stop by Kenton's Shop), que só dispara depois de chegar ao Capítulo 3 e dá o troféu.
-- The Lone Rider
+- O Cavaleiro Solitário
 > @ico 🥉
 > @tag Bronze
 > @tag Cap. 2
 > @link lib-gta6-strangers.txt:36
 > @lt Hometown Heroes (Join Billy on a Job)
+> Original: The Lone Rider
 > Bronze · Complete a missão final de Billy.
 > A questline de Billy é marcada sozinha depois da missão Coffee Break (Capítulo 2), no Thrillbilly Mudclub, Condado de Kelly.
 > Complete as 5 missões: Thrillbillies (Check Out the Mud Club), Twist Wrist, Smash, Grab (Join Billy on a Job), Mall Rats (Join Billy on a Job), The Impaler (Steal the Impaler), Hometown Heroes (Join Billy on a Job) → troféu.
-- Supply & Demand
+- Oferta e demanda
 > @ico 🥉
 > @tag Bronze
 > @tag Cap. 3
 > @link lib-gta6-strangers.txt:46
 > @lt Delivery Day (Meet Randy)
+> Original: Supply & Demand
 > Bronze · Complete a missão final de Randy.
 > A questline de Randy é marcada depois da missão Clonin' Keys, Makin' GS (Steal the Zorrusso for Randy), no Capítulo 3. Nela você ganha o Key Cloner, para abrir carros esportivos de luxo. Randy te dá uma Wish List de 16 carros para roubar e entregar (Mapa > Roubos > Randy's Wish List).
 > Escaneie carros esportivos com o Waink (segure ↑) para ver se estão na lista, e leve ao garagem dele. Entregue em boas condições para ganhar mais.
 > Missões: Randy's Wish List, Steal the Coquette D10, Dale Mamba (Steal the Declasse Mamba GT), Mansion Thrax (Steal the Truffade Thrax) e Delivery Day (Meet Randy) → troféu.
-- Spin On This!
+- Gire nisso!
 > @ico 🥉
 > @tag Bronze
 > @tag só Jason
 > @tag Cap. 3
 > @link lib-gta6-strangers.txt:49
 > @lt Spin On This (Shut Down the Labs)
+> Original: Spin On This!
 > Bronze · Complete a missão final de Tyrone.
 > A questline de Tyrone aparece depois da missão Here, Kitty Kitty (Capítulo 3). É só com Jason (não com Lucia). Aparecem marcadores roxos de laboratórios sintéticos em Vice City: vá e destrua (missão Take Out Kitty Litter).
 > Depois de destruir laboratórios suficientes, ele dá a segunda missão 'Spin On This (Shut Down the Labs)', que dá o troféu.
-- Fair Game
+- Jogo Justo
 > @ico 🥉
 > @tag Bronze
 > @tag só Jason
 > @tag Cap. 2
 > @tag acumulativo
+> Original: Fair Game
 > Bronze · Cace um animal único para Bret.
 > A questline de Bret Vogel é marcada depois da missão Coffee Break (Capítulo 2). Como Jason, você recebe uma mensagem de Bret que marca a primeira missão 'Veteran Hunted (Meet Bret)' no Condado de Lummox (Lucia não recebe). É exclusiva de Jason.
 > Nela você ganha o rifle único 'Killtelligence SM-69' (pegue em qualquer armário de armas de uma Ammu-Nation). Um tiro limpo no ponto fraco (marcado em vermelho em câmera lenta: L3 + R3) deixa o animal em estado perfeito (pristine) com a arma recomendada, ou bom (good) sem ela. Bret quer em bom ou perfeito estado.
 > São 15 Target Decks (Mapa > Atividades > Target Deck); todos são necessários para o 100%. Os 3 últimos decks têm os animais únicos (Snapmatic Panther, Snapmatic Coyote, Snapmatic White Fox): qualquer um deles dá o troféu. Também dá para ganhar antes caçando um dos 9 animais Snapmatic únicos de que Bret manda dicas: tire foto da carcaça para Bret, ligue para ele recolher e o troféu cai na hora.
 # Atividades e proezas (15)
-- Baited My Tackle
+- Pega na minha vara
 > @ico 🥉
 > @tag Bronze
 > @tag Cap. 1
+> Original: Baited My Tackle
 > Bronze · Vença Cal em um desafio de pesca.
 > Depois da missão Feng Shui (Meet Cal) do Capítulo 1, Cal manda mensagem que marca um local de pesca com ícone roxo a oeste de Key Lento. Faça essa missão para ganhar o troféu.
-- Stick Fiddler
+- Meia-lua e soco
 > @ico 🥉
 > @tag Bronze
 > @tag Cap. 1
+> Original: Stick Fiddler
 > Bronze · Complete um fliperama.
 > São 4 jogos (chamados 'Video Games' no jogo): Tenebrae Lux, Street Trash III, Time Jackers Rewind e Bang For Your Buck.
 > Os 3 primeiros são jogados na TV da sua casa (interagindo com os controles), já no Capítulo 1. Em algumas partes da história isso fica temporariamente indisponível, mas dá depois da história. O 4º, Bang For Your Buck, fica em máquinas de fliperama pelo mundo.
 > Para 'completar' é preciso terminar todas as fases de um jogo ao menos uma vez (não precisa de todos os desafios). Tanto faz qual jogo.
-- Hot Together
+- Pressão a dois
 > @ico 🥉
 > @tag Bronze
 > @tag depois do Cap. 2
 > @tag cai sozinho
+> Original: Hot Together
 > Bronze · Perca 4 estrelas de procurado com seu parceiro e escape do calor.
 > O mais cedo é depois da missão Coffee Break (Capítulo 2), quando você pode circular com Jason e Lucia ao mesmo tempo. Chame o parceiro segurando → e apertando △.
 > Para ter 4 estrelas é só causar caos. Fuja de moto esportiva rápida cortando o trânsito; se houver helicóptero, atire até ele sumir. O jeito mais fácil: o túnel de trem ao norte de Ambrosia (Condado de Kelly): a polícia tem dificuldade nos trilhos e o helicóptero não vê.
 > O troféu cai ao sair da zona vermelha de 'calor' do procurado (não da área azul/vermelha imediata).
 > Você ganha automaticamente na missão opcional That's Where The Money Is… (Capítulo 4), e nos assaltos aos grandes cofres de banco (sempre 4 estrelas), que são obrigatórios no 100%.
-- Retail Therapy
+- Banho de loja
 > @ico 🥉
 > @tag Bronze
 > @tag depois do Cap. 2
 > @tag demora a cair
+> Original: Retail Therapy
 > Bronze · Roube 3 lojas seguidas com seu parceiro sem perder o procurado.
 > Só dá depois da missão Coffee Break (Capítulo 2). Assalte 3 alvos de roubo (ícones verdes no mapa) com a polícia atrás de você o tempo todo; mantenha o nível de procurado piscando em vermelho/azul (não só o calor vermelho).
 > Use colete e bombas adesivas (Ammu-Nation) e Zombix/Adrenalina para curar. Chame o parceiro (segure → e △). Assalte 3 lojas seguidas; se não cair após a 3ª, assalte uma 4ª e continue.
 > O troféu demora: cai cerca de meio minuto depois de sair da 3ª loja. Bom lugar: as 3 joalherias ao norte de Vice City (liberadas depois da missão Yasmani's Jewelry Jobs, Capítulo 3). Roube alguns itens em cada loja e, de preferência, abra o cofre dos fundos com bombas adesivas. Se sair da primeira loja antes de a polícia chegar, talvez precise de uma 4ª.
-- Gunslinger
+- Pontaria focada
 > @ico 🥉
 > @tag Bronze
 > @tag pode cair sozinho
+> Original: Gunslinger
 > Bronze · Derrube 5 inimigos em um único uso do Combat Focus.
 > Combat Focus: L3 + R3 mirando com arma de fogo; desacelera o tempo e destaca pontos vulneráveis, gastando a barra roxa de foco (canto superior esquerdo).
 > Aumente o foco antes: coma/beba, lave o rosto ou tome banho em casa. Tome Adrenalina para estender o foco (segure L1 > △). Alinhe 5 inimigos (criminosos em Operações de Gangue) e derrote rápido sem errar. Use colete e shotgun de perto (mata com um tiro no corpo, sem ponto fraco). O troféu não parece funcionar com soldados, policiais e civis.
 > Fica mais fácil conforme o foco sobe (4 níveis; veja em Touchpad > Jason & Lucia > Focus). O foco sobe jogando desafios de estande de tiro, golfe, sinuca, pescando e fazendo headshots no perfil psicopata. Você provavelmente ganha sozinho.
 > Bom local: Operação de Gangue 'Irons Building Supply', em Ambrosia. Suba a escada para o telhado: alguns motoqueiros chegam para fazer um negócio e 6 deles ficam abraçados bem juntos. Mantenha um save manual para tentar de novo.
-- Catch Me If You Can
+- Prenda-me se for capaz
 > @ico 🥉
 > @tag Bronze
+> Original: Catch Me If You Can
 > Bronze · Faça uma partida não programada no VCIA.
 > Roube um dos grandes aviões de passageiros encostados nos terminais de embarque do VCIA (Vice City International Airport). Não vale os aviões da pista: tem que estar ligado a uma ponte de embarque.
 > Dentro do avião suba, entre na cabine, dê ré até a pista, decole e voe 1 km para longe do aeroporto até o troféu cair.
 > O mais fácil é o avião dos terminais E3/E4. Atravesse uma das cercas do campo e vá reto até ele: ao lado da ponte há escadas com uma porta que dá direto no avião. Também dá a pé, passando pelo terminal; pelo campo é mais rápido.
-- Challenging Tank
+- Tanque Desafiador
 > @ico 🥉
 > @tag Bronze
+> Original: Challenging Tank
 > Bronze · Kinda hot in these Rhinos.
 > Roube um tanque militar. Ficam na Mile Zero Air Station, ilha no extremo sudoeste do mapa, Condado de Mariana, no sul da base. Passe pelo portão ou faça o stunt jump ao lado da entrada sudeste. Entre num tanque e atire em alguns inimigos até o troféu cair.
-- In The Beginning…
+- No princípio…
 > @ico 🥉
 > @tag Bronze
+> Original: In The Beginning…
 > Bronze · Tome um coquetel com vista em Ocean Beach.
 > Vá ao Ocean View Rooftop Bar, compre um Apple Martini e beba em pé ao lado do bar.
-- Capital Offense
+- Crime capital
 > @ico 🥉
 > @tag Bronze
 > @tag depois do Cap. 3
+> Original: Capital Offense
 > Bronze · Saia de uma concessionária de forma clássica, quebrando a vitrine.
 > Roube o Banshee azul da concessionária ao sul de Vice City e atravesse a vitrine dirigindo. Só funciona com esse carro (referência ao Banshee de GTA III).
 > Você só consegue roubá-lo depois de obter o Key Cloner na missão Clonin' Keys, Makin' GS (Capítulo 3). Hackeie o carro, avance reto pela janela. O troféu demora: cai depois que você se afasta pela rua.
-- Let's Go Bowling
+- Vamos jogar boliche!
 > @ico 🥉
 > @tag Bronze
 > @tag Cap. 2
 > @tag dá para refazer
+> Original: Let's Go Bowling
 > Bronze · Faça o follow-through no boliche da Kolt & Associates.
 > Pegue os 3 itens valiosos do Kingpin Bowling, uma Operação de Gangue em Port Gellhorn. Você vai lá na missão opcional Hit Kingpin Bowling (Capítulo 2), marcada sozinha.
 > Os 3 itens: o relógio de luxo no escritório sudeste (ícone dourado); a shotgun única 'Gutterball Moreland 850' na mesa do canto nordeste (ícone dourado); o cofre do escritório no corredor nordeste (código 0300 ou explodir com bombas adesivas).
 > O troféu cai depois de escapar da polícia, não ao pegar o 3º item. Não precisa matar inimigos.
 > Não é perdível: se faltar algum item, espere o ícone de assalto reaparecer (demora muito) e volte, pegando só o que faltar. Pode pegar em visitas diferentes.
-- Personal Best
+- Melhor marca pessoal
 > @ico 🥉
 > @tag Bronze
 > @tag depois do Cap. 2
+> Original: Personal Best
 > Bronze · Uma parceria com apelo popular.
 > Fique com força máxima nos dois personagens, Jason e Lucia, ao mesmo tempo. Veja em Touchpad > Jason & Lucia (selecione o personagem) > Força (ícone de coração). Só dá depois do Capítulo 2 (Coffee Break), quando dá para trocar de personagem.
 > Aumente a força malhando: compre uma assinatura de academia (Mapa > Atividades > ícone de halter; há várias em Vice City; dá para malhar em casa depois da história). Vá sempre com os dois (segure → e △ para chamar o parceiro): enquanto um treina, o outro completa o treino sozinho, dobrando o progresso.
-- Actions Speak Louder
+- Ações falam mais alto
 > @ico 🥉
 > @tag Bronze
 > @tag cai sozinho
 > @tag 500 ações
+> Original: Actions Speak Louder
 > Bronze · Escolhas feitas (para o bem ou para o mal).
 > Faça 500 ações que afetam o seu perfil criminal. Veja quantas em clicar no troféu na lista de troféus. Recomendado ligar as notificações do Perfil Criminal (Configurações > UI > Notificações do HUD > Perfil Criminal = Ligado); aparece um rostinho de demônio do lado direito quando algo afeta sua reputação.
 > Profissional: terminar objetivos e roubos furtivamente, destruir provas, fugas limpas. Endurecido: incapacitar sem matar (tiro nos membros). Violento: matar inimigos e civis. Psicopata: matar muitos policiais e civis ou passar por cima de lápides. Irredimível: status permanente com violência excessiva (evite: policiais ficam mais agressivos).
 > Provavelmente cai sozinho com os roubos e encontros. Se faltar no fim, farme atropelando civis e policiais.
-- Bad Luck, I Guess
+- Que azar, eu acho
 > @ico 🥉
 > @tag Bronze
 > @tag só Lucia
 > @tag depois do Cap. 3
 > @tag a pé
+> Original: Bad Luck, I Guess
 > Bronze · Na segunda vez dá certo.
 > No Prólogo, Lucia assalta uma loja de Payday Loans. O troféu é voltar mais tarde e roubar a mesma loja como Lucia, fugindo a pé (não de veículo).
 > O mais cedo é depois da missão Credit Check (Meet Raul's Crew), Capítulo 3, que libera os assaltos a Payday Loans e o Dye Pack Jammer. Vá ao Payday Loans de Little Cuba (Vice City), sozinho como Lucia, sem Jason.
 > Entre, aponte a arma para o caixa, mate os seguranças, arrombe a porta e pegue o dinheiro das 3 gavetas. Fuja a pé até o troféu cair. Demora: é preciso sair da área de busca da polícia e se afastar bastante. Só vale a pé.
-- The Truth Is Out There
+- A verdade está lá fora
 > @ico 🥉
 > @tag Bronze
 > @tag noite (após 2h)
 > @tag aleatório
 > @tag sozinho
+> Original: The Truth Is Out There
 > Bronze · What the hell just happened?
 > Complete o Easter egg do OVNI: na estrada a noroeste do Starlet Motel, Condado de Kelly, de noite depois das 2h da manhã, sozinho. É um pouco aleatório (não aparece sempre).
 > Na beira da estrada às vezes há um carro piscando; se estiver lá, o OVNI pode ser ativado. Se não estiver, vá embora e volte. Ao lado do carro siga o caminho para a floresta e veja o OVNI (luz azul brilhante no céu). Chegue perto: ele larga uma mulher que abduziu. Fale com ela e ofereça ajuda; ela pede para você voltar ao carro dela na estrada. Faça isso e o troféu cai.
-- Ten Pin
+- Dez pinos
 > @ico 🥉
 > @tag Bronze
+> Original: Ten Pin
 > Bronze · Derrube-os numa voadora com a moto.
 > Dirigindo qualquer moto, chute 10 pedestres com □ em 60 segundos. Faça em áreas cheias, como Vice City ou Ocean Beach.
 # Roubos e dinheiro (7)
-- Sneakthief
+- Mão leve
 > @ico 🥉
 > @tag Bronze
 > @tag depois do Cap. 3
+> Original: Sneakthief
 > Bronze · Roube uma joalheria sem ser detectado.
 > Primeiro termine a missão principal Yasmani's Jewelry Jobs (Capítulo 3): ela libera a Snap Gun (abre portas com alarme em silêncio, fica permanentemente no inventário) e os Roubos a Joalherias, marcados com ícone verde nas áreas reveladas.
 > Entre pela porta dos fundos usando a Snap Gun (quando chegar na porta trancada você escolhe chutar, que dispara o alarme, ou usar a Snap Gun). Na sala dos fundos ache o bilhete com o código do cofre e abra. Destrua a gravação de segurança e desligue o alarme interagindo com eles. O troféu cai pouco depois de sair da loja.
 > Bom local: Richardson Jewelry & Diamonds, em Vice City.
-- Maximum Withdrawal
+- Sacou, vazou
 > @ico 🥈
 > @tag Prata
 > @tag depois do Cap. 4
 > @tag 5 de 8
+> Original: Maximum Withdrawal
 > Prata · Roube 5 cofres de banco e escape.
 > Primeiro termine a missão opcional That's Where The Money Is… (Wait at the Cafe), Capítulo 4, marcada sozinha: ela introduz os assaltos a cofres. Você segue um carro-forte até um banco; um guarda leva a maleta com dinheiro ao cofre aberto; entre rápido e roube. Você não consegue carregar tudo sozinho: leve o parceiro e segure → para entregar uma bolsa.
 > Depois você pode pagar Yasmani ($10.000) por dicas de carros-fortes (se não fez as missões anteriores dele, faça antes: roubar 2 Payday Loans); a van fica com ícone roxo, siga até o banco. Roubar cofres dá 4 estrelas na hora: fuja numa moto rápida cortando o trânsito e depois troque de veículo para ficar irreconhecível.
 > São 8 Grandes Bancos; para o troféu bastam 5 quaisquer, mas o 100% exige os 8. Ao passar o cursor no ícone do mapa aparece quais cofres você já roubou. É também a melhor forma de ganhar dinheiro no fim do jogo: até $205.000 por banco.
-- A Classic Blitz Play
+- Jogada ensaiada clássica
 > @ico 🥉
 > @tag Bronze
 > @tag Cap. 4
 > @tag cai sozinho
+> Original: A Classic Blitz Play
 > Bronze · Roube um carro-forte e escape.
 > Cai automaticamente na missão opcional That's Where The Money Is… (Capítulo 4): roubar o cofre de um grande banco conta como roubar um carro-forte. Escape do raio vermelho de calor ou use um Pay 'n' Spray.
 > Dá para ganhar antes: carros-fortes rodam perto de bancos em Vice City. Bloqueie o caminho, plante uma bomba adesiva na porta traseira e exploda. O troféu só cai ao escapar do raio vermelho de calor. Você acha bombas adesivas nos fundos da loja de Yasmani, depois das missões dele (Yasmani é liberado como Fence na missão Yasmani's Jewelry Jobs, Capítulo 3).
-- Dime on the Dollar
+- Lavou, tá novo
 > @ico 🥉
 > @tag Bronze
 > @tag depois do Cap. 3
 > @tag cai sozinho
+> Original: Dime on the Dollar
 > Bronze · Ganhe $250.000 lavando Marked Bills com seus contatos.
 > Primeiro termine a missão Credit Check (Meet Raul's Crew), Capítulo 3: libera o Dye Pack Jammer para lavar dinheiro marcado. Roube bancos e Payday Loans e leve as Marked Bills a um Fence (Yasmani, em Vice City, paga mais).
 > No total são $250.000 em Marked Bills entregues (soma de todos os roubos; não precisa ser de uma vez). Cai sozinho com os roubos do 100%. Um cofre de banco rende até $205.000 em poucos minutos, mas só abre depois do Capítulo 4 (That's Where The Money Is…).
-- Treat Yo Self
+- Eu mereço
 > @ico 🥉
 > @tag Bronze
 > @tag acumulativo
 > @tag $100.000
+> Original: Treat Yo Self
 > Bronze · Gaste $100.000 em todas as lojas.
 > Gaste $100.000 somados em todos os tipos de loja. Armas, modificações de carro e tatuagens são o jeito mais rápido (mais caros).
 > Tipos: 14 Mod Shops, 19 Pay 'n' Sprays, 24 Ammu-Nations, 67 lojas de roupa, 17 de calçados, 18 salões de cabelo e beleza, 11 estúdios de tatuagem, 15 lojas de eletrônicos.
-- Little Boxes
+- Tudo reservado
 > @ico 🥉
 > @tag Bronze
 > @tag depois do Cap. 2
 > @tag $160.000
+> Original: Little Boxes
 > Bronze · Compre todas as propriedades de garagem.
 > São 8 garagens compráveis (mais 4 de história e 1 de recompensa de colecionável). Só as 8 compráveis contam; custam $160.000 no total. Ficam disponíveis depois da missão Daily Driver (Steal the Crawler for Moses), Capítulo 2: você recebe um app novo no celular, o Vice City Real Estate, e compra por lá.
 > Jeito rápido de ganhar dinheiro: roubos, principalmente nos Capítulos 3-4 quando liberam os de maior valor. Veja as garagens e preços no guia 'Colecionáveis e atividades'.
-- On the Spot
+- Tá na mão
 > @ico 🥉
 > @tag Bronze
 > @tag depois do Cap. 2
 > @tag 10 veículos
+> Original: On the Spot
 > Bronze · Registre 10 veículos no app Scooter Bros.
 > O app Scooter Bros é instalado depois da missão Moses (Take A Vehicle to Moses), Capítulo 2. Ele registra veículos roubados e os entrega onde você estiver. Para registrar 10 veículos você precisa ter garagens (veja Little Boxes): cada garagem tem 1 ou mais vagas.
 > Leve veículos roubados a Moses, em Port Gellhorn, e na garagem clique em 'Respray' e 'Register'. No começo ele só aceita veículos sem rastreador. No Capítulo 3 dá para registrar também carros com rastreador padrão, em qualquer Pay 'n' Spray. Registrar custa dinheiro: se quiser gastar pouco, use carros e motos baratos.

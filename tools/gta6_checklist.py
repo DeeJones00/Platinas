@@ -3,10 +3,10 @@ https://www.powerpyx.com/gta-6-100-completion-checklist-guide/
 Cada item: (chave, título, [detalhes], [tags]). Grupos: (título, nota, [itens])."""
 
 NOTES = [
-    "Guia adaptado do PowerPyx (uso pessoal), em português. Dá o troféu 'A Long Road' (ouro), necessário para a platina.",
+    "Dá o troféu 'Uma longa estrada' (ouro), necessário para a platina.",
     "O checklist abre depois da história (Progresso > Estatísticas > 100% de conclusão), mas tudo o que você fez antes já conta. Nada é perdível: tudo dá para fazer depois da história. Os requisitos são generosos: perto de 60% de conclusão real.",
     "Só exigem 100%: Roubos (bancos, Payday Loans, Smash 'N' Grabs parcial), Descobertas Submarinas, Estandes de tiro, Corridas de drone e a questline de caça de Bret. O resto pede só uma parte.",
-    "As listas de locais de cada item estão no guia 'Colecionáveis e atividades'. Marque aqui quando o requisito inteiro estiver cumprido.",
+    "Listas de locais: guia 5. Marque aqui quando o requisito estiver cumprido.",
     "Ganhe tempo: faça as Missões Opcionais assim que aparecem, escaneie veículos com o Waink (↑ + R1) e estude animais com o binóculo (L1 > ↑ > R1) desde o começo.",
 ]
 

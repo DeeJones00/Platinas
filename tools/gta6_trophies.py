@@ -7,10 +7,10 @@ Linhas dos passos que começam com "⚠" aparecem como aviso.
 """
 
 NOTES = [
-    "Adaptado do PowerPyx (uso pessoal). Os nomes dos troféus ficam no original (inglês): não achei o registro PT-BR da Sony.",
-    "Dificuldade 4/10 · cerca de 200 h · 55 troféus (1 platina, 2 ouro, 6 prata, 46 bronze) · 0 online · 0 perdíveis. Sem replay de missão: guarde um save no início e no fim de cada capítulo (15 slots manuais + 1 autosave). Trapaças desativam troféus e saves.",
-    "Roteiro: 1) história + missões opcionais, escanear veículos e estudar animais [60-80 h]; 2) checklist 100% (Progresso > Estatísticas > 100% de conclusão) e 70 de 80 desafios [~100 h]; 3) Strangers & Freaks e limpeza [~10 h].",
-    "Nenhum troféu é perdível (segundo o PowerPyx). O conteúdo perdível, que não afeta troféus nem o 100%, está nas notas do guia Strangers & Freaks.",
+    "55 troféus (1 platina, 2 ouro, 6 prata, 46 bronze), 0 online, 0 perdíveis. Cerca de 200 h, dificuldade 4/10.",
+    "Não há repetição de missão: guarde um save no início e no fim de cada capítulo (15 slots manuais). Trapaças desativam troféus e saves.",
+    "Roteiro: 1) história e missões opcionais [60-80 h]; 2) 100% e 70 dos 80 desafios [~100 h]; 3) Strangers & Freaks e limpeza [~10 h].",
+    "Os nomes em português vieram de sites brasileiros e podem variar um pouco da sua lista; o nome em inglês está dentro de ⓘ.",
 ]
 
 # grupos: (título, nota do grupo, [troféus])
@@ -246,3 +246,63 @@ GROUPS.append(("Roubos e dinheiro (7)", "", [
 ]))
 
 TIER = {"P": ("🏆", "Platina"), "G": ("🥇", "Ouro"), "S": ("🥈", "Prata"), "B": ("🥉", "Bronze")}
+
+
+# Nomes em português (como aparecem em sites brasileiros; a Sony pode variar um pouco).
+PT_NAME = {
+    "Vice Got a Price!": "Vice City cobra caro!",
+    "Just Like Paradise": "Assim como no paraíso",
+    "Paradise Lost": "Paraíso Perdido",
+    "T**s Ass Drug Money": "Dinheiro de drogas para bundas de peitos",
+    "Vice City, Baby!": "Vice City, meu bem!",
+    "Top Of The World, Ma": "No topo do mundo, Mãe",
+    "You Gotta Know When to Get Off": "Você precisa saber a hora de descer",
+    "Trust": "Confiar",
+    "Break the Bank": "Quebrar o banco",
+    "Family Matters": "Assuntos de Família",
+    "DWNFALL": "DWNFALL",
+    "Hi-Jacked": "Sequestrado",
+    "Snow Storm": "Tempestade de neve",
+    "A Long Road": "Uma longa estrada",
+    "Cunning Stunts": "Manobras e crânios rachados",
+    "Master of None": "Pau pra toda obra",
+    "The Shootist": "O atirador",
+    "Top Fun": "Top Fun",
+    "Earn Cash, Not Kudos": "Sempre no corre",
+    "Strangers & Freaks": "Estranhos e doidos",
+    "Positive Mental Attitude": "Pensamentos positivos",
+    "Don't Touch My Deck": "Não toca no meu baralho",
+    "You WAiNKer!": "Só no WAiNK",
+    "One Last Thing": "Só mais uma coisa",
+    "Whip It Good": "Autos achados",
+    "The Goodtime State": "O Estado da Curtição",
+    "Pest Control": "Fazendo a limpa",
+    "Road to Rehabilitation": "Caminho para a Reabilitação",
+    "This Was No Boat Accident": "Isto não foi um acidente de barco",
+    "The Lone Rider": "O Cavaleiro Solitário",
+    "Supply & Demand": "Oferta e demanda",
+    "Spin On This!": "Gire nisso!",
+    "Fair Game": "Jogo Justo",
+    "Baited My Tackle": "Pega na minha vara",
+    "Stick Fiddler": "Meia-lua e soco",
+    "Hot Together": "Pressão a dois",
+    "Retail Therapy": "Banho de loja",
+    "Gunslinger": "Pontaria focada",
+    "Catch Me If You Can": "Prenda-me se for capaz",
+    "Challenging Tank": "Tanque Desafiador",
+    "In The Beginning…": "No princípio…",
+    "Capital Offense": "Crime capital",
+    "Let's Go Bowling": "Vamos jogar boliche!",
+    "Personal Best": "Melhor marca pessoal",
+    "Actions Speak Louder": "Ações falam mais alto",
+    "Bad Luck, I Guess": "Que azar, eu acho",
+    "The Truth Is Out There": "A verdade está lá fora",
+    "Ten Pin": "Dez pinos",
+    "Sneakthief": "Mão leve",
+    "Maximum Withdrawal": "Sacou, vazou",
+    "A Classic Blitz Play": "Jogada ensaiada clássica",
+    "Dime on the Dollar": "Lavou, tá novo",
+    "Treat Yo Self": "Eu mereço",
+    "Little Boxes": "Tudo reservado",
+    "On the Spot": "Tá na mão",
+}

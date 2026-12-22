@@ -1,7 +1,6 @@
-> Fonte: PowerPyx (uso pessoal): https://www.powerpyx.com/
-> Todas as listas de locais do 100% e dos troféus, com um item para cada local. Os grupos mostram quantos você já fez; a meta do jogo está no título de cada grupo.
-> Nomes e descrições dos locais ficam no original (inglês), como no PowerPyx. As telas e imagens estão no site de origem.
-> Não estão aqui as listas de veículos (277), armas (66) e animais (255): o jogo mostra o progresso em Progresso > Veículos / Armas / Animais.
+> Um item por local. A meta do jogo está no título de cada grupo.
+> Nomes e descrições dos locais ficam em inglês.
+> Veículos, armas e animais: veja Progresso no jogo.
 # Façanhas – 300 de 397 (troféu: 250)
 > Quaisquer 300 das 397, de qualquer categoria. Tarefa mais rápida: Under the Bridges (avião pequeno: Lapwing Mallard). Bastam fazer a façanha uma vez.
 ## Stunt Jumps (130)

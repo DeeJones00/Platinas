@@ -401,14 +401,14 @@ function home() {
   const hue = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
   const cover = (n) => {
     const t = themeOf(n);
-    if (t === 'witcher') return ['cv-witcher', 'W3', ''];
-    if (t === 'gta6') return ['cv-gta6', 'VI', ''];
-    return ['cv-x', (n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase(), `--h:${hue(n)}`];
+    if (t === 'witcher') return ['cv-witcher has-logo', '<img src="icons/logo-witcher.svg" alt="">', ''];
+    if (t === 'gta6') return ['cv-gta6 has-logo', '<img src="icons/logo-gta6.svg" alt="">', ''];
+    return ['cv-x', `<b>${esc((n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase())}</b>`, `--h:${hue(n)}`];
   };
   const tiles = games.map((n) => {
     const st = stats(n), [cls, lab, style] = cover(n);
     return `<div class="tile${n === sel ? ' sel' : ''}" data-game="${esc(n)}" role="button" tabindex="0">
-      <div class="cover ${cls}" style="${style}"><b>${esc(lab)}</b></div>
+      <div class="cover ${cls}" style="${style}">${lab}</div>
       <div class="tname">${esc(n)}</div>
       ${st.t ? `<div class="progress tpct${st.pct >= 100 ? ' full' : ''}"><i style="width:${st.pct}%"></i></div>` : ''}
     </div>`;

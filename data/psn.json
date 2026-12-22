@@ -1,0 +1,752 @@
+[
+{
+"name": "A Plague Tale: Innocence",
+"img": "13342/f4c649ea-3d30-4a15-a025-c1989199732a",
+"plat": true,
+"g": 4,
+"s": 9,
+"b": 22,
+"earned": 36,
+"total": 36
+},
+{
+"name": "Another Crab's Treasure",
+"img": "26710/b9787f38-8356-4408-b9e1-035a15e64b21",
+"plat": true,
+"g": 6,
+"s": 6,
+"b": 21,
+"earned": 34,
+"total": 39
+},
+{
+"name": "Astro Bot",
+"img": "29085/07d90b47-b84a-4ee3-ab56-4e4b27ea7a12",
+"plat": true,
+"g": 2,
+"s": 19,
+"b": 41,
+"earned": 63,
+"total": 63
+},
+{
+"name": "Balatro",
+"img": "25891/938c57f2-c989-42fd-af56-5b0dfcf417c4",
+"plat": false,
+"g": 0,
+"s": 0,
+"b": 7,
+"earned": 7,
+"total": 32
+},
+{
+"name": "Black Myth: Wukong",
+"img": "28916/b5395bce-b780-4de3-917e-7746f91d3b43",
+"plat": true,
+"g": 4,
+"s": 9,
+"b": 22,
+"earned": 36,
+"total": 36
+},
+{
+"name": "Blasphemous",
+"img": "9617/3d0eb54e-0725-471f-b52a-62ffbdc62c7e",
+"plat": true,
+"g": 3,
+"s": 10,
+"b": 32,
+"earned": 46,
+"total": 46
+},
+{
+"name": "Blue Prince",
+"img": "33127/3ffbed82-8f9e-42e8-90a9-b5f055d7ea8b",
+"plat": false,
+"g": 0,
+"s": 0,
+"b": 0,
+"earned": 0,
+"total": 17
+},
+{
+"name": "Clair Obscur: Expedition 33",
+"img": "33395/48f19f4f-f6e4-4aac-9154-9e07e9162817",
+"plat": true,
+"g": 2,
+"s": 5,
+"b": 48,
+"earned": 56,
+"total": 56
+},
+{
+"name": "Control",
+"img": "12184/82f53f28-39c5-4982-bbce-f4942208ddd5",
+"plat": true,
+"g": 3,
+"s": 9,
+"b": 35,
+"earned": 48,
+"total": 68
+},
+{
+"name": "Cult of the Lamb",
+"img": "17373/c226bd5c-358a-4319-9f1a-5fe6710b1327",
+"plat": true,
+"g": 4,
+"s": 20,
+"b": 17,
+"earned": 42,
+"total": 57
+},
+{
+"name": "Darksiders",
+"img": "5586/0b909b5c-32ef-4cc3-8a13-b5f05eb55571",
+"plat": true,
+"g": 3,
+"s": 13,
+"b": 26,
+"earned": 43,
+"total": 43
+},
+{
+"name": "Darksiders II",
+"img": "30005/42b6a5d4-cae9-4965-961f-ea759cf63a22",
+"plat": false,
+"g": 0,
+"s": 1,
+"b": 30,
+"earned": 31,
+"total": 50
+},
+{
+"name": "Days Gone",
+"img": "9035/570602f2-68ae-42b0-9307-58fa93d72a09",
+"plat": true,
+"g": 2,
+"s": 15,
+"b": 28,
+"earned": 46,
+"total": 61
+},
+{
+"name": "Death's Door",
+"img": "14708/8b74dc1f-2f9a-4268-afe2-b6107fbd0440",
+"plat": true,
+"g": 7,
+"s": 8,
+"b": 9,
+"earned": 25,
+"total": 25
+},
+{
+"name": "Demon's Souls",
+"img": "11792/0c4c0a21-454a-4407-8b8a-10f0806876e2",
+"plat": true,
+"g": 5,
+"s": 9,
+"b": 22,
+"earned": 37,
+"total": 37
+},
+{
+"name": "Digimon Story: Time Stranger",
+"img": "37072/5ede82b2-6eee-4362-acc9-4eeb12c81c59",
+"plat": true,
+"g": 3,
+"s": 10,
+"b": 32,
+"earned": 46,
+"total": 46
+},
+{
+"name": "Dying Light",
+"img": "3303/a61f5c19-a8ea-43a0-8ad0-2e365fc7bda2",
+"plat": true,
+"g": 2,
+"s": 10,
+"b": 39,
+"earned": 52,
+"total": 69
+},
+{
+"name": "Far Cry 3: Classic Edition",
+"img": "7735/cb4f26e4-5106-4b56-afb9-9b6b626cfca9",
+"plat": true,
+"g": 2,
+"s": 11,
+"b": 30,
+"earned": 44,
+"total": 44
+},
+{
+"name": "Far Cry 5",
+"img": "7419/8f2eff07-6a82-4242-b994-33bfa7757f5f",
+"plat": true,
+"g": 2,
+"s": 10,
+"b": 38,
+"earned": 51,
+"total": 73
+},
+{
+"name": "Far Cry 6",
+"img": "14218/d94a98a0-9e52-488f-92a7-728d97456268",
+"plat": true,
+"g": 2,
+"s": 5,
+"b": 46,
+"earned": 54,
+"total": 100
+},
+{
+"name": "Far Cry Primal",
+"img": "4365/ce728fcf-ff4f-46f7-9fe9-7c2aa35c76a9",
+"plat": true,
+"g": 2,
+"s": 10,
+"b": 38,
+"earned": 51,
+"total": 51
+},
+{
+"name": "Firewatch",
+"img": "4291/29cd948a-6791-4f35-ace1-60955d830986",
+"plat": false,
+"g": 3,
+"s": 1,
+"b": 6,
+"earned": 10,
+"total": 10
+},
+{
+"name": "Forspoken",
+"img": "20736/424bc236-96c9-477e-91dd-9d1e18eb3a51",
+"plat": true,
+"g": 2,
+"s": 7,
+"b": 44,
+"earned": 54,
+"total": 62
+},
+{
+"name": "Ghost of Tsushima",
+"img": "13714/900b8b08-9744-4611-a122-f14a6df53ca9",
+"plat": true,
+"g": 3,
+"s": 10,
+"b": 51,
+"earned": 65,
+"total": 77
+},
+{
+"name": "God of War",
+"img": "7523/f4d14ae5-435f-4c8e-9f34-abe4b7537465",
+"plat": true,
+"g": 5,
+"s": 9,
+"b": 22,
+"earned": 37,
+"total": 37
+},
+{
+"name": "Grand Theft Auto VI",
+"img": "43531/a5e5c4c7-414e-45fa-ac12-db657e9f51e8",
+"plat": false,
+"g": 0,
+"s": 0,
+"b": 8,
+"earned": 8,
+"total": 55
+},
+{
+"name": "Graveyard Keeper",
+"img": "9302/f9ae1718-aaa7-4188-aee0-d13760a16904",
+"plat": true,
+"g": 1,
+"s": 3,
+"b": 58,
+"earned": 63,
+"total": 102
+},
+{
+"name": "Hades",
+"img": "13635/7643937d-c477-40f0-8fc1-570a291c60ba",
+"plat": true,
+"g": 2,
+"s": 7,
+"b": 40,
+"earned": 50,
+"total": 50
+},
+{
+"name": "Hell is Us",
+"img": "35802/98849b37-f0e6-4035-927f-24115325d812",
+"plat": true,
+"g": 4,
+"s": 10,
+"b": 26,
+"earned": 41,
+"total": 41
+},
+{
+"name": "Hellblade: Senua's Sacrifice",
+"img": "35777/8a8e90a3-028e-425e-ab66-59d9cb4ce274",
+"plat": true,
+"g": 9,
+"s": 5,
+"b": 0,
+"earned": 15,
+"total": 15
+},
+{
+"name": "High on Life",
+"img": "23013/35e94dcc-f09b-4fc8-952c-bbe8de8e59be",
+"plat": true,
+"g": 6,
+"s": 8,
+"b": 18,
+"earned": 33,
+"total": 45
+},
+{
+"name": "Horizon Zero Dawn",
+"img": "30188/a3ce8e9c-b837-4b0b-a9ac-1f0b90bf12b3",
+"plat": true,
+"g": 2,
+"s": 10,
+"b": 64,
+"earned": 77,
+"total": 79
+},
+{
+"name": "Hotline Miami",
+"img": "24280/9e78f0ee-bbe0-4827-940c-083ceb2bb91b",
+"plat": true,
+"g": 4,
+"s": 14,
+"b": 16,
+"earned": 35,
+"total": 35
+},
+{
+"name": "Immortals Fenyx Rising",
+"img": "11885/c71e84f4-3ea7-4fad-aa78-59e7cddb7b46",
+"plat": true,
+"g": 2,
+"s": 10,
+"b": 38,
+"earned": 51,
+"total": 69
+},
+{
+"name": "Journey",
+"img": "3705/437421fb-f577-45ff-a2c7-5c2908cc7050",
+"plat": false,
+"g": 0,
+"s": 0,
+"b": 0,
+"earned": 0,
+"total": 14
+},
+{
+"name": "LittleBigPlanet 3",
+"img": "3127/3e92decf-a23e-4dc9-b434-723aef4cbee0",
+"plat": false,
+"g": 0,
+"s": 0,
+"b": 1,
+"earned": 1,
+"total": 38
+},
+{
+"name": "Maneater",
+"img": "11766/b0ab43e7-b678-4f2d-81d6-b8e64b60e969",
+"plat": true,
+"g": 6,
+"s": 6,
+"b": 20,
+"earned": 33,
+"total": 45
+},
+{
+"name": "Marvel's Spider-Man Remastered",
+"img": "11786/262def3c-4af6-44c0-884f-abbce2ef5784",
+"plat": true,
+"g": 5,
+"s": 18,
+"b": 53,
+"earned": 77,
+"total": 79
+},
+{
+"name": "Marvel's Spider-Man: Miles Morales",
+"img": "11805/e6829483-bb73-46de-9ebd-7bbc50bf570a",
+"plat": true,
+"g": 2,
+"s": 10,
+"b": 37,
+"earned": 50,
+"total": 50
+},
+{
+"name": "Moving Out",
+"img": "10742/562b0de1-ed3f-4f43-80ef-bc897bfc9bc0",
+"plat": false,
+"g": 0,
+"s": 1,
+"b": 3,
+"earned": 4,
+"total": 39
+},
+{
+"name": "Nexomon",
+"img": "14008/1d4136d5-0374-401a-9d76-65039e3c9764",
+"plat": true,
+"g": 1,
+"s": 3,
+"b": 58,
+"earned": 63,
+"total": 63
+},
+{
+"name": "Outer Wilds",
+"img": "18130/63fb18c6-4541-49fa-b09c-8a255226dd93",
+"plat": true,
+"g": 9,
+"s": 3,
+"b": 5,
+"earned": 18,
+"total": 32
+},
+{
+"name": "Patapon",
+"img": "6427/8b176eb4-9a9a-45ef-adac-f30918ced41d",
+"plat": false,
+"g": 0,
+"s": 3,
+"b": 4,
+"earned": 7,
+"total": 36
+},
+{
+"name": "Patapon 1 + 2 Replay",
+"img": "35065/fe6e0b5e-81c1-49b6-8b23-c9984fab32e5",
+"plat": false,
+"g": 1,
+"s": 3,
+"b": 13,
+"earned": 17,
+"total": 38
+},
+{
+"name": "PowerWash Simulator 2",
+"img": "37464/4babd8d5-2f62-4ebb-9ba2-b1a8a204a819",
+"plat": false,
+"g": 1,
+"s": 2,
+"b": 5,
+"earned": 8,
+"total": 71
+},
+{
+"name": "RoboCop: Rogue City",
+"img": "24295/66c1e574-a30e-4b46-a299-280239e1984d",
+"plat": true,
+"g": 6,
+"s": 10,
+"b": 11,
+"earned": 28,
+"total": 28
+},
+{
+"name": "Slime Rancher 2",
+"img": "36850/19e3e390-1e62-4fdb-8a14-0a18fb044b08",
+"plat": true,
+"g": 6,
+"s": 7,
+"b": 14,
+"earned": 28,
+"total": 28
+},
+{
+"name": "Split Fiction",
+"img": "32158/3704f1e7-3979-4ba8-9d6c-01b3cb002989",
+"plat": false,
+"g": 0,
+"s": 1,
+"b": 1,
+"earned": 2,
+"total": 21
+},
+{
+"name": "Stray",
+"img": "17011/ee6ec04e-1d4d-4178-8ca2-6f7bb44cb55a",
+"plat": false,
+"g": 0,
+"s": 3,
+"b": 4,
+"earned": 7,
+"total": 25
+},
+{
+"name": "The Elder Scrolls IV: Oblivion",
+"img": "33387/a9228d9e-6c90-446e-b235-214adf7960c4",
+"plat": true,
+"g": 1,
+"s": 14,
+"b": 45,
+"earned": 61,
+"total": 61
+},
+{
+"name": "The Elder Scrolls V: Skyrim",
+"img": "14616/6780b06b-45c5-4c22-b679-d5f90fe94386",
+"plat": true,
+"g": 1,
+"s": 17,
+"b": 48,
+"earned": 67,
+"total": 76
+},
+{
+"name": "The Last of Us Part II Remastered",
+"img": "25442/f12f94d4-2c24-4066-ac71-340428f17c8c",
+"plat": true,
+"g": 7,
+"s": 8,
+"b": 10,
+"earned": 26,
+"total": 45
+},
+{
+"name": "The Plucky Squire",
+"img": "29345/65cf7c54-75e6-429b-b544-2702fe9076da",
+"plat": true,
+"g": 8,
+"s": 5,
+"b": 7,
+"earned": 21,
+"total": 21
+},
+{
+"name": "The Witness",
+"img": "4266/866a1644-47b0-4408-961e-a2e19ad39c25",
+"plat": true,
+"g": 11,
+"s": 2,
+"b": 0,
+"earned": 14,
+"total": 14
+},
+{
+"name": "Tunic",
+"img": "18334/9c59b523-a1e4-4598-971f-ab9f60c662c7",
+"plat": true,
+"g": 3,
+"s": 16,
+"b": 17,
+"earned": 37,
+"total": 37
+},
+{
+"name": "Uncharted 2: Among Thieves Remastered",
+"img": "3937/76749033-21df-4aa2-9854-e51f1783c0df",
+"plat": true,
+"g": 3,
+"s": 10,
+"b": 33,
+"earned": 47,
+"total": 53
+},
+{
+"name": "Uncharted 3: Drake's Deception Remastered",
+"img": "3939/bd84e7b2-dc79-4fd5-8999-fe82e34624cc",
+"plat": true,
+"g": 3,
+"s": 5,
+"b": 44,
+"earned": 53,
+"total": 59
+},
+{
+"name": "Uncharted: Drake's Fortune Remastered",
+"img": "3938/0b4ceb78-e366-483c-a503-ff73d82c9a07",
+"plat": true,
+"g": 3,
+"s": 8,
+"b": 36,
+"earned": 48,
+"total": 54
+},
+{
+"name": "Uncharted: Legacy of Thieves Collection",
+"img": "15250/1fdea914-467a-4e76-aa83-37067358a357",
+"plat": true,
+"g": 4,
+"s": 20,
+"b": 76,
+"earned": 101,
+"total": 101
+},
+{
+"name": "Unpacking",
+"img": "16110/a80b09f7-761f-45c0-9498-8d3b9cee9e18",
+"plat": true,
+"g": 6,
+"s": 9,
+"b": 10,
+"earned": 26,
+"total": 26
+},
+{
+"name": "Unravel Two",
+"img": "7757/af730b37-3b94-4c3a-85e3-36391bb11143",
+"plat": false,
+"g": 0,
+"s": 0,
+"b": 4,
+"earned": 4,
+"total": 29
+},
+{
+"name": "Animal Well",
+"img": "27101/eb769781-7655-4668-a198-e4a22f5d07ea",
+"plat": true,
+"g": 8,
+"s": 7,
+"b": 5,
+"earned": 21,
+"total": 21
+},
+{
+"name": "Astro's Playroom",
+"img": "11753/677ee3f5-255a-4c72-b10e-a2a76dd4e9fa",
+"plat": true,
+"g": 5,
+"s": 14,
+"b": 31,
+"earned": 51,
+"total": 51
+},
+{
+"name": "BioShock",
+"img": "5289/294511aa-a0e7-470b-ae7a-ff3a068f6285",
+"plat": true,
+"g": 3,
+"s": 2,
+"b": 48,
+"earned": 54,
+"total": 69
+},
+{
+"name": "Dredge",
+"img": "21316/6e941d06-7617-4a55-97b1-1d48aed026a5",
+"plat": true,
+"g": 4,
+"s": 8,
+"b": 27,
+"earned": 40,
+"total": 60
+},
+{
+"name": "Far Cry 4",
+"img": "3148/9f5b1793-dc83-4321-bd5a-2bf2b6849ec2",
+"plat": true,
+"g": 2,
+"s": 10,
+"b": 38,
+"earned": 51,
+"total": 58
+},
+{
+"name": "God of War III Remastered",
+"img": "3684/ca5432c5-e098-46e5-8478-f3ab89542595",
+"plat": true,
+"g": 5,
+"s": 11,
+"b": 18,
+"earned": 35,
+"total": 35
+},
+{
+"name": "God of War Ragnarök",
+"img": "19260/484f489a-19bd-46bb-8c65-82741c3674e8",
+"plat": true,
+"g": 4,
+"s": 16,
+"b": 27,
+"earned": 48,
+"total": 48
+},
+{
+"name": "Horizon Forbidden West",
+"img": "15450/f0b598ab-c559-4d9c-94dd-9d8a1210b988",
+"plat": true,
+"g": 2,
+"s": 10,
+"b": 64,
+"earned": 77,
+"total": 80
+},
+{
+"name": "Marvel's Spider-Man 2",
+"img": "23918/b6c044ff-8f3b-4673-8899-0b8a656fbd44",
+"plat": true,
+"g": 2,
+"s": 17,
+"b": 22,
+"earned": 42,
+"total": 43
+},
+{
+"name": "Ratchet & Clank: Rift Apart",
+"img": "12996/94e997f4-5062-4ca6-be98-17ab437801df",
+"plat": true,
+"g": 3,
+"s": 7,
+"b": 36,
+"earned": 47,
+"total": 47
+},
+{
+"name": "Returnal",
+"img": "12751/cd003860-49ef-4be8-926b-f8dc68d3e44b",
+"plat": true,
+"g": 8,
+"s": 6,
+"b": 23,
+"earned": 38,
+"total": 38
+},
+{
+"name": "The Gardens Between",
+"img": "16702/2f06bc58-91f2-49c6-ac5d-6009c026618c",
+"plat": true,
+"g": 8,
+"s": 9,
+"b": 0,
+"earned": 18,
+"total": 18
+},
+{
+"name": "The Last of Us Part I",
+"img": "17849/1c19c1dd-5fe8-43fa-9334-78b4eb79725e",
+"plat": true,
+"g": 7,
+"s": 7,
+"b": 14,
+"earned": 29,
+"total": 29
+},
+{
+"name": "The Witcher 3: Wild Hunt",
+"img": "20111/857137aa-e898-4976-a907-b9f27223e5ea",
+"plat": true,
+"g": 2,
+"s": 8,
+"b": 45,
+"earned": 56,
+"total": 79
+}
+]

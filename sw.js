@@ -1,9 +1,9 @@
 // Service worker do Platinas: o app funciona offline depois da primeira abertura.
 // - Arquivos do app e guias: rede primeiro (sempre a versão nova), cache como reserva offline.
-// - Imagens das cartas (Fandom/Wikia): cache primeiro, em um cache separado que não é apagado nas atualizações.
-const CACHE = 'platinas-v25';
+// - Imagens das cartas (Fandom/Wikia/Wikipedia/PSNProfiles): cache primeiro, em um cache separado que não é apagado nas atualizações.
+const CACHE = 'platinas-v26';
 const IMG = 'platinas-img';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'guides/index.json', 'icons/logo.png', 'icons/logo-gta6.svg', 'icons/logo-witcher.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'guides/index.json', 'data/psn.json', 'icons/logo.png', 'icons/logo-gta6.svg', 'icons/logo-witcher.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -19,7 +19,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (/\.nocookie\.net$|^upload\.wikimedia\.org$/.test(url.hostname)) {
+  if (/\.nocookie\.net$|^upload\.wikimedia\.org$|^img\.psnprofiles\.com$/.test(url.hostname)) {
     e.respondWith(
       caches.open(IMG).then((c) =>
         c.match(req).then((hit) =>

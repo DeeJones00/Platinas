@@ -32,7 +32,8 @@ const all = async (s) => {
 
 let guides = {};   // id -> {id, game, name, tree, total}
 let progress = {}; // id -> {done:{ordinal:1}, open:{groupId:1}}
-let platExtra = 0; // platinas de fora do app (meta 'profile'), gravadas pelo dono via chat
+let psn = null;    // data/psn.json: jogos e troféus reais da conta PSN (null se não carregou)
+const PSN_ALIAS = { 'The Witcher 3: Wild Hunt': 'The Witcher 3', 'Grand Theft Auto VI': 'GTA VI' }; // nome PSN -> jogo com guia
 let games = [];    // nomes das pastas
 let route = { name: 'home' };
 
@@ -216,7 +217,7 @@ async function init() {
   guides = await all('guides');
   progress = await all('progress');
   games = (await get('meta', 'games')) || [];
-  platExtra = +((await get('meta', 'profile')) || {}).platExtra || 0;
+  try { const r = await fetch('data/psn.json'); if (r.ok) psn = await r.json(); } catch { psn = null; }
   await snapshotProgress();
   await migrateOld();
   await syncLibrary();
@@ -447,28 +448,66 @@ const coverImg = (game) => {
 };
 const initials = (n) => esc((n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase());
 
+const psnOf = (game) => (psn || []).find((p) => (PSN_ALIAS[p.name] || p.name) === game) || null;
+const fmt = (n) => n.toLocaleString('pt-BR');
+const psnCover = (p) => `https://img.psnprofiles.com/game/l/${p.img}.png`;
+
 function home() {
   title.textContent = 'Platinas';
   const tot = { platina: 0, ouro: 0, prata: 0, bronze: 0 };
-  
-  const cards = games.map((n, i) => {
-    const st = trophyStats(n);
-    if (st) { GRAUS.forEach((k) => (tot[k] += st.grau[k].d)); }
-    const cap = coverImg(n);
-    const cover = cap || `<div class="ini" style="--h:${hue(n)}"><b>${initials(n)}</b></div>`;
-    const badge = st ? `<div class="badge"><span class="count">${st.done}<small>/${st.total}</small></span>${cupSvg('plat' + (st.plat ? ' on' : ''), 'var(--plat)')}</div>` : '';
-    return `<a class="shelf-card${st && st.plat ? ' done' : ''}" href="#" role="button" tabindex="0" data-game="${esc(n)}" style="--i:${i}" aria-label="${esc(n)}${st ? `, ${st.done} de ${st.total} troféus${st.plat ? ', platinado' : ''}` : ''}"><div class="cover${cap ? '' : ' no-art'}">${cover}${badge}</div><div class="name">${esc(n)}</div></a>`;
-  }).join('');
-  const platTotal = tot.platina + platExtra;
-  const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b>${k === 'platina' ? platTotal : tot[k]}</b><i>${k.toUpperCase()}</i></div>`).join('');
+  let items, nTrof, nJogos;
+  if (psn) {
+    items = psn.map((p) => {
+      const game = PSN_ALIAS[p.name] && games.includes(PSN_ALIAS[p.name]) ? PSN_ALIAS[p.name] : null;
+      return { name: game || p.name, game, done: p.earned, total: p.total, plat: p.plat, src: p };
+    });
+    psn.forEach((p) => { tot.platina += p.plat ? 1 : 0; tot.ouro += p.g; tot.prata += p.s; tot.bronze += p.b; });
+    nJogos = psn.length;
+  } else {
+    items = games.map((n) => {
+      const st = trophyStats(n);
+      if (st) GRAUS.forEach((k) => (tot[k] += st.grau[k].d));
+      return { name: n, game: n, done: st ? st.done : null, total: st ? st.total : null, plat: !!(st && st.plat) };
+    });
+    nJogos = games.length;
+  }
+  nTrof = GRAUS.reduce((a, k) => a + tot[k], 0);
+  const nPlat = tot.platina;
+  const card = (it, i) => {
+    const gameCap = it.game ? coverImg(it.game) : '';
+    const ini = `<div class="ini" style="--h:${hue(it.name)}"><b>${initials(it.name)}</b></div>`;
+    const cover = gameCap || (it.src ? `${ini}<img alt="" src="${psnCover(it.src)}" loading="lazy" decoding="async" onerror="this.remove()">` : ini);
+    const has = it.done != null;
+    const full = has && it.done === it.total;
+    const badge = has ? `<div class="badge"><span class="count">${it.done}<small>/${it.total}</small></span>${cupSvg('plat' + (it.plat ? ' on' : ''), 'var(--plat)')}</div>` : '';
+    const lbl = `${esc(it.name)}${has ? `, ${it.done} de ${it.total} troféus${it.plat ? ', platinado' : ''}` : ''}`;
+    const cls = `shelf-card${it.plat ? ' done' : ''}${full ? ' full' : ''}${it.game ? ' link' : ''}`;
+    const inner = `<div class="cover${gameCap || it.src ? '' : ' no-art'}">${cover}${badge}</div><div class="name">${esc(it.name)}</div>`;
+    const sty = `style="--i:${Math.min(i, 12)}"`;
+    return it.game
+      ? `<a class="${cls}" href="#" role="button" tabindex="0" data-game="${esc(it.game)}" ${sty} aria-label="${lbl}">${inner}</a>`
+      : `<div class="${cls}" ${sty} role="img" aria-label="${lbl}">${inner}</div>`;
+  };
+  const byName = (a, b) => a.name.localeCompare(b.name, 'pt');
+  let shelves;
+  if (psn) {
+    const grp = [
+      ['Platinados', items.filter((x) => x.plat).sort(byName)],
+      ['Em andamento', items.filter((x) => !x.plat && x.done > 0).sort(byName)],
+      ['Sem troféus ainda', items.filter((x) => !x.plat && !x.done).sort(byName)],
+    ];
+    let i = 0;
+    shelves = grp.filter(([, l]) => l.length).map(([t, l]) => `<h2 class="sec">${t}${t === 'Platinados' ? ` · ${l.length}` : ''}</h2><div class="shelf">${l.map((x) => card(x, i++)).join('')}</div>`).join('');
+  } else {
+    shelves = `<h2 class="sec">Meus jogos</h2><div class="shelf">${items.map(card).join('')}</div>`;
+  }
+  const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b>${fmt(tot[k])}</b><i>${k.toUpperCase()}</i></div>`).join('');
   view.innerHTML = `
     <header class="top"><span class="brand">Platinas</span></header>
-    <section class="profile"><div class="plat-big" role="img" aria-label="${platTotal} platinas">${cupSvg('', 'var(--plat)')}<b>${platTotal}</b></div>
-      <div><h1>Minha coleção</h1><small>${platTotal} ${platTotal === 1 ? 'platina' : 'platinas'} · ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'}</small></div></section>
+    <section class="profile"><div class="plat-big" role="img" aria-label="${nPlat} platinas">${cupSvg('', 'var(--plat)')}<b>${nPlat}</b></div>
+      <div><h1>Minha coleção</h1><small>${nJogos} ${nJogos === 1 ? 'jogo' : 'jogos'} · ${fmt(nTrof)} troféus</small></div></section>
     <section class="totals" aria-label="Troféus por grau">${totais}</section>
-    <h2>Meus jogos</h2>
-    ${games.length ? '' : '<p class="empty">Sua vitrine começa aqui.</p>'}
-    <div class="shelf">${cards}</div>`;
+    ${nJogos ? shelves : '<p class="empty">Sua vitrine começa aqui.</p>'}`;
   const act = (el, fn) => { el.onclick = (e) => { e.preventDefault(); fn(); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
   view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game })));
 }
@@ -482,7 +521,8 @@ function gameView() {
   const t = themeOf(game), cap = coverImg(game);
   const bgUrl = COVER[t] ? `style="background-image:url('${COVER[t]}')"` : '';
   const art = cap || `<div class="ini" style="--h:${hue(game)}"><b>${initials(game)}</b></div>`;
-  const sub = st ? `${cupSvg('cup' + (st.plat ? ' on' : ''), 'var(--plat)')}<span>${st.done} / ${st.total} troféus</span>` : `<span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'}</span>`;
+  const pp = psnOf(game), hd = pp ? { done: pp.earned, total: pp.total, plat: pp.plat } : st;
+  const sub = hd ? `${cupSvg('cup' + (hd.plat ? ' on' : ''), 'var(--plat)')}<span>${hd.done} / ${hd.total} troféus</span>` : `<span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'}</span>`;
   const lista = gs.map((g) => {
     const s = guideStats(g), trof = st && g.id === st.guideId;
     return `<a class="guide${trof ? ' trof' : ''}" href="#" data-id="${g.id}">${trof ? cupSvg('', '#ffd3b0').replace('<svg ', '<svg width="22" height="22" ') : ''}<span class="n">${esc(g.name.replace(/^\d+\s*·\s*/, ''))}</span>${s.t ? `<span class="c">${s.d}/${s.t}</span>` : ''}<span class="ch" aria-hidden="true">›</span></a>`;

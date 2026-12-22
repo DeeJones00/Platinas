@@ -303,6 +303,42 @@ async function migrateOld() {
   localStorage.removeItem(OLD_KEY);
 }
 
+// ---------- Aviso com "Desfazer" e menu de acoes ----------
+let toastTimer;
+function toast(msg, undo) {
+  let t = $('#toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+  t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>Desfazer</button>' : ''}`;
+  t.classList.add('show');
+  if (undo) t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+}
+// Menu de acoes em tela cheia de baixo: opcoes = [[rotulo, funcao, 'danger'?]]
+function sheet(titulo, opcoes) {
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(titulo)}"><h3>${esc(titulo)}</h3>${opcoes.map((o, i) => `<button data-i="${i}" class="${o[2] || ''}">${esc(o[0])}</button>`).join('')}<button data-i="-1" class="cancel">Cancelar</button></div>`;
+  const close = () => bg.remove();
+  bg.onclick = (e) => {
+    if (e.target === bg) return close();
+    const b = e.target.closest('button');
+    if (!b) return;
+    close();
+    const i = +b.dataset.i;
+    if (i >= 0) opcoes[i][1]();
+  };
+  document.body.appendChild(bg);
+}
+const lastRead = () => { try { return JSON.parse(localStorage.getItem('lastRead') || 'null'); } catch { return null; } };
+const contCard = (game) => {
+  const l = lastRead(), g = l && guides[l.id];
+  if (!g || (game && g.game !== game)) return '';
+  const s = guideStats(g);
+  return `<div class="shell cont" id="cont" role="button" tabindex="0"><div><small>Continuar</small><b>${esc(g.name)}</b><p>${esc(g.game)} · ${s.d}/${s.t} · ${s.pct}%</p></div><span aria-hidden="true">▶</span></div>`;
+};
+const bindCont = () => { const c = $('#cont'); if (c) c.onclick = () => go({ name: 'read', id: lastRead().id }); };
+
 // ---------- Navegacao ----------
 function go(r, pop) {
   route = r; render(); window.scrollTo(0, 0);
@@ -384,16 +420,17 @@ function home() {
   $('#imp').onclick = () => importFile();
   $('#bk').onclick = async () => {
     const snaps = (await get('meta', 'snaps')) || [];
-    const act = (prompt('Backup: digite "baixar" para salvar um arquivo' + (snaps.length ? ' ou "restaurar" para voltar a uma cópia automática anterior.' : '.')) || '').trim().toLowerCase();
-    if (act === 'baixar') exportBackup();
-    else if (act === 'restaurar' && snaps.length) {
-      const list = snaps.map((s, i) => `${i + 1}) ${new Date(s.t).toLocaleString('pt-BR')} – ${Object.values(s.progress).reduce((a, p) => a + Object.keys(p.done || {}).length, 0)} marcações`).join('\n');
-      const i = parseInt(prompt('Qual cópia restaurar?\n' + list), 10) - 1;
-      if (snaps[i] && confirm('Restaurar essa cópia? O progresso atual será substituído.')) {
-        for (const [id, p] of Object.entries(snaps[i].progress)) { progress[id] = p; await put('progress', id, p); }
+    const ops = [['Baixar backup (arquivo)', exportBackup]];
+    snaps.forEach((s, i) => {
+      const n = Object.values(s.progress).reduce((x, p) => x + Object.keys(p.done || {}).length, 0);
+      ops.push([`Restaurar cópia de ${new Date(s.t).toLocaleString('pt-BR')} (${n} marcações)`, async () => {
+        if (!confirm('Restaurar essa cópia? O progresso atual será substituído.')) return;
+        await snapshotProgress();
+        for (const [id, p] of Object.entries(s.progress)) { progress[id] = p; await put('progress', id, p); }
         go({ name: 'home' });
-      }
-    }
+      }, 'danger']);
+    });
+    sheet('Backup', ops);
   };
   const stats = (n) => {
     const gs = Object.values(guides).filter((g) => g.game === n);
@@ -436,6 +473,7 @@ function home() {
       <div class="ring${allPct >= 100 ? ' full' : ''}" style="--p:${allPct}"><b>${allPct}%</b></div>
       <div><h2>Progresso total</h2><p>${all.d} de ${all.t} itens · ${games.length} jogo(s) · ${all.g} guia(s)</p></div>
     </div>
+    ${contCard()}
     <div class="psn-label">Jogos</div>
     <div class="tiles" id="tiles">${tiles}<div class="tile" id="addgame" role="button" tabindex="0"><div class="cover cv-new"><b>+</b></div><div class="tname">Novo jogo</div></div></div>
     <div class="shell psn-panel">
@@ -448,6 +486,7 @@ function home() {
       <div class="ring${cur.pct >= 100 ? ' full' : ''}" style="--p:${cur.pct}"><b>${cur.pct}%</b></div>
     </div>
     <div class="glyphs" aria-hidden="true"><i class="tr">△</i><i class="ci">○</i><i class="cr">✕</i><i class="sq2">□</i></div>`;
+  bindCont();
   $('#openGame').onclick = () => go({ name: 'game', game: sel });
   $('#addgame').onclick = () => $('#newgame').click();
   view.querySelectorAll('.tile[data-game]').forEach((t) => {
@@ -465,19 +504,21 @@ function gameView() {
   actions.innerHTML = '<button id="more">⋯</button><button id="imp">Importar</button><button class="primary" id="new">+ Guia</button>';
   $('#new').onclick = () => go({ name: 'edit', game });
   $('#imp').onclick = () => importFile(game);
-  $('#more').onclick = async () => {
-    const act = (prompt('Digite: renomear ou excluir') || '').trim().toLowerCase();
-    if (act === 'renomear') {
+  $('#more').onclick = () => sheet(game, [
+    ['Renomear pasta', async () => {
       const n = (prompt('Novo nome:', game) || '').trim();
       if (!n || games.includes(n)) return;
       games[games.indexOf(game)] = n;
       for (const g of Object.values(guides)) if (g.game === game) { g.game = n; await saveGuide(g); }
       await saveGames(); go({ name: 'game', game: n });
-    } else if (act === 'excluir' && confirm(`Excluir "${game}" e todos os guias dentro?`)) {
+    }],
+    ['Excluir pasta e todos os guias', async () => {
+      if (!confirm(`Excluir "${game}" e todos os guias dentro? O progresso desses guias também some. Faça um backup antes se tiver dúvida.`)) return;
+      await snapshotProgress();
       for (const g of Object.values(guides)) if (g.game === game) { await del('guides', g.id); await del('progress', g.id); delete guides[g.id]; delete progress[g.id]; }
       games = games.filter((x) => x !== game); await saveGames(); go({ name: 'home' });
-    }
-  };
+    }, 'danger'],
+  ]);
   const gs = Object.values(guides).filter((g) => g.game === game).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
   const tot = gs.map(guideStats).reduce((a, x) => ({ d: a.d + x.d, t: a.t + x.t }), { d: 0, t: 0 });
   const gp = pctOf(tot.d, tot.t);
@@ -486,10 +527,11 @@ function gameView() {
   const hero = `<div class="hero"><div><small>${kicker}</small><h2>${esc(game)}</h2><p>${gs.length} guia(s)${tot.t ? ` · ${tot.d}/${tot.t} itens` : ''}</p></div>
     <div class="ring${gp >= 100 ? ' full' : ''}" style="--p:${gp}"><b>${gp}%</b></div></div>`;
   if (!gs.length) { view.innerHTML = hero + '<p class="empty" style="margin-top:12vh">Pasta vazia.<br>Toque em "+ Guia" ou "Importar".</p>'; return; }
-  view.innerHTML = hero + gs.map((g) => {
+  view.innerHTML = hero + contCard(game) + gs.map((g) => {
     const s = guideStats(g);
     return `<div class="card" data-id="${g.id}"><div style="flex:1"><b>${esc(g.name)}</b><small>${s.d}/${s.t} · ${s.pct}%</small>${bar(s.pct)}</div></div>`;
   }).join('');
+  bindCont();
   view.querySelectorAll('.card').forEach((c) => (c.onclick = () => go({ name: 'read', id: c.dataset.id })));
 }
 
@@ -531,6 +573,7 @@ function read() {
   if (!g) return go({ name: 'home' });
   const pr = (progress[g.id] ||= { done: {}, open: {} });
   title.textContent = g.name;
+  try { localStorage.setItem('lastRead', JSON.stringify({ id: g.id })); } catch { /* sem storage */ }
   actions.innerHTML = `<button class="ib" id="srch" title="Buscar" aria-label="Buscar">${svg('search')}</button><button class="ib" id="hide" title="Ocultar feitos" aria-label="Ocultar feitos">${svg('eye')}</button><button class="ib" id="clr" title="Limpar seleção" aria-label="Limpar seleção">${svg('trash')}</button><button class="ib" id="ed" title="Editar" aria-label="Editar">${svg('edit')}</button>`;
   $('#ed').onclick = () => go({ name: 'edit', id: g.id });
   // Limpar selecao: desmarca todos os itens deste guia (e os ligados em outros guias). Grupos abertos continuam.
@@ -625,6 +668,7 @@ function read() {
       el.classList.add('just'); // nao some na hora, mesmo com "Ocultar feitos" ligado
       saveProgress(g.id); refreshCounts();
       propagate(g.id, it.n, !!pr.done[it.n]);
+      toast((pr.done[it.n] ? 'Marcado: ' : 'Desmarcado: ') + it.x.slice(0, 40), () => el.querySelector('.box').onclick());
     };
     const im = el.querySelector('.thumb');
     if (im) im.onclick = () => {
@@ -714,7 +758,7 @@ function read() {
     el.dataset.gid = node.id;
     el._node = node;
     const [d, t] = count(node, pr.done);
-    el.innerHTML = `<div class="gh"><div class="gtop"><span class="chev">▸</span><span class="ico">${groupIcon(node.x, depth)}</span><span class="gt">${esc(node.x)}</span><span class="tick">✔</span><span class="cnt">${d}/${t}</span></div><div class="gbar"><i style="width:${pctOf(d, t)}%"></i></div></div><div class="gb" hidden></div>`;
+    el.innerHTML = `<div class="gh"><div class="gtop"><span class="chev">▸</span><span class="ico">${groupIcon(node.x, depth)}</span><span class="gt">${esc(node.x)}</span><span class="tick">✔</span><span class="cnt">${d}/${t}</span><button class="gall" title="Marcar ou desmarcar o grupo todo" aria-label="Marcar ou desmarcar o grupo todo">✓</button></div><div class="gbar"><i style="width:${pctOf(d, t)}%"></i></div></div><div class="gb" hidden></div>`;
     const body = el.querySelector('.gb');
     const open = (state) => {
       body.hidden = !state;
@@ -730,6 +774,26 @@ function read() {
       appendNodes(body, node.c, depth + 1);
     };
     el.querySelector('.gh').onclick = () => { open(body.hidden); saveProgress(g.id); };
+    el.querySelector('.gall').onclick = async (ev) => {
+      ev.stopPropagation();
+      const ns = [];
+      const walk = (xs) => xs.forEach((x) => (x.g ? walk(x.c) : ns.push(x.n)));
+      walk(node.c);
+      if (!ns.length) return;
+      const all = ns.every((n) => pr.done[n]);
+      if (ns.length > 40 && !confirm(`${all ? 'Desmarcar' : 'Marcar'} ${ns.length} itens de "${node.x}"?`)) return;
+      const antes = ns.filter((n) => pr.done[n]);
+      for (const n of ns) { if (all) delete pr.done[n]; else pr.done[n] = 1; }
+      await saveProgress(g.id);
+      for (const n of ns) await propagate(g.id, n, !all);
+      const y = window.scrollY; read(); window.scrollTo(0, y);
+      toast(`${all ? 'Desmarcados' : 'Marcados'} ${ns.length} itens`, async () => {
+        for (const n of ns) { if (antes.includes(n)) pr.done[n] = 1; else delete pr.done[n]; }
+        await saveProgress(g.id);
+        for (const n of ns) await propagate(g.id, n, !!pr.done[n]);
+        const y2 = window.scrollY; read(); window.scrollTo(0, y2);
+      });
+    };
     if (pr.open[node.id]) open(true);
     return el;
   };
@@ -834,6 +898,7 @@ async function importBackup(text) {
   let b;
   try { b = JSON.parse(text); } catch { return alert('JSON inválido.'); }
   if (!b.guides || !confirm('Restaurar backup? Guias com o mesmo id serão substituídos.')) return;
+  await snapshotProgress();
   for (const g of Object.values(b.guides)) { guides[g.id] = g; await saveGuide(g); }
   for (const [id, p] of Object.entries(b.progress || {})) { progress[id] = p; await saveProgress(id); }
   (b.games || []).forEach((n) => !games.includes(n) && games.push(n));

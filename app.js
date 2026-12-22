@@ -452,6 +452,20 @@ const psnOf = (game) => (psn || []).find((p) => (PSN_ALIAS[p.name] || p.name) ==
 const fmt = (n) => n.toLocaleString('pt-BR');
 const psnCover = (p) => `https://img.psnprofiles.com/game/l/${p.img}.png`;
 
+// Secoes da vitrine que recolhem (estado guardado no aparelho).
+const secClosed = () => { try { return JSON.parse(localStorage.getItem('secClosed') || '[]'); } catch { return []; } };
+const secHtml = (t, n, cards) => {
+  const closed = secClosed().includes(t);
+  return `<button class="sec secbtn" data-sec="${esc(t)}" aria-expanded="${!closed}"><span>${esc(t)}</span><em>${n}</em><span class="chev" aria-hidden="true">▾</span></button><div class="shelf"${closed ? ' hidden' : ''}>${cards}</div>`;
+};
+function bindSecs() {
+  const all = [...view.querySelectorAll('.secbtn')];
+  const save = () => { try { localStorage.setItem('secClosed', JSON.stringify(all.filter((b) => b.getAttribute('aria-expanded') === 'false').map((b) => b.dataset.sec))); } catch { /* sem storage */ } };
+  const set = (b, open) => { b.setAttribute('aria-expanded', open); b.nextElementSibling.hidden = !open; };
+  all.forEach((b) => (b.onclick = () => { set(b, b.getAttribute('aria-expanded') !== 'true'); save(); }));
+  const m = $('#secall');
+  if (m) m.onclick = () => { const open = all.some((b) => b.getAttribute('aria-expanded') === 'false'); all.forEach((b) => set(b, open)); m.textContent = open ? 'Recolher tudo' : 'Expandir tudo'; save(); };
+}
 function home() {
   title.textContent = 'Platinas';
   const tot = { platina: 0, ouro: 0, prata: 0, bronze: 0 };
@@ -497,9 +511,9 @@ function home() {
       ['Sem troféus ainda', items.filter((x) => !x.plat && !x.done).sort(byName)],
     ];
     let i = 0;
-    shelves = grp.filter(([, l]) => l.length).map(([t, l]) => `<h2 class="sec">${t}${t === 'Platinados' ? ` · ${l.length}` : ''}</h2><div class="shelf">${l.map((x) => card(x, i++)).join('')}</div>`).join('');
+    shelves = grp.filter(([, l]) => l.length).map(([t, l]) => secHtml(t, l.length, l.map((x) => card(x, i++)).join(''))).join('');
   } else {
-    shelves = `<h2 class="sec">Meus jogos</h2><div class="shelf">${items.map(card).join('')}</div>`;
+    shelves = secHtml('Meus jogos', items.length, items.map(card).join(''));
   }
   const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b>${fmt(tot[k])}</b><i>${k.toUpperCase()}</i></div>`).join('');
   view.innerHTML = `
@@ -507,8 +521,9 @@ function home() {
     <section class="profile"><div class="plat-big" role="img" aria-label="${nPlat} platinas">${cupSvg('', 'var(--plat)')}<b>${nPlat}</b></div>
       <div><h1>Minha coleção</h1><small>${nJogos} ${nJogos === 1 ? 'jogo' : 'jogos'} · ${fmt(nTrof)} troféus</small></div></section>
     <section class="totals" aria-label="Troféus por grau">${totais}</section>
-    ${nJogos ? shelves : '<p class="empty">Sua vitrine começa aqui.</p>'}`;
+    ${nJogos ? `<button class="secall" id="secall">${secClosed().length ? 'Expandir tudo' : 'Recolher tudo'}</button>${shelves}` : '<p class="empty">Sua vitrine começa aqui.</p>'}`;
   const act = (el, fn) => { el.onclick = (e) => { e.preventDefault(); fn(); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
+  bindSecs();
   view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game })));
 }
 

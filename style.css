@@ -313,3 +313,11 @@ body:not([data-theme=psn]) #view>h2:not(.sec){font-size:.78rem;letter-spacing:.1
 @media (min-width:600px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{border-radius:0 0 18px 18px}}
 @media (max-width:340px){.count{font-size:.7rem}.plat{width:18px;height:18px}.totals{gap:6px}.t b{font-size:1.1rem}.t i{font-size:.64rem;letter-spacing:0}.hero .meta{left:146px}.hero .art{width:116px}.hero h1{font-size:1.3rem}}
 @media (prefers-reduced-motion:reduce){.shelf-card,.plat.on,.cover,.guide{animation:none!important;transition:none!important}}
+
+/* seções recolhíveis da vitrine */
+.secbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0 0 8px;padding:0 4px;background:none;border:0;border-radius:10px;text-align:left;color:var(--mute);font:600 .8rem/1 var(--head,system-ui);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.secbtn em{font-style:normal;color:var(--steel);letter-spacing:0}
+.secbtn .chev{margin-left:auto;font-size:1rem;transition:transform .2s}
+.secbtn[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.secall{display:block;margin:0 0 6px auto;min-height:36px;padding:0 12px;background:none;border:1px solid var(--line);border-radius:18px;color:var(--mute);font-size:.8rem}
+.shelf[hidden]{display:none}

@@ -1,7 +1,7 @@
 // Service worker do Platinas: o app funciona offline depois da primeira abertura.
 // - Arquivos do app e guias: rede primeiro (sempre a versão nova), cache como reserva offline.
 // - Imagens das cartas (Fandom/Wikia): cache primeiro, em um cache separado que não é apagado nas atualizações.
-const CACHE = 'platinas-v23';
+const CACHE = 'platinas-v24';
 const IMG = 'platinas-img';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'guides/index.json', 'icons/logo.png', 'icons/logo-gta6.svg', 'icons/logo-witcher.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 

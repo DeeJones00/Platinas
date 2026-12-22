@@ -1,7 +1,7 @@
 // Service worker do Platinas: o app funciona offline depois da primeira abertura.
 // - Arquivos do app e guias: rede primeiro (sempre a versão nova), cache como reserva offline.
 // - Imagens das cartas (Fandom/Wikia/Wikipedia/PSNProfiles): cache primeiro, em um cache separado que não é apagado nas atualizações.
-const CACHE = 'platinas-v27';
+const CACHE = 'platinas-v28';
 const IMG = 'platinas-img';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'guides/index.json', 'data/psn.json', 'icons/logo.png', 'icons/logo-gta6.svg', 'icons/logo-witcher.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.origin !== location.origin) return;
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' }) // sempre revalida (o GitHub Pages guarda 10 min no cache HTTP)
       .then((r) => {
         if (r.ok) {
           const copy = r.clone();

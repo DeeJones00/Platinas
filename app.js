@@ -313,6 +313,7 @@ function toast(msg, undo) {
   let t = $('#toast');
   if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
   t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>Desfazer</button>' : ''}`;
+  t.classList.toggle('top', route.name === 'read'); // no leitor fica sob o cabecalho; nas demais telas, acima da barra de abas
   t.classList.add('show');
   if (undo) t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
   clearTimeout(toastTimer);
@@ -367,6 +368,8 @@ function applyTheme() {
   if (m) m.content = THEME_COLOR[t];
 }
 function render() {
+  clearTimeout(toastTimer);
+  const tt = $('#toast'); if (tt) tt.classList.remove('show');
   back.hidden = route.name === 'home' || route.name === 'game';
   document.querySelector('body > header').style.display = route.name === 'home' || route.name === 'game' ? 'none' : '';
   if (route.name === 'home' && !route.tab) route.tab = curTab();
@@ -454,7 +457,7 @@ const COVER = {
 const LOGO = { gta6: 'icons/logo-gta6.svg', witcher: 'icons/logo-witcher.svg' };
 const coverImg = (game) => {
   const t = themeOf(game);
-  return COVER[t] ? `<img alt="" src="${COVER[t]}" loading="lazy" onerror="this.onerror=null;this.src='${LOGO[t]}';this.parentNode.classList.add('has-logo')">` : '';
+  return COVER[t] ? `<img alt="" src="${COVER[t]}" loading="lazy" onerror="this.onerror=null;this.src='${LOGO[t]}';this.parentNode.classList.add('has-logo');this.parentNode.dataset.t='${t}'">` : '';
 };
 const initials = (n) => esc((n.match(/\b\w/g) || ['?']).slice(0, 2).join('').toUpperCase());
 
@@ -463,10 +466,11 @@ const fmt = (n) => n.toLocaleString('pt-BR');
 const psnCover = (p) => `https://img.psnprofiles.com/game/l/${p.img}.png`;
 
 // Secoes da vitrine que recolhem (estado guardado no aparelho).
-const secClosed = () => { try { return JSON.parse(localStorage.getItem('secClosed') || '[]'); } catch { return []; } };
+// Primeira vez (nada salvo): "Platinados" comeca recolhido.
+const secClosed = () => { try { const v = localStorage.getItem('secClosed'); return v == null ? ['Platinados'] : JSON.parse(v); } catch { return ['Platinados']; } };
 const secHtml = (t, n, cards) => {
   const closed = secClosed().includes(t);
-  return `<button class="sec secbtn" data-sec="${esc(t)}" aria-expanded="${!closed}"><span>${esc(t)}</span><em>${n}</em><span class="chev" aria-hidden="true">▾</span></button><div class="shelf"${closed ? ' hidden' : ''}>${cards}</div>`;
+  return `<button class="sec secbtn" data-sec="${esc(t)}" aria-expanded="${!closed}"><span class="chev" aria-hidden="true">▾</span><span class="st">${esc(t)}</span><em>${n}</em></button><div class="shelf"${closed ? ' hidden' : ''}>${cards}</div>`;
 };
 function countUp() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -574,8 +578,8 @@ function vitrine() {
   let shelves;
   if (psn) {
     const grp = [
-      ['Platinados', items.filter((x) => x.plat).sort(byName)],
       ['Em andamento', items.filter((x) => !x.plat && x.done > 0).sort(byName)],
+      ['Platinados', items.filter((x) => x.plat).sort(byName)],
       ['Sem troféus ainda', items.filter((x) => !x.plat && !x.done).sort(byName)],
     ];
     let i = 0;
@@ -585,11 +589,11 @@ function vitrine() {
   }
   const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b data-n="${tot[k]}">${fmt(tot[k])}</b><i>${k.toUpperCase()}</i></div>`).join('');
   view.innerHTML = `
-    <header class="top"><span class="brand">Platinas</span></header>
+    <header class="top"><span class="brand">Platinas</span>${nJogos ? `<button class="secall" id="secall">${secClosed().length ? 'Expandir tudo' : 'Recolher tudo'}</button>` : ''}</header>
     <section class="profile"><div class="plat-big" role="img" aria-label="${nPlat} platinas">${cupSvg('', 'var(--plat)')}<b data-n="${nPlat}">${nPlat}</b></div>
       <div><h1>Minha coleção</h1><small>${nJogos} ${nJogos === 1 ? 'jogo' : 'jogos'} · ${fmt(nTrof)} troféus</small></div></section>
     <section class="totals" aria-label="Troféus por grau">${totais}</section>
-    ${nJogos ? `<button class="secall" id="secall">${secClosed().length ? 'Expandir tudo' : 'Recolher tudo'}</button>${shelves}` : '<p class="empty">Sua vitrine começa aqui.</p>'}`;
+    ${nJogos ? shelves : '<p class="empty">Sua vitrine começa aqui.</p>'}`;
   const act = (el, fn) => { el.onclick = (e) => { e.preventDefault(); fn(); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
   bindSecs();
   countUp();
@@ -738,21 +742,20 @@ function read() {
     view.querySelectorAll('.item.just').forEach((x) => x.classList.remove('just'));
   };
 
-  view.innerHTML = '<div id="sbar" hidden><input id="q" type="search" placeholder="Buscar neste guia (nome, texto, carta, facção…)" autocomplete="off"><div id="qinfo" class="hint"></div></div><div id="results" hidden></div><div id="links"></div><div id="tree"></div>';
+  view.innerHTML = '<div id="sbar" hidden><input id="q" type="search" placeholder="Buscar neste guia (nome, texto, carta, facção…)" autocomplete="off"><div id="qinfo" class="hint"></div></div><div id="results" hidden></div><div id="links"><details id="about" class="about" hidden><summary>Sobre este guia</summary><div id="aboutbody"></div></details></div><div id="tree"></div>';
   // Atalhos para guias ligados (ex.: guia principal <-> Cartas de Gwent): abrir e limpar so os itens ligados.
   const linked = {};
   Object.keys(linkAdj).filter((k) => k.startsWith(g.id + ':')).forEach((k) =>
     linkAdj[k].forEach((t) => { const tg = t.slice(0, t.lastIndexOf(':')); if (guides[tg]) (linked[tg] ||= []).push(k.slice(g.id.length + 1)); }));
-  $('#links').innerHTML = Object.keys(linked).map((tg) => `<div class="linkbar"><button class="chip" data-open="${esc(tg)}" title="Abrir ${esc(guides[tg].name)}">${svg('open')} ${esc(guides[tg].name)}</button><button class="ib danger" data-clear="${esc(tg)}" title="Limpar só os itens ligados a este guia" aria-label="Limpar só os itens ligados">${svg('xcircle')}</button></div>`).join('');
-  $('#links').insertAdjacentHTML('beforeend', `<div class="linkbar"><button class="ib" id="collapse" title="Recolher tudo" aria-label="Recolher tudo">${svg('collapse')}</button></div>`);
+  const chipsHtml = Object.keys(linked).map((tg) => `<div class="linkbar"><button class="chip" data-open="${esc(tg)}" title="Abrir ${esc(guides[tg].name)}">${svg('open')} ${esc(guides[tg].name)}</button><button class="ib danger" data-clear="${esc(tg)}" title="Limpar só os itens ligados a este guia" aria-label="Limpar só os itens ligados">${svg('xcircle')}</button></div>`).join('');
+  $('#links').insertAdjacentHTML('beforeend', `<button class="ib" id="collapse" title="Recolher tudo" aria-label="Recolher tudo">${svg('collapse')}</button>`);
   $('#collapse').onclick = async () => {
     pr.open = {};
     await saveProgress(g.id);
     render();
     window.scrollTo(0, 0);
   };
-  $('#links').querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => go({ name: 'read', id: b.dataset.open })));
-  $('#links').querySelectorAll('[data-clear]').forEach((b) => (b.onclick = async () => {
+  const clearLinked = (b) => async () => {
     const ns = linked[b.dataset.clear].filter((n) => pr.done[n]);
     if (!ns.length) return alert('Nenhum desses itens está marcado.');
     if (!confirm(`Desmarcar ${ns.length} item(ns) ligados a "${guides[b.dataset.clear].name}" (aqui e lá)? O resto deste guia não muda.`)) return;
@@ -760,10 +763,16 @@ function read() {
     await saveProgress(g.id);
     for (const n of ns) await propagate(g.id, n, false);
     render();
-  }));
+  };
   const tree = $('#tree');
   const noteHtml = (d) => d.map((x) => `<p>${esc(x)}</p>`).join('');
-  if (g.notes?.length) tree.insertAdjacentHTML('beforebegin', `<div class="note">${noteHtml(g.notes)}</div>`);
+  // Introducao e atalhos de guias ligados ficam recolhidos em "Sobre este guia".
+  if (g.notes?.length || chipsHtml) {
+    $('#aboutbody').innerHTML = (g.notes?.length ? `<div class="note">${noteHtml(g.notes)}</div>` : '') + (chipsHtml ? `<div class="chips">${chipsHtml}</div>` : '');
+    $('#about').hidden = false;
+  }
+  $('#links').querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => go({ name: 'read', id: b.dataset.open })));
+  $('#links').querySelectorAll('[data-clear]').forEach((b) => (b.onclick = clearLinked(b)));
 
   const summary = () => {
     const s = guideStats(g);
@@ -789,15 +798,17 @@ function read() {
     const img = it.i ? `<img class="thumb" loading="lazy" crossorigin="anonymous" alt="" src="${esc(it.i)}">` : '';
     const thumb = it.i ? `<div class="tw">${img}${it.p ? `<b class="pow" title="Poder">${esc(it.p)}</b>` : ''}</div>` : `<span class="ico">${it.ico || itemIcon(it.x)}</span>`;
     const meta = (it.t || it.c2) ? `<div class="meta">${(it.t || []).map((t) => `<span class="tag${tagCls(t)}">${esc(t)}</span>`).join('')}${it.c2 ? `<span class="tag copy">cópia ${esc(it.c2)}</span>` : ''}</div>` : '';
-    el.innerHTML = `<span class="box"></span>${thumb}<div class="txt"><div class="ttl">${esc(it.x)}</div>${meta}${hasD ? '<div class="detail" hidden>' + noteHtml(it.d) + '</div>' : ''}</div>${hasD ? '<span class="more">ⓘ</span>' : ''}`;
+    el.innerHTML = `<span class="box" role="checkbox" tabindex="0" aria-checked="${!!pr.done[it.n]}" aria-label="${esc(it.x.slice(0, 80))}"></span>${thumb}<div class="txt"><div class="ttl">${esc(it.x)}</div>${meta}${hasD ? '<div class="detail" hidden>' + noteHtml(it.d) + '</div>' : ''}</div>${hasD ? '<span class="more">ⓘ</span>' : ''}`;
     el.querySelector('.box').onclick = () => {
       if (pr.done[it.n]) delete pr.done[it.n]; else pr.done[it.n] = 1;
       el.classList.toggle('done', !!pr.done[it.n]);
+      el.querySelector('.box').setAttribute('aria-checked', !!pr.done[it.n]);
       el.classList.add('just'); // nao some na hora, mesmo com "Ocultar feitos" ligado
       saveProgress(g.id); refreshCounts();
       propagate(g.id, it.n, !!pr.done[it.n]);
       toast((pr.done[it.n] ? 'Marcado: ' : 'Desmarcado: ') + it.x.slice(0, 40), () => el.querySelector('.box').onclick());
     };
+    el.querySelector('.box').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.onclick(); } };
     const im = el.querySelector('.thumb');
     if (im) im.onclick = () => {
       const big = el.classList.toggle('bigimg');
@@ -886,11 +897,12 @@ function read() {
     el.dataset.gid = node.id;
     el._node = node;
     const [d, t] = count(node, pr.done);
-    el.innerHTML = `<div class="gh"><div class="gtop"><span class="chev">▸</span><span class="ico">${groupIcon(node.x, depth)}</span><span class="gt">${esc(node.x)}</span><span class="tick">✔</span><span class="cnt">${d}/${t}</span><button class="gall" title="Marcar ou desmarcar o grupo todo" aria-label="Marcar ou desmarcar o grupo todo">✓</button></div><div class="gbar"><i style="width:${pctOf(d, t)}%"></i></div></div><div class="gb" hidden></div>`;
+    el.innerHTML = `<div class="gh" role="button" tabindex="0" aria-expanded="false"><div class="gtop"><span class="chev">▸</span><span class="ico">${groupIcon(node.x, depth)}</span><span class="gt">${esc(node.x)}</span><span class="tick">✔</span><span class="cnt">${d}/${t}</span><button class="gall" title="Marcar ou desmarcar o grupo todo" aria-label="Marcar ou desmarcar o grupo todo">✓</button></div><div class="gbar"><i style="width:${pctOf(d, t)}%"></i></div></div><div class="gb" hidden></div>`;
     const body = el.querySelector('.gb');
     const open = (state) => {
       body.hidden = !state;
       el.classList.toggle('open', state);
+      el.querySelector('.gh').setAttribute('aria-expanded', state);
       if (state) fill();
       if (state) pr.open[node.id] = 1; else delete pr.open[node.id];
     };
@@ -902,6 +914,7 @@ function read() {
       appendNodes(body, node.c, depth + 1);
     };
     el.querySelector('.gh').onclick = () => { open(body.hidden); saveProgress(g.id); };
+    el.querySelector('.gh').onkeydown = (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.currentTarget.onclick(); } };
     el.querySelector('.gall').onclick = async (ev) => {
       ev.stopPropagation();
       const ns = [];

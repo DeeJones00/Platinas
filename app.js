@@ -20,7 +20,7 @@ const tx = async (store, mode, fn) => {
   });
 };
 const get = (s, k) => tx(s, 'readonly', (o) => o.get(k));
-const put = (s, k, v) => tx(s, 'readwrite', (o) => o.put(v, k));
+const put = (s, k, v) => tx(s, 'readwrite', (o) => o.put(v, k)).then((r) => { if (s === 'progress' || String(k).startsWith('mapfound-')) agendaSync(); return r; });
 const del = (s, k) => tx(s, 'readwrite', (o) => o.delete(k));
 const all = async (s) => {
   const db = await idb;
@@ -229,7 +229,87 @@ async function init() {
   if (primeira) await put('meta', 'inicial', Object.fromEntries(Object.entries(progress).map(([id, p]) => [id, Object.keys(p.done)])));
   Object.values(guides).forEach((g) => g.game && !games.includes(g.game) && games.push(g.game));
   render();
+  sincronizar();
 }
+
+// ---------- Progresso no servidor (servidor/worker.js): salva e atualiza sozinho ----------
+// Fusao de 3 vias: 'base' e o que este aparelho viu na ultima sincronizacao; so as mudancas feitas aqui desde entao vao para o
+// servidor, e so as que vieram de la entram aqui. Sem base (app novo): guia intocado fica igual ao do servidor; os demais somam.
+const SYNC_URL = '';
+let syncT = 0, syncOn = false, syncDeNovo = false, syncMsg = '';
+const statusSync = (t) => { syncMsg = t; const e = $('#guardar'); if (e) e.textContent = t; };
+function agendaSync(ms = 1200) { if (!SYNC_URL) return; if (syncOn) { syncDeNovo = true; return; } clearTimeout(syncT); syncT = setTimeout(sincronizar, ms); }
+async function estadoAtual() {
+  const pr = await all('progress'), meta = await all('meta'), o = { p: {}, m: {}, g: {} };
+  Object.values(guides).forEach((g) => {
+    o.p[g.id] = doneKeys(g.tree, pr[g.id]?.done || {}).sort();
+    if (g.edited || !g.id.startsWith('lib-')) o.g[g.id] = g; // guias proprios ou editados vao inteiros
+  });
+  Object.keys(meta).filter((k) => k.startsWith('mapfound-')).forEach((k) => { o.m[k] = Object.keys(meta[k]).sort(); });
+  return { o, meta };
+}
+const mesmo = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+async function sincronizar() {
+  if (!SYNC_URL) return;
+  if (syncOn) { syncDeNovo = true; return; }
+  syncOn = true; syncDeNovo = false; clearTimeout(syncT);
+  try {
+    let r = await fetch(SYNC_URL, { cache: 'no-store' });
+    if (!r.ok) throw 0;
+    let rem = await r.json();
+    for (let vez = 0; vez < 4; vez++) {
+      const pronto = await umaVolta(rem);
+      if (pronto === true) { statusSync('Progresso salvo no servidor'); return; }
+      if (pronto === 'vazio') { statusSync('Nada salvo no servidor ainda'); return; }
+      rem = pronto; // outro aparelho gravou no meio: refaz com o estado novo
+    }
+    syncDeNovo = true;
+  } catch { statusSync('Sem conexão: salva quando a internet voltar'); }
+  finally { syncOn = false; if (syncDeNovo) agendaSync(); }
+}
+async function umaVolta(rem) {
+  const { o, meta } = await estadoAtual(), base = meta.syncBase || null, D = rem.d, ini = meta.inicial || {};
+  const intocado = (id) => !base && ini[id] && mesmo(Object.keys(progress[id]?.done || {}).sort(), [...ini[id]].sort());
+  if (!D && Object.keys(o.p).every(intocado) && !Object.keys(o.m).length) return 'vazio'; // app novo sem nada feito nao ocupa o lugar do antigo
+  const novo = { p: { ...(D?.p || {}) }, m: { ...(D?.m || {}) }, g: { ...(D?.g || {}) } };
+  for (const s of ['p', 'm']) for (const id of Object.keys(o[s])) {
+    const aqui = new Set(o[s][id]), la = D?.[s]?.[id], b = base?.[s]?.[id];
+    if (!la) { novo[s][id] = [...aqui].sort(); continue; }
+    if (s === 'p' && intocado(id)) { novo[s][id] = [...la].sort(); continue; }
+    const res = new Set(la), eraBase = new Set(b || []);
+    aqui.forEach((k) => { if (!eraBase.has(k)) res.add(k); });
+    eraBase.forEach((k) => { if (!aqui.has(k)) res.delete(k); });
+    novo[s][id] = [...res].sort();
+  }
+  for (const [id, g] of Object.entries(o.g)) if (!D?.g?.[id] || !base || !mesmo(base.g?.[id], g)) novo.g[id] = g;
+  if (!mesmo(novo, D)) {
+    const r = await fetch(SYNC_URL, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ v: rem.v, d: novo }) });
+    if (r.status === 409) return r.json();
+    if (!r.ok) throw 0;
+  }
+  // aplica aqui o que veio de la, sem desfazer o que foi marcado enquanto a rede respondia
+  const agora = (await estadoAtual()).o; let mudou = false;
+  for (const [id, g] of Object.entries(novo.g)) if (!mesmo(guides[id], g) && mesmo(agora.g[id], o.g[id])) { guides[id] = g; if (g.game && !games.includes(g.game)) games.push(g.game); await saveGuide(g); mudou = true; }
+  if (mudou) { await saveGames(); buildLinks(); }
+  for (const id of Object.keys(novo.p)) {
+    const g = guides[id]; if (!g) continue;
+    const antes = new Set(o.p[id] || []), quer = new Set(novo.p[id]), pr = (progress[id] ||= { done: {}, open: {} }); let m = false;
+    itemKeys(g.tree).forEach((k, n) => { if (quer.has(k) === antes.has(k)) return; if (quer.has(k)) { if (!pr.done[n]) { pr.done[n] = 1; m = true; } } else if (pr.done[n]) { delete pr.done[n]; m = true; } });
+    if (m) { await saveProgress(id); mudou = true; }
+  }
+  for (const k of Object.keys(novo.m)) {
+    if (!k.startsWith('mapfound-')) continue;
+    const antes = new Set(o.m[k] || []), quer = new Set(novo.m[k]), cur = (await get('meta', k)) || {}; let m = false;
+    new Set([...antes, ...quer]).forEach((id) => { if (quer.has(id) === antes.has(id)) return; if (quer.has(id)) cur[id] = 1; else delete cur[id]; m = true; });
+    if (m) { await put('meta', k, cur); mudou = true; }
+  }
+  // base so com o que existe neste aparelho: guia que chegar depois nao conta como "desmarcado aqui"
+  await put('meta', 'syncBase', { p: Object.fromEntries(Object.entries(novo.p).filter(([id]) => guides[id])), m: novo.m, g: novo.g });
+  if (mudou && (route.name === 'home' || route.name === 'game') && !$('.sheet-bg')) render();
+  return true;
+}
+document.addEventListener('visibilitychange', () => sincronizar());
+addEventListener('online', () => sincronizar());
 
 // Guias da pasta guides/ entram sozinhos na primeira abertura. Guia excluido pelo usuario nao volta.
 async function syncLibrary() {
@@ -641,7 +721,7 @@ function home() {
     const tr = hd ? `<span class="tr">${cupSvg('', 'var(--plat)')}${hd.done}/${hd.total} troféus${hd.plat ? ' · platina' : ''}</span>` : '';
     return `<a class="gcard" href="#" data-game="${esc(game)}"><div class="gart${cap ? '' : ' no-art'}">${art}</div><div class="gmeta"><b>${esc(game)}</b><span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'} · ${d}/${t} itens</span>${t ? `<div class="thin"><i style="width:${Math.round((d / t) * 100)}%"></i></div>` : ''}${tr}</div><span class="ch" aria-hidden="true">›</span></a>`;
   }).join('');
-  view.innerHTML = `<header class="top"><span class="brand">Platinas</span></header>${contCard()}${cards ? `<div class="gcards">${cards}</div>` : '<p class="empty">Nenhum guia ainda.</p>'}<button class="guardar-link" id="guardar">Guardar progresso</button>`;
+  view.innerHTML = `<header class="top"><span class="brand">Platinas</span></header>${contCard()}${cards ? `<div class="gcards">${cards}</div>` : '<p class="empty">Nenhum guia ainda.</p>'}<button class="guardar-link" id="guardar">${syncMsg || 'Guardar progresso'}</button>`;
   $('#guardar').onclick = guardar;
   const c = view.querySelector('.cont');
   if (c) c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: 'guias' }); };
@@ -1016,12 +1096,7 @@ function read() {
 const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s); };
 const viaStream = async (u8, st) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(st)).arrayBuffer());
 async function gerarCodigo() {
-  const pr = await all('progress'), meta = await all('meta'), o = { v: 1, t: Date.now(), p: {}, m: {}, g: {}, skip: meta.libSkip || [] };
-  Object.values(guides).forEach((g) => {
-    o.p[g.id] = doneKeys(g.tree, pr[g.id]?.done || {});
-    if (g.edited || !g.id.startsWith('lib-')) o.g[g.id] = g; // guias proprios ou editados vao inteiros
-  });
-  Object.keys(meta).filter((k) => k.startsWith('mapfound-')).forEach((k) => { o.m[k] = Object.keys(meta[k]); });
+  const { o: atual, meta } = await estadoAtual(), o = { v: 1, t: Date.now(), ...atual, skip: meta.libSkip || [] };
   const u8 = new TextEncoder().encode(JSON.stringify(o));
   if (window.CompressionStream) { try { return { o, txt: 'PLATINAS1:' + b64(await viaStream(u8, new CompressionStream('gzip'))) + ':FIM' }; } catch { /* sem suporte */ } }
   return { o, txt: 'PLATINAS0:' + b64(u8) + ':FIM' };

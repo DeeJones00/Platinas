@@ -16,11 +16,17 @@ const tx = async (store, mode, fn) => {
     const t = db.transaction(store, mode), s = t.objectStore(store);
     const req = fn(s);
     t.oncomplete = () => ok(req && req.result);
-    t.onerror = () => fail(t.error);
+    t.onerror = t.onabort = () => fail(t.error); // memoria cheia so dispara 'abort'
   });
 };
 const get = (s, k) => tx(s, 'readonly', (o) => o.get(k));
-const put = (s, k, v) => tx(s, 'readwrite', (o) => o.put(v, k)).then((r) => { if (s === 'progress' || String(k).startsWith('mapfound-')) agendaSync(); return r; });
+const put = (s, k, v) => {
+  const marca = s === 'progress' || String(k).startsWith('mapfound-');
+  return tx(s, 'readwrite', (o) => o.put(v, k)).then((r) => { if (marca) agendaSync(); return r; }, (e) => {
+    if (marca) toast('Não salvou! Libere espaço no iPhone.', null, 15000);
+    throw e;
+  });
+};
 const del = (s, k) => tx(s, 'readwrite', (o) => o.delete(k));
 const all = async (s) => {
   const db = await idb;
@@ -236,7 +242,7 @@ async function init() {
 // Fusao de 3 vias: 'base' e o que este aparelho viu na ultima sincronizacao; so as mudancas feitas aqui desde entao vao para o
 // servidor, e so as que vieram de la entram aqui. Sem base (app novo): guia intocado fica igual ao do servidor; os demais somam.
 const SYNC_URL = 'https://platinas-progresso.gabriel-0c5.workers.dev/';
-let syncT = 0, syncOn = false, syncDeNovo = false, syncMsg = '';
+let syncT = 0, syncFalhas = 0, syncOn = false, syncDeNovo = false, syncMsg = '';
 const statusSync = (t) => { syncMsg = t; const e = $('#guardar'); if (e) e.textContent = t; };
 function agendaSync(ms = 1200) { if (!SYNC_URL) return; if (syncOn) { syncDeNovo = true; return; } clearTimeout(syncT); syncT = setTimeout(sincronizar, ms); }
 async function estadoAtual() {
@@ -253,19 +259,26 @@ async function sincronizar() {
   if (!SYNC_URL) return;
   if (syncOn) { syncDeNovo = true; return; }
   syncOn = true; syncDeNovo = false; clearTimeout(syncT);
+  let falhou = false;
   try {
     let r = await fetch(SYNC_URL, { cache: 'no-store' });
     if (!r.ok) throw 0;
     let rem = await r.json();
     for (let vez = 0; vez < 4; vez++) {
       const pronto = await umaVolta(rem);
+      if (pronto === true || pronto === 'vazio') syncFalhas = 0;
       if (pronto === true) { statusSync('Progresso salvo no servidor'); return; }
       if (pronto === 'vazio') { statusSync('Nada salvo no servidor ainda'); return; }
       rem = pronto; // outro aparelho gravou no meio: refaz com o estado novo
     }
     syncDeNovo = true;
-  } catch { statusSync('Sem conexão: salva quando a internet voltar'); }
-  finally { syncOn = false; if (syncDeNovo) agendaSync(); }
+  } catch { falhou = true; statusSync(navigator.onLine === false ? 'Sem conexão: salva quando a internet voltar' : 'Servidor não respondeu: vou tentar de novo'); }
+  finally {
+    syncOn = false;
+    // servidor fora do ar: tenta de novo em 30 s, 1 min, 2 min... ate 5 min. Sem internet ou em segundo plano, quem chama e o evento.
+    if (falhou && navigator.onLine !== false && !document.hidden) agendaSync(Math.min(30000 * 2 ** syncFalhas++, 300000));
+    else if (syncDeNovo) agendaSync();
+  }
 }
 async function umaVolta(rem) {
   const { o, meta } = await estadoAtual(), base = meta.syncBase || null, D = rem.d, ini = meta.inicial || {};
@@ -392,7 +405,7 @@ async function migrateOld() {
 
 // ---------- Aviso com "Desfazer" e menu de acoes ----------
 let toastTimer;
-function toast(msg, undo) {
+function toast(msg, undo, ms = 5000) {
   let t = $('#toast');
   if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
   t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>Desfazer</button>' : ''}`;
@@ -400,7 +413,7 @@ function toast(msg, undo) {
   t.classList.add('show');
   if (undo) t.querySelector('button').onclick = () => { t.classList.remove('show'); undo(); };
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+  toastTimer = setTimeout(() => t.classList.remove('show'), ms);
 }
 // Menu de acoes em tela cheia de baixo: opcoes = [[rotulo, funcao, 'danger'?]]
 function sheet(titulo, opcoes) {

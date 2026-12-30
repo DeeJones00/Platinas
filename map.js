@@ -62,7 +62,7 @@
       if (on) cur[id] = 1; else delete cur[id];
       await put('meta', 'mapfound-' + key, cur);
       found = cur;
-    } catch { toast('Não foi possível salvar.'); }
+    } catch { toast('Não salvou! Libere espaço no iPhone.', null, 15000); }
   }
 
   // ---- texto seguro ----

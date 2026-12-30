@@ -235,7 +235,7 @@ async function init() {
 // ---------- Progresso no servidor (servidor/worker.js): salva e atualiza sozinho ----------
 // Fusao de 3 vias: 'base' e o que este aparelho viu na ultima sincronizacao; so as mudancas feitas aqui desde entao vao para o
 // servidor, e so as que vieram de la entram aqui. Sem base (app novo): guia intocado fica igual ao do servidor; os demais somam.
-const SYNC_URL = '';
+const SYNC_URL = 'https://platinas-progresso.gabriel-0c5.workers.dev/';
 let syncT = 0, syncOn = false, syncDeNovo = false, syncMsg = '';
 const statusSync = (t) => { syncMsg = t; const e = $('#guardar'); if (e) e.textContent = t; };
 function agendaSync(ms = 1200) { if (!SYNC_URL) return; if (syncOn) { syncDeNovo = true; return; } clearTimeout(syncT); syncT = setTimeout(sincronizar, ms); }

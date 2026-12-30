@@ -370,7 +370,6 @@ function applyTheme() {
 function render() {
   clearTimeout(toastTimer);
   const tt = $('#toast'); if (tt) tt.classList.remove('show');
-  if (window.mapaStop) window.mapaStop();
   back.hidden = route.name === 'home' || route.name === 'game';
   document.querySelector('body > header').style.display = route.name === 'home' || route.name === 'game' ? 'none' : '';
   if (route.name === 'home' && !route.tab) route.tab = curTab();
@@ -1050,29 +1049,26 @@ async function importBackup(text) {
   await saveGames(); go({ name: 'home' });
 }
 
-// ---------- Aba Mapa: o codigo (map.js) e o Leaflet so sao baixados ao abrir a aba ----------
-const loadScript = (src) => new Promise((ok, fail) => {
-  const s = document.createElement('script');
-  s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src));
-  document.head.appendChild(s);
-});
-function loadCss(href) {
-  if (document.querySelector(`link[href="${href}"]`)) return;
-  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
-}
-async function mapaTab() {
+// ---------- Aba Mapa: o mapa interativo do MapGenie dentro do app (filtros e dados sao deles) ----------
+const MAPAS = [
+  ['GTA VI', [['Leonida', 'grand-theft-auto-6/maps/leonida']]],
+  ['The Witcher 3', [['Velen e Novigrad', 'witcher-3/maps/velen-novigrad'], ['Skellige', 'witcher-3/maps/skellige'], ['Pomar Branco', 'witcher-3/maps/white-orchard'],
+    ['Kaer Morhen', 'witcher-3/maps/kaer-morhen'], ['Toussaint', 'witcher-3/maps/toussaint'], ['Vizima', 'witcher-3/maps/vizima-palace'],
+    ['Ilha das Brumas', 'witcher-3/maps/isle-of-mists'], ['Fablesfera', 'witcher-3/maps/fablesphere']]],
+];
+function mapaTab() {
   title.textContent = 'Mapa';
   document.body.classList.add('maptab');
-  view.innerHTML = '<p class="empty maploading">Carregando mapa…</p>';
-  try {
-    loadCss('vendor/leaflet/leaflet.css');
-    if (!window.L) await loadScript('vendor/leaflet/leaflet.js');
-    if (!window.mapaStart) await loadScript('map.js');
-    if (route.name === 'home' && route.tab === 'mapa') await window.mapaStart(view);
-  } catch (e) {
-    if (route.name === 'home' && route.tab === 'mapa') view.innerHTML = '<div class="maperr"><b>Não foi possível abrir o mapa.</b><span>Verifique a conexão e tente de novo. Depois da primeira abertura, o mapa funciona offline nas áreas já vistas.</span><button class="primary" id="maprety">Tentar de novo</button></div>';
-    const b = $('#maprety'); if (b) b.onclick = () => render();
-  }
+  const all = MAPAS.flatMap(([, l]) => l.map((m) => m[1]));
+  let cur = all[0];
+  try { const v = localStorage.getItem('mapsel'); if (all.includes(v)) cur = v; } catch { /* sem storage */ }
+  view.innerHTML = `<div class="mapembed"><div class="mapbar"><select id="mapsel" aria-label="Escolher mapa">${MAPAS.map(([g, l]) =>
+    `<optgroup label="${g}">${l.map(([t, p]) => `<option value="${p}"${p === cur ? ' selected' : ''}>${g} · ${t}</option>`).join('')}</optgroup>`).join('')}</select></div>
+    ${navigator.onLine ? '<iframe id="mapframe" title="Mapa interativo (MapGenie)" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>' : '<p class="empty">O mapa precisa de internet.</p>'}</div>`;
+  const frame = $('#mapframe');
+  const load = () => { if (frame) frame.src = `https://mapgenie.io/${$('#mapsel').value}`; };
+  $('#mapsel').onchange = () => { try { localStorage.setItem('mapsel', $('#mapsel').value); } catch { /* sem storage */ } load(); };
+  load();
 }
 
 init();

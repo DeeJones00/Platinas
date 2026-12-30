@@ -33,7 +33,7 @@ const all = async (s) => {
 let guides = {};   // id -> {id, game, name, tree, total}
 let progress = {}; // id -> {done:{ordinal:1}, open:{groupId:1}}
 let psn = null;    // data/psn.json: jogos e troféus reais da conta PSN (null se não carregou)
-const PSN_ALIAS = { 'The Witcher 3: Wild Hunt': 'The Witcher 3', 'Grand Theft Auto VI': 'GTA VI' }; // nome PSN -> jogo com guia
+const PSN_ALIAS = { 'The Witcher 3: Wild Hunt': 'The Witcher 3', 'Grand Theft Auto VI': 'GTA VI', 'Patapon 1 + 2 Replay': 'Patapon 2' }; // nome PSN -> jogo com guia
 let games = [];    // nomes das pastas
 let route = { name: 'home' };
 
@@ -441,8 +441,8 @@ back.onclick = () => {
 };
 
 // Tema visual por jogo: a tela inicial usa o estilo PlayStation; dentro de um jogo vale o visual dele.
-const themeOf = (game) => (/gta/i.test(game || '') ? 'gta6' : /witcher/i.test(game || '') ? 'witcher' : 'psn');
-const THEME_COLOR = { gta6: '#12061f', witcher: '#0d1013', psn: '#040b1c' };
+const themeOf = (game) => (/gta/i.test(game || '') ? 'gta6' : /witcher/i.test(game || '') ? 'witcher' : /tainted grail/i.test(game || '') ? 'avalon' : /patapon 2/i.test(game || '') ? 'patapon' : 'psn');
+const THEME_COLOR = { gta6: '#12061f', witcher: '#0d1013', avalon: '#14110f', patapon: '#1c0f1f', psn: '#040b1c' };
 function applyTheme() {
   const game = route.name === 'home' ? null : route.game || guides[route.id]?.game;
   const t = route.name === 'home' ? 'psn' : themeOf(game);
@@ -514,6 +514,9 @@ function trophyStats(game, gs = guides, pr = progress) {
   const items = [];
   const walk = (nodes) => nodes.forEach((x) => (x.g ? walk(x.c) : items.push(x)));
   walk(g.tree);
+  // Guia com listas de apoio (coletaveis, passo a passo): so os itens com grau contam como trofeu.
+  const comGrau = items.filter((it) => (it.t || []).some((t) => GRAUS.includes(semAcento(t))));
+  if (comGrau.length) items.splice(0, items.length, ...comGrau);
   const grau = Object.fromEntries(GRAUS.map((k) => [k, { d: 0, t: 0 }]));
   let semGrau = 0, d = 0, platItem = null;
   items.forEach((it) => {
@@ -538,8 +541,10 @@ const hue = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
 const COVER = {
   gta6: 'https://upload.wikimedia.org/wikipedia/en/4/46/Grand_Theft_Auto_VI.png',
   witcher: 'https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Witcher_3_-_Standard_Edition_Unboxing_%28Official_Trailer%29_cover.jpg',
+  avalon: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1466060/library_600x900.jpg',
+  patapon: 'https://cdn.cloudflare.steamstatic.com/steam/apps/2383200/library_600x900.jpg',
 };
-const LOGO = { gta6: 'icons/logo-gta6.svg', witcher: 'icons/logo-witcher.svg' };
+const LOGO = { gta6: 'icons/logo-gta6.svg', witcher: 'icons/logo-witcher.svg', avalon: 'icons/logo-avalon.svg', patapon: 'icons/logo-patapon.svg' };
 const coverImg = (game) => {
   const t = themeOf(game);
   return COVER[t] ? `<img alt="" src="${COVER[t]}" loading="lazy" onerror="this.onerror=null;this.src='${LOGO[t]}';this.parentNode.classList.add('has-logo');this.parentNode.dataset.t='${t}'">` : '';
@@ -1216,6 +1221,7 @@ async function guardar() {
 // ---------- Mapa do jogo: abre so pela tela do proprio jogo ----------
 // Dados em data/mapa-<chave>.json; jogos com varias regioes tem um arquivo por regiao. Ver map.js.
 const MAPAS = {
+  'Tainted Grail: The Fall of Avalon': { dados: 'avalon', regioes: [['Guampas', 'avalon-guampas'], ['Fortaleza', 'avalon-fortaleza'], ['Guampas (lista)', 'avalon-guampas-lista'], ['Sanatório Insular', 'avalon-sanatorio'], ['Cuanacht', 'avalon-cuanacht'], ['Espadas Abandonadas', 'avalon-espadas'], ['Sarras', 'avalon-sarras']] },
   'GTA VI': { dados: 'gta6' },
   'The Witcher 3': { dados: 'witcher3', regioes: [['Pomar Branco', 'witcher3-white_orchard'], ['Velen e Novigrad', 'witcher3-velen'], ['Skellige', 'witcher3-skellige'], ['Kaer Morhen', 'witcher3-kaer_morhen'], ['Toussaint', 'witcher3-toussaint'], ['Terra dos mil contos', 'witcher3-mil_contos'], ['Ilha da Neblina', 'witcher3-ilha_neblina'], ['Palácio de Vizíma', 'witcher3-vizima']] },
 };

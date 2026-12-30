@@ -1,0 +1,252 @@
+> 38 troféus (1 platina, 6 ouro, 3 prata, 28 bronze), 0 online, 0 perdíveis. Dificuldade 4/10. O Patapon 2 leva de 35 a 50 h; o Patapon 1 você já fechou.
+> Lista do Patapon 1+2 Replay no PS5. Ela é mais curta que a do Patapon 2 Remastered de PS4: não pede milagres nem nível 3 de cada minijogo.
+> Roteiro: 1) história até Dettankarmen (caem 12 troféus); 2) minijogo do Ton Kampon para as armas divina e demoníaca; 3) farm de chefes e os três Rarepons finais.
+> Antes de começar: jogue no Fácil (nenhum troféu pede dificuldade), deixe os comandos dos tambores sempre na tela e ajuste o atraso de som e imagem nas opções. Na TV com atraso o Fever cai à toa.
+> Os troféus não têm tradução oficial: o nome é o que aparece no PS5, com a explicação em português.
+> Lista e graus do PS5: Platinum Pursuit. Dicas conferidas em Patapon Wiki (CC BY-SA), Messy Modding e MetaGame; texto próprio.
+# Platina
+> Ganha sozinha quando os outros 37 caem.
+- The Great Almighty
+> @ico 🏆
+> @tag Platina
+> @tag automático
+> Platina · Desbloqueie todos os troféus.
+> Precisa dos troféus dos dois jogos. Com os 17 do Patapon 1 prontos, faltam só os 20 do Patapon 2.
+# Comandos dos tambores
+> Bata cada tambor no ritmo; o exército repete e você manda o próximo. □ Pata, ○ Pon, △ Chaka, ✕ Don.
+- Marchar: Pata Pata Pata Pon (□ □ □ ○)
+> Desde o começo.
+- Atacar: Pon Pon Pata Pon (○ ○ □ ○)
+> Desde o começo.
+- Defender: Chaka Chaka Pata Pon (△ △ □ ○)
+> Vem com o tambor Chaka, antes da luta com Dodonga.
+- Recuar: Pon Pata Pon Pata (○ □ ○ □)
+> Vem de Dogaeen. É a melhor esquiva do jogo: o exército volta e retorna sozinho.
+- Carregar: Pon Pon Chaka Chaka (○ ○ △ △)
+> Vem de Manboroth. Use antes de atacar ou defender para dobrar o efeito.
+- Pular: Don Don Chaka Chaka (✕ ✕ △ △)
+> Vem de Garuru. Escapa de tremores, gás e bombas.
+- Festa: Pata Pon Don Chaka (□ ○ ✕ △)
+> Vem de Cioking. Cura sono, fogo e gelo. É obrigatória para o chefe final.
+- Milagre: Don Don Don Don Don (✕, cinco batidas)
+> Só funciona em Fever, com um Juju equipado.
+# História e chefes (12)
+> Todos caem na história e nenhum se perde: qualquer chefe pode ser enfrentado de novo, sempre um nível acima.
+- In the Name of Mater (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Dodonga.
+> Primeiro chefe. Quando ele olha para cima e mexe os braços, vem fogo: defenda. Avance e ataque logo depois do sopro.
+- Beware of the Beak (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Mochichichi.
+> Leve Yumipons e Yaripons. Encarada feia = três bicadas, defenda. Se ela virar de costas, vem gás do sono: defenda ou recue.
+- Wash the Spider Down (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Centura.
+> Ela só aparece de verdade na chuva: equipe o Juju da Chuva e use o milagre no início. O Juju vem do totem Wep numa caça no pântano Nyokiri: repita quatro vezes seguidas a sequência escrita nele. Fraca contra fogo e contra ataques de longe.
+- Full Kit (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Consiga os 4 tambores.
+> Pon, Pata, Chaka e Don vêm todos na história. O Don fica com Gong e é o último.
+- Big Game Hunting (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Manboth.
+> Lento e fraco contra fogo. Se ele recua e abaixa a cabeça, vem a investida, o golpe mais forte: recue bem na hora em que ele arranca. Pisão: recue também. Sopro gelado: pule ou recue.
+- Servant of the Underworld (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Garl (Garuru).
+> Na forma de dragão ele agarra um Patapon e mata na hora: recue ou pule. Na forma de fera ele some da tela e volta em investida: pule. Ataque forte durante as transformações, ele fica parado.
+- Feathers of Flames (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Fennichi.
+> É a Mochichichi de fogo. Use gelo e não leve Menyokki, Mofu nem Pyopyo. Bicadas, salto e redemoinho: recue sempre, pular no redemoinho piora.
+- Through Earth Like Water (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Zaknel.
+> Avisa todos os golpes. Corpo erguido e reto: recue. Boca abrindo e fechando (fogo) ou deitado se debatendo (tremor): pule. Fraco contra gelo; Kibapons ajudam.
+- A Taste For Patapon (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Shookle.
+> Cipós na frente do corpo: vai pegar até três Patapons para comer, recue. Cipós para trás: gás do sono, pule ou use a Festa logo depois. Fraca contra fogo.
+- Malicious Machinery (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag história
+> Bronze · Derrote Kanogias.
+> Canhões se mexendo ou bomba saindo da boca: pule. Bola girando na cabeça: recue. A partir do nível 10, se o topo dele abrir, pule na hora ou perde o exército inteiro.
+- Break the Curse (PATAPON2)
+> @ico 🥇
+> @tag Ouro
+> @tag história
+> Ouro · Derrote Dettankarmen.
+> Chefe final. O sopro põe todo mundo para dormir: toque a Festa bem quando ele for soprar. Depois ele salta longe e vem com a garra: recue (o pulo não salva). Quando vira ciclope, carregue e ataque, ele trava fácil. Herói Tatepon segura a garra; herói Toripon não sofre com o sono.
+- The Future is Bright (PATAPON2)
+> @ico 🥇
+> @tag Ouro
+> @tag história
+> Ouro · Termine o jogo pela primeira vez.
+> Cai com o final, depois de Dettankarmen. O jogo continua aberto para farm.
+# Minijogo da forja (2)
+> Ton Kampon entra na vila depois que você vence Manboroth no nível 3 (a missão opcional das ruínas Manbo, três vitórias). Dois jogos perfeitos seguidos num nível liberam o próximo.
+> Salve antes de cada tentativa: o minério é gasto mesmo se errar. Treine com Hard Iron e só depois gaste o raro.
+- Divinely Dangerous (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag minijogo
+> Bronze · Consiga uma arma Divina.
+> Na forja no nível 2 ou superior, ofereça um Mithril e não erre nenhuma batida. Mithril cai de Dodonga, Majidonga e Kacchindonga e também pode sair no minijogo do Kon Kimpon.
+- Demonically Dangerous (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag minijogo
+> Bronze · Consiga uma arma Demoníaca.
+> Na forja no nível 3, ofereça uma Adamanman e não erre nenhuma batida. A pedra cai de Dodonga e dos parentes dele em nível alto.
+# Mapas de evolução (3)
+> Cada classe tem o seu mapa na árvore Mater. Vá abrindo os espaços durante a história: gastar material aqui também adianta os Rarepons finais.
+> As fontes divergem: uma pede os 16 espaços do mapa, outra só as duas memórias de classe. Priorize as memórias; se o troféu não cair, complete o resto do mapa.
+- Tatepons FTW! (PATAPON2)
+> @ico 🥇
+> @tag Ouro
+> Ouro · Libere todas as memórias do mapa de evolução dos Tatepons.
+> Memória do Dekapon: crie um Tatepon Wanda (caminho Buhyokko, Wanda).
+> Memória do Robopon: crie um Tatepon Kanokko (caminho Buhyokko, Wanda, Chigyobi, Kanokko).
+- Fear the Spear (PATAPON2)
+> @ico 🥇
+> @tag Ouro
+> Ouro · Libere todas as memórias do mapa de evolução dos Yaripons.
+> Memória do Kibapon: crie um Yaripon Pyopyo.
+> Memória do Toripon: crie um Yaripon Sabara (precisa de Pyopyo, Nyontama, Fumya, Chiku, Uhoho e Koppen).
+- Danger From a Distance (PATAPON2)
+> @ico 🥇
+> @tag Ouro
+> Ouro · Libere todas as memórias do mapa de evolução dos Yumipons.
+> Memória do Megapon: crie um Yumipon Menyokki (precisa de Pyopyo e Buhyokko).
+> Memória do Mahopon: crie um Yumipon Koppen (precisa de Pyopyo, Fumya e Uhoho).
+# Rarepons finais (3)
+> A parte longa. O nome do troféu é o do Rarepon já no nível 10. Gaste tudo em uma unidade por Rarepon, nunca espalhe material.
+> Material raro cai quando o chefe cambaleia. Monte um exército de Menyokki (nível 5 ou mais): têm a maior chance de fazer cambalear. Yaripons no ataque, Yumipons atrás e Kibapons para recolher. Arma fraca de propósito alonga a luta e rende mais. Só não use Menyokki contra fogo.
+- Ultimate Rarepon: Babassa (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag farm
+> Bronze · Consiga um Rarepon Babassa.
+> É o Sabara no nível 10. Abre a partir de Chiku e Koppen. Aproveite o Sabara do mapa dos Yaripons (Fear the Spear).
+> Num Yaripon, o último nível pede perto de 15 Adamanman, 15 Nazozo Fang, 12 carnes, 6 Dodeka Bone e 2.750 Ka-ching.
+- Ultimate Rarepon: Mogyugyu (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag farm
+> Bronze · Consiga um Rarepon Mogyugyu.
+> É o Mogyu no nível 10. Abre a partir de Mofu e Kanokko. Combina com um Tatepon, que já passou pelo Kanokko no mapa dele.
+- Ultimate Rarepon: Wagyanba (PATAPON2)
+> @ico 🥉
+> @tag Bronze
+> @tag farm
+> Bronze · Consiga um Rarepon Wagyanba.
+> É o Gyaba no nível 10, o mais caro e o troféu mais raro do Patapon 2 (2,3%). Abre a partir de Mofu, Mashu e Koppen. Combina com um Yumipon, que já passou pelo Koppen e pelo Menyokki.
+# Onde cai cada material
+> Bata no chefe certo. Níveis mais altos do chefe soltam material melhor.
+- Minério (Mithril, Adamanman): Dodonga, Majidonga, Kacchindonga
+> Majidonga aparece em dia de neblina e Kacchindonga em dia de neve. Usado por Yaripon, Tatepon, Yumipon e Kibapon.
+- Carne: Manboth e Manboroth
+> Usada por Yaripon, Tatepon e Dekapon.
+- Presas: Centura e Darantula
+> Darantula abre ao matar um Babatto no monte Gonrok. Usadas por Yaripon, Tatepon, Yumipon e Dekapon.
+- Ossos: Mochichichi e Fennichi
+> Usados por Yaripon, Yumipon, Kibapon e Dekapon.
+- Couro: Garuru
+> Usado por Tatepon, Kibapon, Dekapon e Robopon.
+- Vegetais: Zaknel
+> Usados por Megapon, Toripon, Robopon e Mahopon.
+- Sementes: Shookle
+> Usadas por Toripon e Mahopon.
+- Ligas: Kanogias e a forja do Ton Kampon
+> Usadas por Megapon, Toripon, Robopon e Mahopon.
+# Patapon 1 (17)
+> Prontos: os graus do seu perfil na PSN (1 ouro, 3 pratas, 13 bronzes) batem com esta parte inteira.
+[x] Patapons Come Home (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Termine a primeira missão.
+[x] Fleeting Guardian (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Dodonga.
+[x] Dauntless Dragon (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Majidonga.
+[x] Desert Behemoth (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Zaknel.
+[x] Guardian of Knell (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Dokaknel.
+[x] Mythical Stone Goliath (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Gaeen.
+[x] Guardian of Ancestral Heritage (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Dogaeen.
+[x] Volcano Guardian (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Ciokina.
+[x] Claws of Guchoppa (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Cioking.
+[x] Kharma's Pet (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Shookle.
+[x] The Dark Palace Guardian (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Derrote Shooshookle.
+[x] Servant of Darkness (PATAPON1)
+> @ico 🥇
+> @tag Ouro
+> Ouro · Derrote Gorl.
+[x] Slow But Strong (PATAPON1)
+> @ico 🥈
+> @tag Prata
+> Prata · Crie um Ultra Rarepon Mogyuun.
+[x] The Rarest Rarepon (PATAPON1)
+> @ico 🥈
+> @tag Prata
+> Prata · Crie um Ultra Rarepon Baasara.
+[x] Collect Them All! (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Use cada tipo de unidade pelo menos uma vez.
+[x] Divine Collection (PATAPON1)
+> @ico 🥈
+> @tag Prata
+> Prata · Consiga 9 itens Divinos.
+[x] Fever Pitch (PATAPON1)
+> @ico 🥉
+> @tag Bronze
+> Bronze · Fique em Fever por um minuto.

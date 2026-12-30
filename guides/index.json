@@ -6,5 +6,7 @@
   {"file": "gta6-100.txt", "game": "GTA VI", "name": "2 · 100% Completo (checklist)", "rev": 2},
   {"file": "gta6-desafios.txt", "game": "GTA VI", "name": "3 · Desafios (70 de 80)", "rev": 2},
   {"file": "gta6-strangers.txt", "game": "GTA VI", "name": "4 · Strangers & Freaks", "rev": 2},
-  {"file": "gta6-colecionaveis.txt", "game": "GTA VI", "name": "5 · Colecionáveis e atividades", "rev": 2}
+  {"file": "gta6-colecionaveis.txt", "game": "GTA VI", "name": "5 · Colecionáveis e atividades", "rev": 2},
+  {"file": "tainted-grail-trofeus.txt", "game": "Tainted Grail: The Fall of Avalon", "name": "Troféus até a Platina", "rev": 1},
+  {"file": "patapon2-trofeus.txt", "game": "Patapon 2", "name": "Troféus até a Platina", "rev": 1}
 ]

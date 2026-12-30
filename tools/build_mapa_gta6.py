@@ -60,9 +60,10 @@ def main():
                               shot.replace('screenshots/', '') if re.fullmatch(r'screenshots/[\w.-]+', shot) else ''])
         groups.append({'id': k['key'], 's': k['group'], 't': pt['kinds'].get(k['key'], k['name']), 'c': ids, **({'d': 1} if k['key'] in PADRAO else {})})
     out = {
-        'nome': 'Leonida', 'fonte': 'Open GTA 6 Map (CC BY 4.0)', 'url': 'https://github.com/fbritoferreira/gta6',
-        'tiles': BASE + '/tiles/day/{z}/{z},{y},{x}.webp', 'fotos': BASE + '/screenshots/', 'pins': 'icons/mapa/gta6/',
-        'minZoom': 0, 'maxZoom': 7, 'nativeZoom': 5, 'fundo': '#2389ad', 'limites': [[-820, 120], [-170, 690]], 'inicio': [-455, 505, 2],
+        'nome': 'Leonida', 'fonte': 'Mapa: Rockstar Games, via gta6map.city', 'url': 'https://gta6map.city/map/full/',
+        'fonte2': 'Locais: Open GTA 6 Map (CC BY 4.0)', 'url2': 'https://github.com/fbritoferreira/gta6',
+        'tiles': 'mapas/gta6/{z}/{y},{x}.webp', 'limTiles': [[-788.125, 183.875], [-187.875, 610.625]], 'fotos': BASE + '/screenshots/', 'pins': 'icons/mapa/gta6/',
+        'minZoom': 0, 'maxZoom': 7, 'nativeZoom': 4, 'foco': 5, 'fundo': '#2f90b0', 'limites': [[-820, 120], [-170, 690]], 'inicio': [-455, 505, 2],
         'sections': [{'id': g, 't': pt['groups'].get(g, g)} for g in cat['groups']], 'groups': groups, 'cats': cats, 'locs': saida,
     }
     assert len(saida) == len({l[0] for l in saida}) == len(locs)

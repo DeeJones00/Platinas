@@ -623,6 +623,8 @@ async function loadWikiCovers() {
 }
 // Jogos que o usuario diz ter terminado mesmo sem todos os trofeus (nomes iguais aos de data/psn.json).
 const FINALIZADOS = [];
+// Jogos que o usuario diz ter largado. Platina ou 100% tem prioridade sobre esta lista.
+const ABANDONADOS = [];
 function vitrine() {
   title.textContent = 'Platinas';
   const tot = { platina: 0, ouro: 0, prata: 0, bronze: 0 };
@@ -665,11 +667,13 @@ function vitrine() {
   let shelves;
   if (psn) {
     const fim = (x) => !x.plat && ((x.total > 0 && x.done === x.total) || FINALIZADOS.includes(x.src.name));
+    const larg = (x) => !x.plat && !fim(x) && ABANDONADOS.includes(x.src.name);
     const grp = [
-      ['Em andamento', items.filter((x) => !x.plat && !fim(x) && x.done > 0).sort(byName)],
+      ['Em andamento', items.filter((x) => !x.plat && !fim(x) && !larg(x) && x.done > 0).sort(byName)],
       ['Finalizados', items.filter(fim).sort(byName)],
       ['Platinados', items.filter((x) => x.plat).sort(byName)],
-      ['Sem troféus ainda', items.filter((x) => !x.plat && !fim(x) && !x.done).sort(byName)],
+      ['Sem troféus ainda', items.filter((x) => !x.plat && !fim(x) && !larg(x) && !x.done).sort(byName)],
+      ['Abandonados', items.filter(larg).sort(byName)],
     ];
     let i = 0;
     shelves = grp.filter(([, l]) => l.length).map(([t, l]) => secHtml(t, l.length, l.map((x) => card(x, i++)).join(''))).join('');

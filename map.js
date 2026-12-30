@@ -16,9 +16,13 @@
 
   async function loadData() {
     if (D) return;
-    const r = await fetch('data/leonida.json');
-    if (!r.ok) throw new Error('dados');
-    const d = await r.json();
+    // Os dados do mapa não vão para o repositório: ficam só no aparelho (importados uma vez).
+    let d = await get('meta', 'mapdata').catch(() => null);
+    if (!d) {
+      const r = await fetch('data/leonida.json').catch(() => null);
+      if (!r || !r.ok) return;
+      d = await r.json();
+    }
     byCat = new Map(); locById = new Map(); catGroup = new Map();
     d.locs.forEach((l) => {
       locById.set(l[0], l);
@@ -255,10 +259,30 @@
   }
 
   // ---- montagem ----
+  const okData = (d) => d && Array.isArray(d.locs) && d.locs.length && d.cats && d.markers && Array.isArray(d.groups) && Array.isArray(d.sections) && Array.isArray(d.start)
+    && /^https:\/\/tiles\.mapgenie\.io\/[\w\-./{}]+$/.test(d.tiles) && /^https:\/\/media\.mapgenie\.io\/[\w\-./]+$/.test(d.atlas && d.atlas.url);
+  function askData(view) {
+    view.innerHTML = `<div class="empty mapimport"><h2>Falta o arquivo do mapa</h2>
+      <p>Carregue uma vez o arquivo <b>leonida.json</b>. Ele fica guardado só neste aparelho.</p>
+      <label class="primary">Escolher arquivo<input id="mapfile" type="file" accept=".json,application/json" hidden></label></div>`;
+    $('#mapfile').onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const d = JSON.parse(await f.text());
+        if (!okData(d)) throw new Error('formato');
+        await put('meta', 'mapdata', d);
+      } catch { toast('Arquivo inválido: use o leonida.json.'); e.target.value = ''; return; }
+      start(view);
+    };
+  }
+
   async function start(view) {
     stop();
     view.innerHTML = '<p class="empty maploading">Carregando mapa…</p>';
-    await loadData(); await loadState();
+    await loadData();
+    if (!(route.name === 'home' && route.tab === 'mapa')) return;
+    if (!D) return askData(view);
+    await loadState();
     if (!(route.name === 'home' && route.tab === 'mapa')) return;
     view.innerHTML = `<div class="mapwrap" id="mapwrap"><div id="lmap" aria-label="Mapa de Leonida (GTA VI)"></div>
       <div class="maptop"><input id="mapq" type="search" placeholder="Buscar local…" aria-label="Buscar local no mapa" autocomplete="off"><div id="mapres" hidden></div></div>

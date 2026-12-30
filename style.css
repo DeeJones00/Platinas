@@ -539,3 +539,6 @@ body.maptab main{position:fixed;left:0;right:0;top:0;bottom:calc(56px + env(safe
 .leaflet-bar a:focus-visible{outline:2px solid var(--blue-hi);outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){.mk .mpin,.sw,.sw::after,.mgt .chev{transition:none!important}}
 #maphint{left:10px;transform:none;max-width:calc(100% - 84px);white-space:normal;text-align:left;top:calc(env(safe-area-inset-bottom) * 0 + env(safe-area-inset-top) + 64px)}
+
+.mapimport{padding:48px 24px;text-align:center}
+.mapimport label{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer}

@@ -335,7 +335,7 @@ function sheet(titulo, opcoes) {
   };
   document.body.appendChild(bg);
 }
-const curTab = () => { try { const t = sessionStorage.getItem('tab'); return t === 'vitrine' || t === 'mapa' ? t : 'guias'; } catch { return 'guias'; } };
+const curTab = () => { try { const t = sessionStorage.getItem('tab'); return t === 'vitrine' ? t : 'guias'; } catch { return 'guias'; } };
 const lastRead = () => { try { return JSON.parse(localStorage.getItem('lastRead') || 'null'); } catch { return null; } };
 
 // ---------- Navegacao ----------
@@ -370,14 +370,16 @@ function applyTheme() {
 function render() {
   clearTimeout(toastTimer);
   const tt = $('#toast'); if (tt) tt.classList.remove('show');
-  back.hidden = route.name === 'home' || route.name === 'game';
-  document.querySelector('body > header').style.display = route.name === 'home' || route.name === 'game' ? 'none' : '';
+  back.hidden = ['home', 'game', 'map'].includes(route.name);
+  document.querySelector('body > header').style.display = ['home', 'game', 'map'].includes(route.name) ? 'none' : '';
   if (route.name === 'home' && !route.tab) route.tab = curTab();
   tabbar();
   actions.innerHTML = '';
   $('#hbar').innerHTML = '';
   applyTheme();
-  ({ home, game: gameView, edit, read }[route.name])();
+  if (window.mapaStop) window.mapaStop();
+  document.body.classList.toggle('maptab', route.name === 'map');
+  ({ home, game: gameView, map: mapView, edit, read }[route.name])();
 }
 
 // Icones dos botoes (SVG de traco, herdam a cor do texto)
@@ -612,7 +614,7 @@ function tabbar() {
   if (!el) { el = document.createElement('nav'); el.id = 'tabbar'; el.setAttribute('aria-label', 'Seções'); document.body.appendChild(el); }
   el.hidden = false;
   document.body.classList.add('hastabs');
-  el.innerHTML = [['guias', 'Guias'], ['vitrine', 'Vitrine'], ['mapa', 'Mapa']].map(([k, t]) =>
+  el.innerHTML = [['guias', 'Guias'], ['vitrine', 'Vitrine']].map(([k, t]) =>
     `<button data-tab="${k}"${route.tab === k ? ' class="on" aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[k]}</svg><span>${t}</span></button>`).join('');
   el.querySelectorAll('button').forEach((b) => (b.onclick = () => { if (route.tab !== b.dataset.tab) go({ name: 'home', tab: b.dataset.tab }); }));
 }
@@ -623,8 +625,6 @@ function contCard() {
   return `<a class="cont" href="#" data-id="${g.id}"><span class="k">Continuar</span><b>${esc(g.name.replace(/^\d+\s*·\s*/, ''))}</b><span class="sub">${esc(g.game)}${s.t ? ` · ${s.d}/${s.t}` : ''}</span>${s.t ? `<div class="thin"><i style="width:${s.pct}%"></i></div>` : ''}</a>`;
 }
 function home() {
-  if (route.tab !== 'mapa') document.body.classList.remove('maptab');
-  if (route.tab === 'mapa') return mapaTab();
   if (route.tab === 'vitrine') return vitrine();
   title.textContent = 'Platinas';
   const names = [...new Set(Object.values(guides).map((g) => g.game).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
@@ -664,10 +664,12 @@ function gameView() {
       <button class="back" id="vback" aria-label="Voltar">${BACK_SVG}</button>
       <div class="art${cap ? '' : ' no-art'}">${art}</div>
       <div class="meta"><h1>${esc(game)}</h1><div class="row">${sub}</div></div></div>
+    ${MAPAS[game] ? `<nav class="guides"><a class="guide mapa" href="#" id="vmapa"><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS.mapa}</svg><span class="n">Mapa interativo</span><span class="ch" aria-hidden="true">›</span></a></nav>` : ''}
     <h2>Guias</h2>
     ${gs.length ? `<nav class="guides">${lista}</nav>` : '<p class="empty">Pasta vazia.</p>'}`;
   $('#vback').onclick = () => go({ name: 'home', tab: route.from });
-  view.querySelectorAll('.guide').forEach((c) => (c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: route.from }); }));
+  if ($('#vmapa')) $('#vmapa').onclick = (e) => { e.preventDefault(); go({ name: 'map', game, from: route.from }); };
+  view.querySelectorAll('.guide[data-id]').forEach((c) => (c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: route.from }); }));
 }
 
 // ---------- Editor ----------
@@ -1049,24 +1051,42 @@ async function importBackup(text) {
   await saveGames(); go({ name: 'home' });
 }
 
-// ---------- Aba Mapa: o mapa interativo do MapGenie dentro do app (filtros e dados sao deles) ----------
-const MAPAS = [
-  ['GTA VI', [['Leonida', 'grand-theft-auto-6/maps/leonida']]],
-  ['The Witcher 3', [['Velen e Novigrad', 'witcher-3/maps/velen-novigrad'], ['Skellige', 'witcher-3/maps/skellige'], ['Pomar Branco', 'witcher-3/maps/white-orchard'],
-    ['Kaer Morhen', 'witcher-3/maps/kaer-morhen'], ['Toussaint', 'witcher-3/maps/toussaint'], ['Vizima', 'witcher-3/maps/vizima-palace'],
-    ['Ilha das Brumas', 'witcher-3/maps/isle-of-mists'], ['Fablesfera', 'witcher-3/maps/fablesphere']]],
-];
-function mapaTab() {
+// ---------- Mapa do jogo: abre so pela tela do proprio jogo ----------
+// 'dados' = mapa do app (map.js + data/mapa-<chave>.json, com marcacao propria); 'web' = mapas do MapGenie incorporados.
+const MAPAS = {
+  'GTA VI': { dados: 'gta6' },
+  'The Witcher 3': { web: [['Pomar Branco', 'white-orchard'], ['Velen e Novigrad', 'velen-novigrad'], ['Skellige', 'skellige'], ['Kaer Morhen', 'kaer-morhen'], ['Toussaint', 'toussaint'],
+    ['Palácio de Vizima', 'vizima-palace'], ['Ilha das Brumas', 'isle-of-mists'], ['Fablesfera', 'fablesphere']].map(([t, p]) => [t, 'witcher-3/maps/' + p]) },
+};
+const loadScript = (src) => new Promise((ok, fail) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); };
+  document.head.appendChild(s);
+});
+async function mapView() {
+  const game = route.game, m = MAPAS[game], aqui = route, voltar = () => go({ name: 'game', game, from: aqui.from });
   title.textContent = 'Mapa';
-  document.body.classList.add('maptab');
-  const all = MAPAS.flatMap(([, l]) => l.map((m) => m[1]));
-  let cur = all[0];
-  try { const v = localStorage.getItem('mapsel'); if (all.includes(v)) cur = v; } catch { /* sem storage */ }
-  view.innerHTML = `<div class="mapembed"><div class="mapbar"><select id="mapsel" aria-label="Escolher mapa">${MAPAS.map(([g, l]) =>
-    `<optgroup label="${g}">${l.map(([t, p]) => `<option value="${p}"${p === cur ? ' selected' : ''}>${g} · ${t}</option>`).join('')}</optgroup>`).join('')}</select></div>
-    ${navigator.onLine ? '<iframe id="mapframe" title="Mapa interativo (MapGenie)" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>' : '<p class="empty">O mapa precisa de internet.</p>'}</div>`;
-  const frame = $('#mapframe');
-  const load = () => { if (frame) frame.src = `https://mapgenie.io/${$('#mapsel').value}`; };
+  if (!m) return voltar();
+  if (m.web) return mapaWeb(m.web, voltar);
+  view.innerHTML = '<p class="empty maploading">Carregando mapa…</p>';
+  try {
+    if (!document.querySelector('link[href^="vendor/leaflet"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/leaflet/leaflet.css'; document.head.prepend(l); }
+    if (!window.L) await loadScript('vendor/leaflet/leaflet.js');
+    if (!window.mapaStart) await loadScript('map.js');
+    if (route === aqui) await window.mapaStart(view, m.dados, voltar);
+  } catch {
+    if (route !== aqui) return;
+    view.innerHTML = '<div class="maperr"><b>Não foi possível abrir o mapa.</b><span>Verifique a conexão e tente de novo.</span><button class="primary" id="maprety">Tentar de novo</button><button id="mapsai">Voltar</button></div>';
+    $('#maprety').onclick = render; $('#mapsai').onclick = voltar;
+  }
+}
+function mapaWeb(lista, voltar) {
+  let cur = lista[0][1];
+  try { const v = localStorage.getItem('mapsel'); if (lista.some((l) => l[1] === v)) cur = v; } catch { /* sem storage */ }
+  view.innerHTML = `<div class="mapembed"><div class="mapbar"><button id="mapback" aria-label="Voltar">${BACK_SVG}</button><select id="mapsel" aria-label="Escolher região">${lista.map(([t, p]) => `<option value="${p}"${p === cur ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+    ${navigator.onLine ? '<iframe id="mapframe" title="Mapa interativo (MapGenie)" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>' : '<p class="empty">Este mapa precisa de internet.</p>'}</div>`;
+  const frame = $('#mapframe'), load = () => { if (frame) frame.src = `https://mapgenie.io/${$('#mapsel').value}`; };
+  $('#mapback').onclick = voltar;
   $('#mapsel').onchange = () => { try { localStorage.setItem('mapsel', $('#mapsel').value); } catch { /* sem storage */ } load(); };
   load();
 }

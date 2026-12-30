@@ -1,10 +1,12 @@
 # Platinas
 
-PWA to read game guides and strike items off while playing. Plain HTML/CSS/JS, no build step. Data stays in the browser (`localStorage`) and works offline.
+PWA to read game guides and strike items off while playing. Plain HTML/CSS/JS, no build step. Works offline: data lives on the device (IndexedDB) and progress syncs to a small server when there is a connection.
 
 ## Structure
 
-Games are folders. Each folder holds guides. Inside a guide, groups open and close (closed by default) and show a done/total counter. Tap the checkbox to strike an item; tap the item text (or the info icon) to read its detail. Open groups and progress are remembered. Data lives in IndexedDB on the device.
+Games are folders. Each folder holds guides. Inside a guide, groups open and close (closed by default) and show a done/total counter. Tap the checkbox to strike an item; tap the item text (or the info icon) to read its detail. Open groups and progress are remembered.
+
+The home screen has two tabs: **Guias** (the games with guides) and **Vitrine** (the trophy showcase, from `data/psn.json`). Some games also have a map, opened only from that game's screen.
 
 ## Guide format (text)
 
@@ -12,7 +14,7 @@ Games are folders. Each folder holds guides. Inside a guide, groups open and clo
 - `- text` is an item you can strike (a bare line works too, `[x] text` starts it done)
 - `> text` is detail for the item above it (or for the group, before its first item)
 
-Use "Importar" to load a `.txt` guide or a `.json` backup. "Backup" downloads everything, progress included.
+The app has no import or management buttons. To add a guide, put the `.txt` in `guides/` and list it in `guides/index.json`; raise `rev` when an existing guide changes.
 
 ## Steam guide converter
 
@@ -38,17 +40,27 @@ The Gwent cards and players are not in the main guide: `tools/strip_gwent.py` re
 
 Trophy items that finish a character questline are linked to the matching quest in guide 4, and the story trophy to "Story Completion" in guide 2. Location names and descriptions stay in English, as in the source. The script prints a count check for every list.
 
+## Tainted Grail and Patapon 2
+
+`tools/build_avalon.py` builds `guides/tainted-grail-trofeus.txt` (66 PS5 trophies, missable ones flagged). `guides/patapon2-trofeus.txt` (Patapon 1+2 Replay, 38 trophies) is written by hand.
+
+## Maps
+
+`map.js` (Leaflet, in `vendor/`) shows the maps listed in `MAPAS` in `app.js`. Locations are in `data/mapa-*.json`, images in `mapas/`, pins in `icons/mapa/`. They are built by `tools/build_mapa_*.py`, `tools/tiles_*.py` and `tools/icones_*`. Regions without a usable map are lists to tick.
+
 ## Themes
 
-Each game has its own look, picked by the game name (`themeOf` in `app.js`): The Witcher 3 (steel, red, gold), GTA VI (Vice City sunset) and a PlayStation-style home screen with a game row, a progress ring and the selected game panel. The CSS uses shadcn/ui-style tokens (card, badge, progress, radius) in plain CSS; the app has no build step, so shadcn itself (React and Tailwind) is not used.
+Each game has its own look, picked by the game name (`themeOf` in `app.js`): The Witcher 3 (steel, red, gold), GTA VI (Vice City sunset), Tainted Grail (stone, blood, parchment), Patapon 2 (flat sunset) and a PlayStation-style home screen. The CSS uses shadcn/ui-style tokens (card, badge, progress, radius) in plain CSS; the app has no build step, so shadcn itself (React and Tailwind) is not used.
 
 ## Progress safety
 
-Marks are stored with stable keys (item title + occurrence), so a guide update that moves items does not lose them. The app keeps up to 6 automatic copies of the progress (one per 6 hours, restore via Backup > "restaurar"), asks the browser for persistent storage, and "Backup" > "baixar" saves a file.
+Marks are stored with stable keys (item title + occurrence), so a guide update that moves items does not lose them. The app keeps up to 6 automatic copies of the progress on the device (one per 6 hours) and asks the browser for persistent storage. If the device refuses to save a mark, the app says so.
+
+Progress also syncs on its own to a Cloudflare Worker with a D1 database (`servidor/`), about a second after each mark. It is a three-way merge (this device, the server, the last sync), so two devices can mark at the same time. If the server does not answer, the app tries again after 30 seconds, then at growing intervals up to 5 minutes. The server keeps the last 200 versions. Automated tests must block `*.workers.dev`, so they never touch the real progress.
 
 ## Bundled guides
 
-Files listed in `guides/index.json` are imported automatically the first time the app opens (a guide you delete is not re-imported). The Witcher 3 text in `guides/` belongs to its author; it is included here by the repo owner's choice.
+Files listed in `guides/index.json` are imported automatically the first time the app opens (a guide deleted on the device is not re-imported). The Witcher 3 text in `guides/` belongs to its author; it is included here by the repo owner's choice.
 
 ## Deploy on GitHub Pages
 

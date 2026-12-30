@@ -1026,16 +1026,24 @@ async function gerarCodigo() {
   if (window.CompressionStream) { try { return { o, txt: 'PLATINAS1:' + b64(await viaStream(u8, new CompressionStream('gzip'))) + ':FIM' }; } catch { /* sem suporte */ } }
   return { o, txt: 'PLATINAS0:' + b64(u8) + ':FIM' };
 }
+// Tolera o que apps de notas fazem com o texto: espacos e caracteres invisiveis, virar link (%2B), perder o comeco ou o "FIM".
+// Codigo realmente cortado ou alterado continua recusado (o gzip confere tamanho e soma).
 async function lerCodigo(txt) {
-  const m = /PLATINAS([01]):([A-Za-z0-9+/=]+):FIM/.exec(String(txt).replace(/\s+/g, ''));
-  if (!m) throw new Error('Código incompleto. Copie do começo (PLATINAS) até o fim (FIM).');
+  let t = String(txt);
+  if (/%(2[BF]|3[AD])/i.test(t)) t = t.replace(/%(2[BF]|3[AD])/gi, (x) => decodeURIComponent(x));
+  t = t.replace(/[\s\p{Cf}\p{Cc}]+/gu, '');
+  const m = /PLATINAS([01]):?/i.exec(t), i = m ? m.index + m[0].length : t.search(/H4sI|eyJ2Ijox/);
+  const detalhe = `Recebi ${fmt(t.length)} caracteres, ${/:FIM/i.test(t) ? 'com' : 'sem'} o FIM.`;
+  if (i < 0) throw new Error(`Não achei um código do Platinas aqui. ${detalhe}`);
+  const corpo = /^[A-Za-z0-9+/]*/.exec(t.slice(i))[0], gz = m ? m[1] === '1' : corpo.startsWith('H4sI');
+  if (gz && !window.DecompressionStream) throw new Error('Este iPhone não abre o código compactado. Atualize o iOS ou me avise.');
   try {
-    let u8 = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
-    if (m[1] === '1') u8 = await viaStream(u8, new DecompressionStream('gzip'));
+    let u8 = Uint8Array.from(atob(corpo), (c) => c.charCodeAt(0));
+    if (gz) u8 = await viaStream(u8, new DecompressionStream('gzip'));
     const o = JSON.parse(new TextDecoder().decode(u8));
     if (o.v !== 1 || !o.p || !o.m) throw 0;
     return o;
-  } catch { throw new Error('Este código está danificado. Copie de novo no app antigo.'); }
+  } catch { throw new Error(`O código chegou incompleto ou alterado. ${detalhe} Copie a nota inteira de novo.`); }
 }
 const contaCodigo = (o) => ({ guias: Object.values(o.p).reduce((s, k) => s + k.length, 0), mapa: Object.values(o.m).reduce((s, k) => s + k.length, 0) });
 async function restaurarCodigo(o) {
@@ -1074,8 +1082,9 @@ async function guardar() {
   bg.innerHTML = `<div class="sheet guardar" role="dialog" aria-modal="true" aria-label="Guardar progresso"><h3>Guardar progresso</h3>
     <p id="gdres">Preparando…</p>
     <button id="gdshare" class="primary" disabled>Salvar no Notas</button><button id="gdcopy" disabled>Copiar código</button>
-    <h3>Restaurar</h3><textarea id="gdtxt" placeholder="Cole aqui o código" aria-label="Código do progresso" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-    <p id="gdmsg" role="status"></p><button id="gdok" hidden></button><button class="cancel">Fechar</button></div>`;
+    <h3>Restaurar</h3><button id="gdcolar">Colar código</button>
+    <p id="gdmsg" role="status"></p><button id="gdok" class="primary" hidden></button>
+    <textarea id="gdtxt" placeholder="Ou cole aqui" aria-label="Código do progresso" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><button class="cancel">Fechar</button></div>`;
   const q = (s) => bg.querySelector(s), close = () => bg.remove();
   bg.onclick = (e) => { if (e.target === bg) close(); };
   bg.onkeydown = (e) => { if (e.key === 'Escape') close(); };
@@ -1091,7 +1100,15 @@ async function guardar() {
       const o = await lerCodigo(v); if (eu !== vez) return;
       lido = o; q('#gdmsg').textContent = `Código de ${new Date(o.t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}: ${plural(o)}.`;
       b.textContent = 'Restaurar'; b.hidden = false;
+      q('#gdtxt').blur(); b.scrollIntoView({ block: 'center' }); // fecha o teclado, que cobriria o botao
     } catch (err) { if (eu === vez) q('#gdmsg').textContent = err.message; }
+  };
+  q('#gdcolar').onclick = async () => {
+    try {
+      const v = await navigator.clipboard.readText();
+      if (!v.trim()) { q('#gdmsg').textContent = 'Nada copiado. Copie o código no Notas primeiro.'; return; }
+      q('#gdtxt').value = v; q('#gdtxt').oninput({ target: q('#gdtxt') });
+    } catch { q('#gdmsg').textContent = 'O iPhone não deixou colar por aqui. Segure o dedo no campo abaixo e toque em Colar.'; }
   };
   q('#gdok').onclick = async (e) => {
     if (!lido) return;

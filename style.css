@@ -584,3 +584,11 @@ img[class*="tier-"]{object-fit:contain;flex:none}
 .gmeta .tr img{width:20px;height:20px}
 img.cup{width:26px;height:26px}
 @media (max-width:340px){.shelf-card .badge img[class*="tier-"]{width:20px;height:20px}.totals .t img{width:32px;height:32px}}
+
+/* guardar progresso */
+.guardar-link{display:block;margin:26px auto 8px;min-height:44px;padding:8px 16px;border:0;background:none;color:var(--mute);font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+.sheet.guardar{max-height:90vh;overflow:auto}
+.sheet.guardar p{margin:4px 2px 12px;font-size:.92rem;line-height:1.4;color:var(--fg);text-align:left}
+.sheet.guardar #gdmsg:empty{display:none}
+.sheet.guardar textarea{min-height:0;height:76px;font-size:16px}
+.sheet.guardar h3:not(:first-child){margin-top:16px}

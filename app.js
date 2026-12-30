@@ -219,11 +219,14 @@ async function init() {
   games = (await get('meta', 'games')) || [];
   try { const r = await fetch('data/psn.json'); if (r.ok) psn = await r.json(); } catch { psn = null; }
   if (psn) setTimeout(loadWikiCovers, 300);
+  const primeira = !Object.keys(guides).length; // app recem-instalado
   await snapshotProgress();
   await migrateOld();
   await syncLibrary();
   buildLinks();
   await reconcileLinks();
+  // marcacoes que ja vem nos guias: ao restaurar um codigo, um guia ainda intocado fica identico ao original
+  if (primeira) await put('meta', 'inicial', Object.fromEntries(Object.entries(progress).map(([id, p]) => [id, Object.keys(p.done)])));
   Object.values(guides).forEach((g) => g.game && !games.includes(g.game) && games.push(g.game));
   render();
 }
@@ -638,7 +641,8 @@ function home() {
     const tr = hd ? `<span class="tr">${cupSvg('', 'var(--plat)')}${hd.done}/${hd.total} troféus${hd.plat ? ' · platina' : ''}</span>` : '';
     return `<a class="gcard" href="#" data-game="${esc(game)}"><div class="gart${cap ? '' : ' no-art'}">${art}</div><div class="gmeta"><b>${esc(game)}</b><span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'} · ${d}/${t} itens</span>${t ? `<div class="thin"><i style="width:${Math.round((d / t) * 100)}%"></i></div>` : ''}${tr}</div><span class="ch" aria-hidden="true">›</span></a>`;
   }).join('');
-  view.innerHTML = `<header class="top"><span class="brand">Platinas</span></header>${contCard()}${cards ? `<div class="gcards">${cards}</div>` : '<p class="empty">Nenhum guia ainda.</p>'}`;
+  view.innerHTML = `<header class="top"><span class="brand">Platinas</span></header>${contCard()}${cards ? `<div class="gcards">${cards}</div>` : '<p class="empty">Nenhum guia ainda.</p>'}<button class="guardar-link" id="guardar">Guardar progresso</button>`;
+  $('#guardar').onclick = guardar;
   const c = view.querySelector('.cont');
   if (c) c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: 'guias' }); };
   view.querySelectorAll('.gcard').forEach((a) => (a.onclick = (e) => { e.preventDefault(); go({ name: 'game', game: a.dataset.game, from: 'guias' }); }));
@@ -1006,49 +1010,107 @@ function read() {
   refreshCounts();
 }
 
-// ---------- Importar / backup ----------
-function importFile(game) {
-  const inp = document.createElement('input');
-  inp.type = 'file';
-  inp.accept = '.txt,.md,.json,text/plain,application/json';
-  inp.onchange = async () => {
-    const f = inp.files[0];
-    if (!f) return;
-    const text = await f.text();
-    if (f.name.endsWith('.json')) return importBackup(text);
-    const p = parse(text);
-    if (!p.total) return alert('Arquivo sem itens.');
-    const name = (prompt('Nome do guia:', f.name.replace(/\.\w+$/, '')) || '').trim();
-    if (!name) return;
-    const gm = game || (prompt('Jogo (pasta):') || 'Sem jogo').trim();
-    const g = { id: uid(), game: gm, name, tree: p.tree, notes: p.notes, total: p.total };
-    guides[g.id] = g;
-    progress[g.id] = { done: p.done, open: {} };
-    if (!games.includes(gm)) { games.push(gm); await saveGames(); }
-    await saveGuide(g); await saveProgress(g.id);
-    go({ name: 'game', game: gm });
+// ---------- Guardar progresso: um codigo de texto com tudo que foi marcado (guias e mapas) ----------
+// Serve para trocar de icone/aparelho sem perder nada. PLATINAS1 = gzip, PLATINAS0 = sem compressao; ambos em base64.
+// Restaurar so soma marcacoes. Excecao: guia intocado de app recem-instalado fica identico ao do codigo.
+const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s); };
+const viaStream = async (u8, st) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(st)).arrayBuffer());
+async function gerarCodigo() {
+  const pr = await all('progress'), meta = await all('meta'), o = { v: 1, t: Date.now(), p: {}, m: {}, g: {}, skip: meta.libSkip || [] };
+  Object.values(guides).forEach((g) => {
+    o.p[g.id] = doneKeys(g.tree, pr[g.id]?.done || {});
+    if (g.edited || !g.id.startsWith('lib-')) o.g[g.id] = g; // guias proprios ou editados vao inteiros
+  });
+  Object.keys(meta).filter((k) => k.startsWith('mapfound-')).forEach((k) => { o.m[k] = Object.keys(meta[k]); });
+  const u8 = new TextEncoder().encode(JSON.stringify(o));
+  if (window.CompressionStream) { try { return { o, txt: 'PLATINAS1:' + b64(await viaStream(u8, new CompressionStream('gzip'))) + ':FIM' }; } catch { /* sem suporte */ } }
+  return { o, txt: 'PLATINAS0:' + b64(u8) + ':FIM' };
+}
+async function lerCodigo(txt) {
+  const m = /PLATINAS([01]):([A-Za-z0-9+/=]+):FIM/.exec(String(txt).replace(/\s+/g, ''));
+  if (!m) throw new Error('Código incompleto. Copie do começo (PLATINAS) até o fim (FIM).');
+  try {
+    let u8 = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+    if (m[1] === '1') u8 = await viaStream(u8, new DecompressionStream('gzip'));
+    const o = JSON.parse(new TextDecoder().decode(u8));
+    if (o.v !== 1 || !o.p || !o.m) throw 0;
+    return o;
+  } catch { throw new Error('Este código está danificado. Copie de novo no app antigo.'); }
+}
+const contaCodigo = (o) => ({ guias: Object.values(o.p).reduce((s, k) => s + k.length, 0), mapa: Object.values(o.m).reduce((s, k) => s + k.length, 0) });
+async function restaurarCodigo(o) {
+  // copia de seguranca do que havia antes, no proprio aparelho
+  const meta = await all('meta');
+  await put('meta', 'antesRestaurar', { t: Date.now(), progress: await all('progress'), mapas: Object.fromEntries(Object.entries(meta).filter(([k]) => k.startsWith('mapfound-'))) });
+  const inicial = meta.inicial || {};
+  for (const [id, g] of Object.entries(o.g || {})) if (!guides[id]?.edited) { guides[id] = g; await saveGuide(g); }
+  const soOk = {};
+  for (const [id, ks] of Object.entries(o.p)) {
+    const g = guides[id]; if (!g) continue;
+    const pr = (progress[id] ||= { done: {}, open: {} }), quer = new Set(ks);
+    const intocado = inicial[id] && Object.keys(pr.done).sort().join() === [...inicial[id]].sort().join();
+    if (intocado) pr.done = {};
+    itemKeys(g.tree).forEach((k, n) => { if (quer.has(k)) pr.done[n] = 1; });
+    await saveProgress(id); soOk[id] = 1;
+  }
+  for (const [k, ids] of Object.entries(o.m)) {
+    if (!k.startsWith('mapfound-')) continue;
+    const cur = (await get('meta', k)) || {};
+    ids.forEach((id) => { cur[id] = 1; });
+    await put('meta', k, cur);
+  }
+  Object.values(guides).forEach((g) => g.game && !games.includes(g.game) && games.push(g.game));
+  await saveGames(); buildLinks(); await reconcileLinks();
+  // confere relendo do banco
+  const pr = await all('progress'), mt = await all('meta'); let ok = 0;
+  Object.entries(o.p).forEach(([id, ks]) => { if (!soOk[id]) return; const tem = new Set(doneKeys(guides[id].tree, pr[id].done)); ok += ks.filter((k) => tem.has(k)).length; });
+  Object.entries(o.m).forEach(([k, ids]) => { ok += ids.filter((id) => mt[k]?.[id]).length; });
+  const c = contaCodigo(o);
+  return { ok, total: c.guias + c.mapa };
+}
+async function guardar() {
+  const bg = document.createElement('div');
+  bg.className = 'sheet-bg';
+  bg.innerHTML = `<div class="sheet guardar" role="dialog" aria-modal="true" aria-label="Guardar progresso"><h3>Guardar progresso</h3>
+    <p id="gdres">Preparando…</p>
+    <button id="gdshare" class="primary" disabled>Salvar no Notas</button><button id="gdcopy" disabled>Copiar código</button>
+    <h3>Restaurar</h3><textarea id="gdtxt" placeholder="Cole aqui o código" aria-label="Código do progresso" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <p id="gdmsg" role="status"></p><button id="gdok" hidden></button><button class="cancel">Fechar</button></div>`;
+  const q = (s) => bg.querySelector(s), close = () => bg.remove();
+  bg.onclick = (e) => { if (e.target === bg) close(); };
+  bg.onkeydown = (e) => { if (e.key === 'Escape') close(); };
+  q('.cancel').onclick = close;
+  document.body.appendChild(bg);
+  const plural = (o) => { const c = contaCodigo(o); return `${fmt(c.guias)} itens dos guias e ${fmt(c.mapa)} do mapa`; };
+  let lido = null, vez = 0;
+  q('#gdtxt').oninput = async (e) => {
+    const v = e.target.value.trim(), eu = ++vez, b = q('#gdok');
+    b.hidden = true; lido = null; q('#gdmsg').textContent = '';
+    if (!v) return;
+    try {
+      const o = await lerCodigo(v); if (eu !== vez) return;
+      lido = o; q('#gdmsg').textContent = `Código de ${new Date(o.t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}: ${plural(o)}.`;
+      b.textContent = 'Restaurar'; b.hidden = false;
+    } catch (err) { if (eu === vez) q('#gdmsg').textContent = err.message; }
   };
-  inp.click();
-}
-
-function exportBackup() {
-  const blob = new Blob([JSON.stringify({ v: 2, games, guides, progress })], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'platinas-backup.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-}
-
-async function importBackup(text) {
-  let b;
-  try { b = JSON.parse(text); } catch { return alert('JSON inválido.'); }
-  if (!b.guides || !confirm('Restaurar backup? Guias com o mesmo id serão substituídos.')) return;
-  await snapshotProgress();
-  for (const g of Object.values(b.guides)) { guides[g.id] = g; await saveGuide(g); }
-  for (const [id, p] of Object.entries(b.progress || {})) { progress[id] = p; await saveProgress(id); }
-  (b.games || []).forEach((n) => !games.includes(n) && games.push(n));
-  await saveGames(); go({ name: 'home' });
+  q('#gdok').onclick = async (e) => {
+    if (!lido) return;
+    e.target.disabled = true;
+    try {
+      const r = await restaurarCodigo(lido);
+      q('#gdmsg').textContent = r.ok === r.total ? `✓ Tudo restaurado e conferido: ${fmt(r.ok)} de ${fmt(r.total)}.` : `Atenção: ${fmt(r.ok)} de ${fmt(r.total)} restaurados. Não apague o app antigo.`;
+      e.target.hidden = true; if (route.name === 'home') render(); await preparar();
+    } catch { q('#gdmsg').textContent = 'Não foi possível restaurar. Não apague o app antigo.'; }
+    e.target.disabled = false;
+  };
+  const preparar = async () => { try {
+    const { o, txt } = await gerarCodigo();
+    q('#gdres').textContent = `${plural(o)}. Guarde o código em um lugar seguro, como o Notas.`;
+    const copia = async () => { try { await navigator.clipboard.writeText(txt); toast('Código copiado.'); } catch { q('#gdtxt').value = txt; q('#gdtxt').select(); q('#gdmsg').textContent = 'Copie o texto selecionado acima.'; } };
+    q('#gdcopy').onclick = copia; q('#gdcopy').disabled = false;
+    if (navigator.share) { q('#gdshare').onclick = () => navigator.share({ text: txt }).catch((err) => { if (err.name !== 'AbortError') copia(); }); q('#gdshare').disabled = false; } else q('#gdshare').hidden = true;
+  } catch { q('#gdres').textContent = 'Não foi possível gerar o código.'; q('#gdshare').disabled = q('#gdcopy').disabled = true; } };
+  await preparar();
 }
 
 // ---------- Mapa do jogo: abre so pela tela do proprio jogo ----------

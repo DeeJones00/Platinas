@@ -1055,7 +1055,7 @@ async function importBackup(text) {
 // Dados em data/mapa-<chave>.json; jogos com varias regioes tem um arquivo por regiao. Ver map.js.
 const MAPAS = {
   'GTA VI': { dados: 'gta6' },
-  'The Witcher 3': { dados: 'witcher3', regioes: [['Pomar Branco', 'witcher3-white_orchard'], ['Velen e Novigrad', 'witcher3-velen'], ['Skellige', 'witcher3-skellige'], ['Kaer Morhen', 'witcher3-kaer_morhen'], ['Toussaint', 'witcher3-toussaint']] },
+  'The Witcher 3': { dados: 'witcher3', regioes: [['Pomar Branco', 'witcher3-white_orchard'], ['Velen e Novigrad', 'witcher3-velen'], ['Skellige', 'witcher3-skellige'], ['Kaer Morhen', 'witcher3-kaer_morhen'], ['Toussaint', 'witcher3-toussaint'], ['Terra dos mil contos', 'witcher3-mil_contos'], ['Ilha da Neblina', 'witcher3-ilha_neblina'], ['Palácio de Vizíma', 'witcher3-vizima']] },
 };
 const loadScript = (src) => new Promise((ok, fail) => {
   const s = document.createElement('script');

@@ -1,10 +1,10 @@
 // Service worker do Platinas: o app funciona offline depois da primeira abertura.
 // - Arquivos do app e guias: rede primeiro (sempre a versão nova), cache como reserva offline.
 // - Imagens das cartas (Fandom/Wikia/Wikipedia/PSNProfiles): cache primeiro, em um cache separado que não é apagado nas atualizações.
-const CACHE = 'platinas-v36';
+const CACHE = 'platinas-v37';
 const IMG = 'platinas-img';
 const MAPA = 'platinas-mapa', MAPA_MAX = 800; // imagens dos mapas: guarda so as ultimas, para nao encher o aparelho
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'guides/index.json', 'data/psn.json', 'data/mapa-gta6.json', 'data/mapa-witcher3-white_orchard.json', 'data/mapa-witcher3-velen.json', 'data/mapa-witcher3-skellige.json', 'data/mapa-witcher3-kaer_morhen.json', 'data/mapa-witcher3-toussaint.json', 'map.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icons/logo.png', 'icons/logo-gta6.svg', 'icons/logo-witcher.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'guides/index.json', 'data/psn.json', 'data/mapa-gta6.json', 'data/mapa-witcher3-white_orchard.json', 'data/mapa-witcher3-velen.json', 'data/mapa-witcher3-skellige.json', 'data/mapa-witcher3-kaer_morhen.json', 'data/mapa-witcher3-toussaint.json', 'data/mapa-witcher3-mil_contos.json', 'data/mapa-witcher3-ilha_neblina.json', 'data/mapa-witcher3-vizima.json', 'map.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icons/logo.png', 'icons/logo-gta6.svg', 'icons/logo-witcher.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));

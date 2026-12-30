@@ -562,3 +562,17 @@ body[data-theme=gta6] .mapfilt{background:#1a0a2b}
 #mapreg{grid-column:1/-1;min-height:46px;margin:0;border-radius:23px;padding:0 18px;background-color:rgba(7,11,22,.94);border:1px solid var(--line);color:#fff;font-weight:600}
 .comreg #maphint{top:calc(env(safe-area-inset-top) + 120px)}
 .comreg .leaflet-top.leaflet-right{top:calc(env(safe-area-inset-top) + 118px)}
+
+/* regiao sem mapa: lista para marcar */
+#maplista{position:absolute;inset:0;overflow:auto;padding:calc(env(safe-area-inset-top) + 122px) 14px calc(24px + env(safe-area-inset-bottom));background:var(--bg)}
+#maplista>*{max-width:620px;margin-inline:auto}
+#maplista p{color:var(--mute);font-size:.85rem;margin-block:0 12px}
+.mltit{align-self:center;font-size:1.05rem}
+.comreg:has(#maplista) .maptop{background:var(--bg);padding-bottom:8px}
+.mlrow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-bottom:10px;padding:12px 14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--fg)}
+.mlrow span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mlrow em{font-style:normal;font-size:.86rem;line-height:1.4;color:var(--mute);font-weight:400}
+.mlchk{flex:none;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--line);border-radius:8px;font-style:normal;font-weight:700}
+.mlrow.on .mlchk{background:var(--blue-hi);border-color:var(--blue-hi);color:#fff}
+.mlrow.on span>b{text-decoration:line-through;opacity:.7}
+#maplista a{color:var(--mute)}

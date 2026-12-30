@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Gera data/mapa-gta6.json e icons/mapa/gta6/*.webp a partir do Open GTA 6 Map.
+"""Gera data/mapa-gta6.json a partir do Open GTA 6 Map e baixa os pinos originais.
 
 Fonte: https://gta6.fbritoferreira.com (https://github.com/fbritoferreira/gta6), licenca CC BY 4.0.
 Mudancas: so os campos usados, textos em PT-BR do proprio projeto, categorias = tipo + subtipo.
 Os ids dos locais sao os da fonte: as marcacoes do usuario sao guardadas por id, nunca os altere.
-Rode na raiz do repositorio: python3 tools/build_mapa_gta6.py
+Rode na raiz do repositorio: python3 tools/build_mapa_gta6.py && python3 tools/icones_gta6.py /tmp/pinos_gta6
 """
 import collections, json, os, re, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -68,10 +68,10 @@ def main():
     }
     assert len(saida) == len({l[0] for l in saida}) == len(locs)
     json.dump(out, open('data/mapa-gta6.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    os.makedirs('icons/mapa/gta6', exist_ok=True)
+    os.makedirs('/tmp/pinos_gta6', exist_ok=True)  # originais: entrada de tools/icones_gta6.py, que deve rodar em seguida
 
     def baixa(p):
-        open('icons/mapa/gta6/%s.webp' % p, 'wb').write(get('icons/pins/%s.webp' % p))
+        open('/tmp/pinos_gta6/%s.webp' % p, 'wb').write(get('icons/pins/%s.webp' % p))
     with ThreadPoolExecutor(8) as ex:
         list(ex.map(baixa, usados))
     print(len(saida), 'locais;', len(cats), 'categorias;', len(groups), 'grupos;', len(usados), 'pinos; sem pino:',

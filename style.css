@@ -592,3 +592,29 @@ img.cup{width:26px;height:26px}
 .sheet.guardar #gdmsg:empty{display:none}
 .sheet.guardar textarea{min-height:0;height:76px;font-size:16px}
 .sheet.guardar h3:not(:first-child){margin-top:16px}
+
+/* ---- Tainted Grail: The Fall of Avalon (pedra, sangue e pergaminho) ---- */
+body[data-theme=avalon]{
+  --bg:#14110f;--card:#1f1a17;--card2:#2a231e;--line:#4b3e33;--line2:#30271f;
+  --fg:#f3ead9;--mute:#b5a48c;--steel:#e4d5b5;--red:#a3231c;--red-hi:#e0574a;--gold:#d8b25c;--ok:#7fc27a;
+  --well:#0c0a08;--well2:#181310;--edge:#8a7454;--press:#3a2f26;--goldline:#7a6030;--okline:#3c7040;
+  --hdr:rgba(20,17,15,.98);--glow:#4a1613;
+  --page:radial-gradient(900px 420px at 80% -80px,rgba(163,35,28,.38),transparent 60%),linear-gradient(180deg,#261a15 0,var(--bg) 480px);
+  --prim-bg:linear-gradient(#a3231c,#7a1814);--prim-line:#d06a52;--radius:8px;--theme-color:#14110f;
+}
+body[data-theme=avalon] .hero{background:#1c1512}
+body[data-theme=avalon] .hero::before{background:linear-gradient(180deg,#a3231c33,#14110f)}
+body[data-theme=avalon] .mapfilt{background:#1a1512}
+/* ---- Patapon 2 (por do sol chapado e silhuetas pretas) ---- */
+body[data-theme=patapon]{
+  --bg:#1c0f1f;--card:#2a1730;--card2:#38203f;--line:#6b3b52;--line2:#40233f;
+  --fg:#fff6e8;--mute:#d4b0ae;--steel:#ffe0b0;--red:#d9471f;--red-hi:#ff9a4a;--gold:#ffc23d;--ok:#7bd88f;
+  --well:#120914;--well2:#22122a;--edge:#b0697a;--press:#4c2a50;--goldline:#8f6420;--okline:#357a4c;
+  --hdr:rgba(28,15,31,.98);--glow:#7a2c1c;
+  --page:linear-gradient(180deg,#b8451c 0,#6e2430 170px,var(--bg) 460px);
+  --prim-bg:linear-gradient(#c93f1a,#a83012);--prim-line:#ff9a4a;--radius:18px;--theme-color:#1c0f1f;
+}
+body[data-theme=patapon] .hero{background:#6e2430}
+body[data-theme=patapon] .hero::before{background:linear-gradient(180deg,#f28a1c44,#1c0f1f)}
+.cover.has-logo[data-t=avalon],.gart.has-logo[data-t=avalon],.hero .art.has-logo[data-t=avalon]{background:radial-gradient(120% 90% at 50% 20%,#7a1d18 0,#2a1512 55%,#14110f 100%)}
+.cover.has-logo[data-t=patapon],.gart.has-logo[data-t=patapon],.hero .art.has-logo[data-t=patapon]{background:linear-gradient(180deg,#f28a1c,#c2321f 60%,#1c0f1f)}

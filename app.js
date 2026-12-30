@@ -624,7 +624,7 @@ async function loadWikiCovers() {
 // Jogos que o usuario diz ter terminado mesmo sem todos os trofeus (nomes iguais aos de data/psn.json).
 const FINALIZADOS = [];
 // Jogos que o usuario diz ter largado. Platina ou 100% tem prioridade sobre esta lista.
-const ABANDONADOS = [];
+const ABANDONADOS = ['Balatro', 'Blue Prince', 'Journey', 'LittleBigPlanet 3', 'Moving Out', 'Unravel Two'];
 function vitrine() {
   title.textContent = 'Platinas';
   const tot = { platina: 0, ouro: 0, prata: 0, bronze: 0 };

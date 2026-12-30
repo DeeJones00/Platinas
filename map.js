@@ -1,5 +1,6 @@
 // Mapa interativo de um jogo, com filtros por categoria e marcacao do que ja foi coletado ou feito.
 // Dados por jogo em data/mapa-<chave>.json (ver tools/build_mapa_*.py: fontes e licencas).
+// Regiao sem mapa ('lista'): os locais viram uma lista para marcar. Regiao com imagem unica: campo 'imagem' no lugar de 'tiles'.
 // Jogos com varias regioes tem um arquivo por regiao; os filtros sao comuns (campo 'filtro').
 // Marcacoes: IndexedDB meta 'mapfound-<chave>' = { idDoLocal: 1 }. Filtros: meta 'mapfilt-<chave>'.
 // Usa os globais do app.js (get, put, esc, toast, $, route) e o Leaflet carregado sob demanda.
@@ -148,7 +149,7 @@
     const ids = byCat.get(l[1]) || [], nf = ids.filter((x) => found[x[0]]).length, fd = !!found[l[0]];
     const desc = md(l[5]);
     el.hidden = false;
-    el.innerHTML = `<div class="mc-top">${iconHtml(l[1], 'big')}<div class="mc-ti"><b>${esc(l[4] || catName(l[1]))}</b><span>${esc(catName(l[1]))}</span></div><button class="mc-x" aria-label="Fechar">✕</button></div>
+    el.innerHTML = `<div class="mc-top">${iconHtml(l[1], 'big')}<div class="mc-ti"><b>${esc(l[4] || catName(l[1]))}</b><span>${esc(catName(l[1]))}${l[7] ? ' · ' + esc(l[7]) : ''}</span></div><button class="mc-x" aria-label="Fechar">✕</button></div>
       ${desc ? `<div class="mc-desc">${desc}</div>` : ''}
       ${l[6] ? `<img class="mc-foto" src="${D.fotos}${esc(l[6])}" alt="Foto do local" crossorigin="anonymous" loading="lazy" onerror="this.remove()">` : ''}
       <button class="primary mc-found${fd ? ' on' : ''}" aria-pressed="${fd}">${fd ? '✓ Feito · Desmarcar' : 'Marcar como coletado / feito'}</button>
@@ -164,7 +165,7 @@
   const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let searchIdx = null;
   function searchLocs(q) {
-    if (!searchIdx) searchIdx = D.locs.map((l) => [l, norm(`${l[4]} ${catName(l[1])} ${cat(l[1]) ? cat(l[1]).en : ''}`)]);
+    if (!searchIdx) searchIdx = D.locs.map((l) => [l, norm(`${l[4]} ${l[7] || ''} ${catName(l[1])} ${cat(l[1]) ? cat(l[1]).en : ''}`)]);
     const t = norm(q).split(/\s+/).filter(Boolean);
     if (!t.length) return [];
     const out = [];
@@ -255,6 +256,19 @@
     $('#mfclose').focus();
   }
 
+  // ---- regiao sem mapa: lista para marcar ----
+  function drawLista() {
+    const el = $('#maplista'); if (!el) return;
+    el.innerHTML = `<p>${esc(D.lista)}</p>` + D.locs.map((l) => { const fd = !!found[l[0]]; return `<button class="mlrow${fd ? ' on' : ''}" data-id="${l[0]}" role="checkbox" aria-checked="${fd}">${iconHtml(l[1])}<span><b>${esc(l[4])}</b><em>${inline(l[5])}</em></span><i class="mlchk" aria-hidden="true">${fd ? '✓' : ''}</i></button>`; }).join('') + `<p><a href="${esc(D.url)}" target="_blank" rel="noopener">${esc(D.fonte)}</a></p>`;
+    el.querySelectorAll('.mlrow').forEach((b) => (b.onclick = async () => {
+      const id = b.dataset.id, topo = el.scrollTop;
+      await setFound(id, !found[id]);
+      if (!el.isConnected) return;
+      drawLista(); el.scrollTop = topo;
+      const n = el.querySelector(`[data-id="${id}"]`); if (n) n.focus({ preventScroll: true });
+    }));
+  }
+
   // ---- montagem ----
   async function start(view, k, voltar, regioes) {
     stop();
@@ -267,8 +281,18 @@
     const aqui = route, ok = () => route === aqui;
     await loadData(k); await loadState();
     if (!ok()) return;
+    const seletor = regioes ? `<select id="mapreg" aria-label="Região do mapa">${regioes.map(([t, c]) => `<option value="${c}"${c === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>` : '';
+    const ligar = () => {
+      $('#mapback').onclick = voltar;
+      if (regioes) $('#mapreg').onchange = (e) => { const c = e.target.value; try { localStorage.setItem(chave, c); } catch { /* sem storage */ } render(); };
+    };
+    if (D.lista) {
+      view.innerHTML = `<div class="mapwrap comreg" id="mapwrap"><div class="maptop"><button id="mapback" aria-label="Voltar">${BACK_SVG}</button><b class="mltit">${esc(D.nome)}</b>${seletor}</div><div id="maplista"></div></div>`;
+      ligar(); drawLista();
+      return;
+    }
     view.innerHTML = `<div class="mapwrap" id="mapwrap"><div id="lmap" aria-label="Mapa de ${esc(D.nome)}" style="background:${D.fundo}"></div>
-      <div class="maptop"><button id="mapback" aria-label="Voltar">${BACK_SVG}</button><input id="mapq" type="search" placeholder="Buscar local…" aria-label="Buscar local no mapa" autocomplete="off">${regioes ? `<select id="mapreg" aria-label="Região do mapa">${regioes.map(([t, c]) => `<option value="${c}"${c === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>` : ''}<div id="mapres" hidden></div></div>
+      <div class="maptop"><button id="mapback" aria-label="Voltar">${BACK_SVG}</button><input id="mapq" type="search" placeholder="Buscar local…" aria-label="Buscar local no mapa" autocomplete="off">${seletor}<div id="mapres" hidden></div></div>
       <button id="mapfab" class="primary" aria-haspopup="dialog">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>'}Filtros <b id="mapfabn">${ativas()}</b></button><span id="mapprog"></span>
       <p id="maphint" hidden>Muitos pontos: aproxime o zoom para ver todos</p>
       <div id="maptileerr" hidden>Sem conexão: mostrando só as áreas já vistas</div>
@@ -280,18 +304,17 @@
     L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(map);
     L.control.attribution({ position: 'bottomright', prefix: false }).addTo(map).addAttribution(`<a href="${esc(D.url)}" target="_blank" rel="noopener">${esc(D.fonte)}</a>`);
     const lim = D.limites, geo = D.crs === 'geo';
-    const tl = L.tileLayer(D.tiles, { minNativeZoom: D.minNativo || 0, bounds: lim, tms: geo, minZoom: D.minZoom, maxZoom: D.maxZoom, maxNativeZoom: D.nativeZoom, tileSize: 256, noWrap: true, crossOrigin: D.crs ? false : true, keepBuffer: 3, updateWhenIdle: true });
+    const tl = D.imagem ? L.imageOverlay(D.imagem, lim) : L.tileLayer(D.tiles, { minNativeZoom: D.minNativo || 0, bounds: lim, tms: geo, minZoom: D.minZoom, maxZoom: D.maxZoom, maxNativeZoom: D.nativeZoom, tileSize: 256, noWrap: true, crossOrigin: D.crs ? false : true, keepBuffer: 3, updateWhenIdle: true });
     // imagens numeradas de baixo para cima (TMS): no plano simples o Leaflet nao inverte sozinho
     if (D.crs === 'tms') tl.getTileUrl = (c) => L.Util.template(D.tiles, { z: tl._getZoomForUrl(), x: c.x, y: -c.y - 1 });
     // no mar aberto nao ha imagem (404): so avisa quando esta mesmo sem internet
-    tl.on('tileerror', () => { const e = $('#maptileerr'); if (e) e.hidden = navigator.onLine; });
+    tl.on('tileerror error', () => { const e = $('#maptileerr'); if (e) e.hidden = navigator.onLine; });
     tl.addTo(map);
     map.on('moveend zoomend', refreshSoon);
     map.on('moveend', () => { const c = map.getCenter(); try { localStorage.setItem('mapview-' + key, JSON.stringify([c.lat, c.lng, map.getZoom()])); } catch { /* sem storage */ } });
     map.on('click', () => { const r = $('#mapres'); if (r) r.hidden = true; if (selId) closeCard(); });
     buildFilters();
-    $('#mapback').onclick = voltar;
-    if (regioes) $('#mapreg').onchange = (e) => { const c = e.target.value; try { localStorage.setItem(chave, c); } catch { /* sem storage */ } render(); };
+    ligar();
     $('#mapfab').onclick = openFilters;
     $('#mapq').oninput = drawResults;
     $('#mapq').onfocus = drawResults;

@@ -4,3 +4,6 @@ Licenca do projeto: CC BY-NC-SA 4.0 - https://creativecommons.org/licenses/by-nc
 Mudancas: imagens recomprimidas em WebP (ate o zoom 5), textos traduzidos para PT-BR, categorias reagrupadas.
 data/mapa-witcher3-*.json, icons/mapa/witcher3 e esta pasta seguem a mesma licenca. Uso pessoal, sem fins comerciais.
 The Witcher 3, mapas, icones e logotipo sao propriedade da CD PROJEKT RED.
+
+ilha_neblina.webp e mil_contos.webp: imagens do jogo (CD PROJEKT RED) publicadas na Witcher Wiki - https://witcher.fandom.com/wiki/Isle_of_Mists e https://witcher.fandom.com/wiki/Fablesphere
+Posicoes e dados dessas duas regioes e do Palacio de Vizima: Witcher Wiki, CC BY-SA 3.0. Textos resumidos em PT-BR.

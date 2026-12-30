@@ -335,7 +335,7 @@ function sheet(titulo, opcoes) {
   };
   document.body.appendChild(bg);
 }
-const curTab = () => { try { return sessionStorage.getItem('tab') === 'vitrine' ? 'vitrine' : 'guias'; } catch { return 'guias'; } };
+const curTab = () => { try { const t = sessionStorage.getItem('tab'); return t === 'vitrine' || t === 'mapa' ? t : 'guias'; } catch { return 'guias'; } };
 const lastRead = () => { try { return JSON.parse(localStorage.getItem('lastRead') || 'null'); } catch { return null; } };
 
 // ---------- Navegacao ----------
@@ -370,6 +370,7 @@ function applyTheme() {
 function render() {
   clearTimeout(toastTimer);
   const tt = $('#toast'); if (tt) tt.classList.remove('show');
+  if (window.mapaStop) window.mapaStop();
   back.hidden = route.name === 'home' || route.name === 'game';
   document.querySelector('body > header').style.display = route.name === 'home' || route.name === 'game' ? 'none' : '';
   if (route.name === 'home' && !route.tab) route.tab = curTab();
@@ -603,6 +604,7 @@ function vitrine() {
 // ---------- Home: abas Guias / Vitrine ----------
 const TAB_ICONS = {
   guias: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+  mapa: '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6zM9 4v14M15 6v14"/>',
   vitrine: '<path d="M7 3h10v4a5 5 0 0 1-10 0zM7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 12v5M8 21h8M10 17h4"/>',
 };
 function tabbar() {
@@ -611,7 +613,7 @@ function tabbar() {
   if (!el) { el = document.createElement('nav'); el.id = 'tabbar'; el.setAttribute('aria-label', 'Seções'); document.body.appendChild(el); }
   el.hidden = false;
   document.body.classList.add('hastabs');
-  el.innerHTML = [['guias', 'Guias'], ['vitrine', 'Vitrine']].map(([k, t]) =>
+  el.innerHTML = [['guias', 'Guias'], ['vitrine', 'Vitrine'], ['mapa', 'Mapa']].map(([k, t]) =>
     `<button data-tab="${k}"${route.tab === k ? ' class="on" aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[k]}</svg><span>${t}</span></button>`).join('');
   el.querySelectorAll('button').forEach((b) => (b.onclick = () => { if (route.tab !== b.dataset.tab) go({ name: 'home', tab: b.dataset.tab }); }));
 }
@@ -622,6 +624,8 @@ function contCard() {
   return `<a class="cont" href="#" data-id="${g.id}"><span class="k">Continuar</span><b>${esc(g.name.replace(/^\d+\s*·\s*/, ''))}</b><span class="sub">${esc(g.game)}${s.t ? ` · ${s.d}/${s.t}` : ''}</span>${s.t ? `<div class="thin"><i style="width:${s.pct}%"></i></div>` : ''}</a>`;
 }
 function home() {
+  if (route.tab !== 'mapa') document.body.classList.remove('maptab');
+  if (route.tab === 'mapa') return mapaTab();
   if (route.tab === 'vitrine') return vitrine();
   title.textContent = 'Platinas';
   const names = [...new Set(Object.values(guides).map((g) => g.game).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
@@ -1044,6 +1048,31 @@ async function importBackup(text) {
   for (const [id, p] of Object.entries(b.progress || {})) { progress[id] = p; await saveProgress(id); }
   (b.games || []).forEach((n) => !games.includes(n) && games.push(n));
   await saveGames(); go({ name: 'home' });
+}
+
+// ---------- Aba Mapa: o codigo (map.js) e o Leaflet so sao baixados ao abrir a aba ----------
+const loadScript = (src) => new Promise((ok, fail) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = ok; s.onerror = () => fail(new Error(src));
+  document.head.appendChild(s);
+});
+function loadCss(href) {
+  if (document.querySelector(`link[href="${href}"]`)) return;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
+}
+async function mapaTab() {
+  title.textContent = 'Mapa';
+  document.body.classList.add('maptab');
+  view.innerHTML = '<p class="empty maploading">Carregando mapa…</p>';
+  try {
+    loadCss('vendor/leaflet/leaflet.css');
+    if (!window.L) await loadScript('vendor/leaflet/leaflet.js');
+    if (!window.mapaStart) await loadScript('map.js');
+    if (route.name === 'home' && route.tab === 'mapa') await window.mapaStart(view);
+  } catch (e) {
+    if (route.name === 'home' && route.tab === 'mapa') view.innerHTML = '<div class="maperr"><b>Não foi possível abrir o mapa.</b><span>Verifique a conexão e tente de novo. Depois da primeira abertura, o mapa funciona offline nas áreas já vistas.</span><button class="primary" id="maprety">Tentar de novo</button></div>';
+    const b = $('#maprety'); if (b) b.onclick = () => render();
+  }
 }
 
 init();

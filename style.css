@@ -241,14 +241,14 @@ body[data-theme=psn] #view>h2:not(.sec),#view .guides-h{font-size:.78rem;letter-
 .brand{font-weight:700;letter-spacing:.14em;font-size:.8rem;color:var(--mute);text-transform:uppercase}
 .profile{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
 .plat-big{position:relative;width:64px;height:64px;flex:none;display:grid;place-items:center;color:var(--plat);filter:drop-shadow(0 0 10px #5aa8ff88)}
-.plat-big svg{position:absolute;inset:0;width:64px;height:64px;opacity:.9}
+.plat-big :is(svg,img){position:absolute;inset:0;width:64px;height:64px;opacity:.9}
 .plat-big b{position:relative;z-index:1;margin-top:-6px;font:800 1.15rem/1 system-ui,sans-serif;color:#06142b;font-variant-numeric:tabular-nums}
 .profile h1{margin:0;font:600 1.25rem/1.25 system-ui,sans-serif;color:var(--fg);text-transform:none;letter-spacing:0;white-space:normal}
 .profile small{color:var(--mute);font-size:.85rem}
 .totals{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px;margin-bottom:26px}
 .t{background:linear-gradient(var(--card),#0e1628);border:1px solid var(--line);border-radius:12px;padding:10px 6px 8px;text-align:center;min-width:0}
 .t.p{background:linear-gradient(#1a3a68,#102342);border-color:#2f5d97}
-.t svg{width:22px;height:22px;display:block;margin:0 auto 2px;color:var(--gold)}
+.t :is(svg,img){width:22px;height:22px;display:block;margin:0 auto 2px;color:var(--gold)}
 .t.p svg{color:var(--plat)}
 .t:nth-child(3) svg{color:var(--silver)}.t:nth-child(4) svg{color:var(--bronze)}
 .t b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;line-height:1.2}
@@ -348,7 +348,7 @@ body.hastabs{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .gmeta>span{color:var(--mute);font-size:.88rem;margin-top:2px}
 .gmeta .thin{background:#ffffff1f;margin:8px 0 2px}
 .gmeta .tr{display:flex;align-items:center;gap:6px;color:var(--steel);margin-top:6px}
-.gmeta .tr svg{width:16px;height:16px}
+.gmeta .tr :is(svg,img){width:16px;height:16px}
 .gcard .ch{color:var(--mute);font-size:1.4rem}
 
 /* capas da vitrine: a imagem inteira cabe no quadrado; capa com fundo transparente não mostra as iniciais por trás */
@@ -361,13 +361,13 @@ body.hastabs{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 /* vitrine animada */
 .tier-p,.tier-g,.tier-s,.tier-b{filter:drop-shadow(0 2px 4px #0008)}
 .plat-big{animation:bob 4s ease-in-out infinite}
-.plat-big svg{filter:drop-shadow(0 0 14px #5aa8ffaa)}
+.plat-big :is(svg,img){filter:drop-shadow(0 0 14px #5aa8ffaa)}
 .plat-big::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,#9fd0ff66 85%,transparent 100%);animation:spin 5s linear infinite;z-index:-1;filter:blur(6px)}
 .totals .t{position:relative;overflow:hidden;animation:rise .5s both}
 .totals .t:nth-child(2){animation-delay:.08s}.totals .t:nth-child(3){animation-delay:.16s}.totals .t:nth-child(4){animation-delay:.24s}
 .totals .t::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff26,transparent);animation:sweep 6s ease-in-out infinite}
 .totals .t:nth-child(2)::after{animation-delay:.6s}.totals .t:nth-child(3)::after{animation-delay:1.2s}.totals .t:nth-child(4)::after{animation-delay:1.8s}
-.totals .t svg{animation:bob 3.6s ease-in-out infinite}
+.totals .t :is(svg,img){animation:bob 3.6s ease-in-out infinite}
 .shelf-card.done .cover::after{background:linear-gradient(transparent 55%,#000c)}
 .shelf-card.done::after{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:1;border-radius:12px;z-index:5;pointer-events:none;background:linear-gradient(100deg,transparent 35%,#ffffff2e 50%,transparent 65%) 160% 0/250% 100% no-repeat;animation:sheen 7s ease-in-out infinite}
 @keyframes sheen{0%,55%{background-position:160% 0}100%{background-position:-60% 0}}
@@ -376,7 +376,7 @@ body.hastabs{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sweep{0%,55%{left:-70%}100%{left:130%}}
-@media (prefers-reduced-motion:reduce){.plat-big,.plat-big::after,.totals .t,.totals .t::after,.totals .t svg,.shelf-card.done::after{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.plat-big,.plat-big::after,.totals .t,.totals .t::after,.totals .t :is(svg,img),.shelf-card.done::after{animation:none!important}}
 .shelf .cover img.box{object-fit:cover;object-position:center 28%;z-index:1}
 
 /* ===== Revisao de UI ===== */
@@ -429,7 +429,7 @@ header #back{min-width:44px;min-height:44px}
   .shelf{gap:10px 6px}
   .shelf-card .badge{left:4px;right:4px;bottom:4px;gap:2px}
   .shelf-card .count{font-size:.64rem;letter-spacing:-.02em}
-  .shelf-card .badge svg{width:15px;height:15px}
+  .shelf-card .badge :is(svg,img){width:15px;height:15px}
   .shelf-card .name{font-size:.72rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -576,3 +576,11 @@ body[data-theme=gta6] .mapfilt{background:#1a0a2b}
 .mlrow.on .mlchk{background:var(--blue-hi);border-color:var(--blue-hi);color:#fff}
 .mlrow.on span>b{text-decoration:line-through;opacity:.7}
 #maplista a{color:var(--mute)}
+
+/* trofeus com a arte do PS5 (imagens) */
+img[class*="tier-"]{object-fit:contain;flex:none}
+.shelf-card .badge img[class*="tier-"]{position:static;width:24px;height:24px;aspect-ratio:auto;border-radius:0;background:none}
+.totals .t img{width:38px;height:38px;margin-bottom:4px}
+.gmeta .tr img{width:20px;height:20px}
+img.cup{width:26px;height:26px}
+@media (max-width:340px){.shelf-card .badge img[class*="tier-"]{width:20px;height:20px}.totals .t img{width:32px;height:32px}}

@@ -447,7 +447,7 @@ const CUP = '<svg class="cup" viewBox="0 0 24 24" aria-hidden="true"><use href="
 const CUPK = { plat: 'p', gold: 'g', silver: 's', bronze: 'b' };
 const cupSvg = (cls, color) => {
   const k = CUPK[(String(color || '').match(/--(plat|gold|silver|bronze)/) || [])[1]];
-  return k ? `<svg class="${cls} tier-${k}" viewBox="0 0 24 24" aria-hidden="true"><use href="#cup-${k}"/></svg>` : `<svg class="${cls}" ${color ? `style="color:${color}" ` : ''}viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>`;
+  return k ? `<img class="${cls} tier-${k}" src="icons/trofeus/${k}.webp" alt="" width="22" height="22">` : `<svg class="${cls}" ${color ? `style="color:${color}" ` : ''}viewBox="0 0 24 24" aria-hidden="true"><use href="#cup"/></svg>`;
 };
 const BACK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const hue = (n) => [...n].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
@@ -592,7 +592,7 @@ function vitrine() {
   const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b data-n="${tot[k]}">${fmt(tot[k])}</b><i>${k.toUpperCase()}</i></div>`).join('');
   view.innerHTML = `
     <header class="top"><span class="brand">Platinas</span>${nJogos ? `<button class="secall" id="secall">${secClosed().length ? 'Expandir tudo' : 'Recolher tudo'}</button>` : ''}</header>
-    <section class="profile"><div class="plat-big" role="img" aria-label="${nPlat} platinas">${cupSvg('', 'var(--plat)')}<b data-n="${nPlat}">${nPlat}</b></div>
+    <section class="profile"><div class="plat-big" role="img" aria-label="${nPlat} platinas">${cupSvg('', 'var(--plat)')}</div>
       <div><h1>Minha coleção</h1><small>${nJogos} ${nJogos === 1 ? 'jogo' : 'jogos'} · ${fmt(nTrof)} troféus</small></div></section>
     <section class="totals" aria-label="Troféus por grau">${totais}</section>
     ${nJogos ? shelves : '<p class="empty">Sua vitrine começa aqui.</p>'}`;
@@ -657,7 +657,7 @@ function gameView() {
   const sub = hd ? `${cupSvg('cup' + (hd.plat ? ' on' : ''), 'var(--plat)')}<span>${hd.done} / ${hd.total} troféus</span>` : `<span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'}</span>`;
   const lista = gs.map((g) => {
     const s = guideStats(g), trof = st && g.id === st.guideId;
-    return `<a class="guide${trof ? ' trof' : ''}" href="#" data-id="${g.id}">${trof ? cupSvg('', '#ffd3b0').replace('<svg ', '<svg width="22" height="22" ') : ''}<span class="n">${esc(g.name.replace(/^\d+\s*·\s*/, ''))}</span>${s.t ? `<span class="c">${s.d}/${s.t}</span>` : ''}<span class="ch" aria-hidden="true">›</span></a>`;
+    return `<a class="guide${trof ? ' trof' : ''}" href="#" data-id="${g.id}">${trof ? cupSvg('cup', 'var(--plat)') : ''}<span class="n">${esc(g.name.replace(/^\d+\s*·\s*/, ''))}</span>${s.t ? `<span class="c">${s.d}/${s.t}</span>` : ''}<span class="ch" aria-hidden="true">›</span></a>`;
   }).join('');
   view.innerHTML = `
     <div class="hero"><div class="bg" ${bgUrl}></div>

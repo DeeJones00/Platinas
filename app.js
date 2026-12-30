@@ -1052,11 +1052,10 @@ async function importBackup(text) {
 }
 
 // ---------- Mapa do jogo: abre so pela tela do proprio jogo ----------
-// 'dados' = mapa do app (map.js + data/mapa-<chave>.json, com marcacao propria); 'web' = mapas do MapGenie incorporados.
+// Dados em data/mapa-<chave>.json; jogos com varias regioes tem um arquivo por regiao. Ver map.js.
 const MAPAS = {
   'GTA VI': { dados: 'gta6' },
-  'The Witcher 3': { web: [['Pomar Branco', 'white-orchard'], ['Velen e Novigrad', 'velen-novigrad'], ['Skellige', 'skellige'], ['Kaer Morhen', 'kaer-morhen'], ['Toussaint', 'toussaint'],
-    ['Palácio de Vizima', 'vizima-palace'], ['Ilha das Brumas', 'isle-of-mists'], ['Fablesfera', 'fablesphere']].map(([t, p]) => [t, 'witcher-3/maps/' + p]) },
+  'The Witcher 3': { dados: 'witcher3', regioes: [['Pomar Branco', 'witcher3-white_orchard'], ['Velen e Novigrad', 'witcher3-velen'], ['Skellige', 'witcher3-skellige'], ['Kaer Morhen', 'witcher3-kaer_morhen'], ['Toussaint', 'witcher3-toussaint']] },
 };
 const loadScript = (src) => new Promise((ok, fail) => {
   const s = document.createElement('script');
@@ -1067,30 +1066,18 @@ async function mapView() {
   const game = route.game, m = MAPAS[game], aqui = route, voltar = () => go({ name: 'game', game, from: aqui.from });
   title.textContent = 'Mapa';
   if (!m) return voltar();
-  if (m.web) return mapaWeb(m.web, voltar);
   view.innerHTML = '<p class="empty maploading">Carregando mapa…</p>';
   try {
     if (!document.querySelector('link[href^="vendor/leaflet"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/leaflet/leaflet.css'; document.head.prepend(l); }
     if (!window.L) await loadScript('vendor/leaflet/leaflet.js');
     if (!window.mapaStart) await loadScript('map.js');
-    if (route === aqui) await window.mapaStart(view, m.dados, voltar);
+    if (route === aqui) await window.mapaStart(view, m.dados, voltar, m.regioes);
   } catch {
     if (route !== aqui) return;
     view.innerHTML = '<div class="maperr"><b>Não foi possível abrir o mapa.</b><span>Verifique a conexão e tente de novo.</span><button class="primary" id="maprety">Tentar de novo</button><button id="mapsai">Voltar</button></div>';
     $('#maprety').onclick = render; $('#mapsai').onclick = voltar;
   }
 }
-function mapaWeb(lista, voltar) {
-  let cur = lista[0][1];
-  try { const v = localStorage.getItem('mapsel'); if (lista.some((l) => l[1] === v)) cur = v; } catch { /* sem storage */ }
-  view.innerHTML = `<div class="mapembed"><div class="mapbar"><button id="mapback" aria-label="Voltar">${BACK_SVG}</button><select id="mapsel" aria-label="Escolher região">${lista.map(([t, p]) => `<option value="${p}"${p === cur ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-    ${navigator.onLine ? '<iframe id="mapframe" title="Mapa interativo (MapGenie)" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>' : '<p class="empty">Este mapa precisa de internet.</p>'}</div>`;
-  const frame = $('#mapframe'), load = () => { if (frame) frame.src = `https://mapgenie.io/${$('#mapsel').value}`; };
-  $('#mapback').onclick = voltar;
-  $('#mapsel').onchange = () => { try { localStorage.setItem('mapsel', $('#mapsel').value); } catch { /* sem storage */ } load(); };
-  load();
-}
-
 init();
 // Atualizacao: checa nova versao ao abrir e ao voltar para o app; recarrega uma vez quando a nova assume.
 if ('serviceWorker' in navigator) {

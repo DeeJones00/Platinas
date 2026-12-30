@@ -1,9 +1,10 @@
 // Service worker do Platinas: o app funciona offline depois da primeira abertura.
 // - Arquivos do app e guias: rede primeiro (sempre a versão nova), cache como reserva offline.
-// - Imagens das cartas (Fandom/Wikia/Wikipedia/PSNProfiles) e do mapa de GTA VI: cache primeiro, em um cache separado que não é apagado nas atualizações.
-const CACHE = 'platinas-v35';
+// - Imagens das cartas (Fandom/Wikia/Wikipedia/PSNProfiles): cache primeiro, em um cache separado que não é apagado nas atualizações.
+const CACHE = 'platinas-v36';
 const IMG = 'platinas-img';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'guides/index.json', 'data/psn.json', 'data/mapa-gta6.json', 'map.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icons/logo.png', 'icons/logo-gta6.svg', 'icons/logo-witcher.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
+const MAPA = 'platinas-mapa', MAPA_MAX = 800; // imagens dos mapas: guarda so as ultimas, para nao encher o aparelho
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'guides/index.json', 'data/psn.json', 'data/mapa-gta6.json', 'data/mapa-witcher3-white_orchard.json', 'data/mapa-witcher3-velen.json', 'data/mapa-witcher3-skellige.json', 'data/mapa-witcher3-kaer_morhen.json', 'data/mapa-witcher3-toussaint.json', 'map.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icons/logo.png', 'icons/logo-gta6.svg', 'icons/logo-witcher.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -11,7 +12,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== IMG).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== IMG && k !== MAPA).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -19,12 +20,25 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (/\.nocookie\.net$|^upload\.wikimedia\.org$|^img\.psnprofiles\.com$|^gta6\.fbritoferreira\.com$/.test(url.hostname)) {
+  if (/\.nocookie\.net$|^upload\.wikimedia\.org$|^img\.psnprofiles\.com$/.test(url.hostname)) {
     e.respondWith(
       caches.open(IMG).then((c) =>
         c.match(req).then((hit) =>
           hit || fetch(req).then((r) => {
             if (r.ok || r.type === 'opaque') c.put(req, r.clone());
+            return r;
+          })
+        )
+      )
+    );
+    return;
+  }
+  if (url.hostname === 'gta6.fbritoferreira.com' || (url.origin === location.origin && url.pathname.includes('/mapas/'))) {
+    e.respondWith(
+      caches.open(MAPA).then((c) =>
+        c.match(req).then((hit) =>
+          hit || fetch(req).then((r) => {
+            if (r.ok) e.waitUntil(c.put(req, r.clone()).then(() => c.keys()).then((ks) => Promise.all(ks.slice(0, Math.max(0, ks.length - MAPA_MAX)).map((k) => c.delete(k)))).catch(() => {}));
             return r;
           })
         )

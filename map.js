@@ -232,7 +232,7 @@
       <div class="mf-tools"><button id="mfall">Mostrar tudo</button><button id="mfnone">Limpar</button></div>
       <button id="mfhide" class="mrow hide" role="switch" aria-checked="false"><span class="mn"><b>Ocultar os que já fiz</b></span><span class="sw"></span></button>
       <div id="mfbody"></div>
-      <p class="mf-cred">Mapa e dados: <a href="${esc(D.url)}" target="_blank" rel="noopener">${esc(D.fonte)}</a></p></div>`;
+      <p class="mf-cred">Mapa e dados: <a href="${esc(D.url)}" target="_blank" rel="noopener">${esc(D.fonte)}</a>${D.url2 ? ` · <a href="${esc(D.url2)}" target="_blank" rel="noopener">${esc(D.fonte2)}</a>` : ''}</p></div>`;
     root.appendChild(el);
     const close = () => { el.hidden = true; $('#mapfab').focus(); };
     el.onclick = (e) => { if (e.target === el) close(); };
@@ -304,7 +304,7 @@
     L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(map);
     L.control.attribution({ position: 'bottomright', prefix: false }).addTo(map).addAttribution(`<a href="${esc(D.url)}" target="_blank" rel="noopener">${esc(D.fonte)}</a>`);
     const lim = D.limites, geo = D.crs === 'geo';
-    const tl = D.imagem ? L.imageOverlay(D.imagem, lim) : L.tileLayer(D.tiles, { minNativeZoom: D.minNativo || 0, bounds: lim, tms: geo, minZoom: D.minZoom, maxZoom: D.maxZoom, maxNativeZoom: D.nativeZoom, tileSize: 256, noWrap: true, crossOrigin: D.crs ? false : true, keepBuffer: 3, updateWhenIdle: true });
+    const tl = D.imagem ? L.imageOverlay(D.imagem, lim) : L.tileLayer(D.tiles, { minNativeZoom: D.minNativo || 0, bounds: D.limTiles || lim, tms: geo, minZoom: D.minZoom, maxZoom: D.maxZoom, maxNativeZoom: D.nativeZoom, tileSize: 256, noWrap: true, crossOrigin: D.crs ? false : true, keepBuffer: 3, updateWhenIdle: true });
     // imagens numeradas de baixo para cima (TMS): no plano simples o Leaflet nao inverte sozinho
     if (D.crs === 'tms') tl.getTileUrl = (c) => L.Util.template(D.tiles, { z: tl._getZoomForUrl(), x: c.x, y: -c.y - 1 });
     // no mar aberto nao ha imagem (404): so avisa quando esta mesmo sem internet

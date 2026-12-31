@@ -618,3 +618,9 @@ body[data-theme=patapon] .hero{background:#6e2430}
 body[data-theme=patapon] .hero::before{background:linear-gradient(180deg,#f28a1c44,#1c0f1f)}
 .cover.has-logo[data-t=avalon],.gart.has-logo[data-t=avalon],.hero .art.has-logo[data-t=avalon]{background:radial-gradient(120% 90% at 50% 20%,#7a1d18 0,#2a1512 55%,#14110f 100%)}
 .cover.has-logo[data-t=patapon],.gart.has-logo[data-t=patapon],.hero .art.has-logo[data-t=patapon]{background:linear-gradient(180deg,#f28a1c,#c2321f 60%,#1c0f1f)}
+
+/* ---- Segurar e arrastar jogos ---- */
+.shelf-card,.gcard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.shelf-card img,.gcard img{-webkit-user-drag:none;pointer-events:none}
+.arrumando .shelf-card,.arrumando .gcard{animation:none;transition:none}
+.pegado{z-index:30;position:relative;pointer-events:none;opacity:.95;filter:drop-shadow(0 14px 18px #000c)}

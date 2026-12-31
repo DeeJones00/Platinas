@@ -21,7 +21,7 @@ const tx = async (store, mode, fn) => {
 };
 const get = (s, k) => tx(s, 'readonly', (o) => o.get(k));
 const put = (s, k, v) => {
-  const marca = s === 'progress' || String(k).startsWith('mapfound-');
+  const marca = s === 'progress' || k === 'arrumacao' || String(k).startsWith('mapfound-');
   return tx(s, 'readwrite', (o) => o.put(v, k)).then((r) => { if (marca) agendaSync(); return r; }, (e) => {
     if (marca) toast('Não salvou! Libere espaço no iPhone.', null, 15000);
     throw e;
@@ -223,6 +223,7 @@ async function init() {
   guides = await all('guides');
   progress = await all('progress');
   games = (await get('meta', 'games')) || [];
+  arr = (await get('meta', 'arrumacao')) || arr;
   try { const r = await fetch('data/psn.json'); if (r.ok) psn = await r.json(); } catch { psn = null; }
   if (psn) setTimeout(loadWikiCovers, 300);
   const primeira = !Object.keys(guides).length; // app recem-instalado
@@ -283,7 +284,7 @@ async function sincronizar() {
 async function umaVolta(rem) {
   const { o, meta } = await estadoAtual(), base = meta.syncBase || null, D = rem.d, ini = meta.inicial || {};
   const intocado = (id) => !base && ini[id] && mesmo(Object.keys(progress[id]?.done || {}).sort(), [...ini[id]].sort());
-  if (!D && Object.keys(o.p).every(intocado) && !Object.keys(o.m).length) return 'vazio'; // app novo sem nada feito nao ocupa o lugar do antigo
+  if (!D && Object.keys(o.p).every(intocado) && !Object.keys(o.m).length && !meta.arrumacao) return 'vazio'; // app novo sem nada feito nao ocupa o lugar do antigo
   const novo = { p: { ...(D?.p || {}) }, m: { ...(D?.m || {}) }, g: { ...(D?.g || {}) } };
   for (const s of ['p', 'm']) for (const id of Object.keys(o[s])) {
     const aqui = new Set(o[s][id]), la = D?.[s]?.[id], b = base?.[s]?.[id];
@@ -295,6 +296,9 @@ async function umaVolta(rem) {
     novo[s][id] = [...res].sort();
   }
   for (const [id, g] of Object.entries(o.g)) if (!D?.g?.[id] || !base || !mesmo(base.g?.[id], g)) novo.g[id] = g;
+  // arrumacao dos jogos: vai inteira, como um texto so dentro de 'm'; vale a mais recente
+  let arrLa = null; try { arrLa = JSON.parse(D.m.arrumacao[0]); } catch { /* servidor ainda sem arrumacao */ }
+  if (meta.arrumacao && meta.arrumacao.t > (arrLa?.t || 0)) novo.m.arrumacao = [JSON.stringify(meta.arrumacao)];
   if (!mesmo(novo, D)) {
     const r = await fetch(SYNC_URL, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ v: rem.v, d: novo }) });
     if (r.status === 409) return r.json();
@@ -316,6 +320,7 @@ async function umaVolta(rem) {
     new Set([...antes, ...quer]).forEach((id) => { if (quer.has(id) === antes.has(id)) return; if (quer.has(id)) cur[id] = 1; else delete cur[id]; m = true; });
     if (m) { await put('meta', k, cur); mudou = true; }
   }
+  if (arrLa && arrLa.t > ((await get('meta', 'arrumacao'))?.t || 0)) { arr = arrLa; await put('meta', 'arrumacao', arr); mudou = true; }
   // base so com o que existe neste aparelho: guia que chegar depois nao conta como "desmarcado aqui"
   await put('meta', 'syncBase', { p: Object.fromEntries(Object.entries(novo.p).filter(([id]) => guides[id])), m: novo.m, g: novo.g });
   if (mudou && (route.name === 'home' || route.name === 'game') && !$('.sheet-bg')) render();
@@ -464,6 +469,7 @@ function applyTheme() {
   if (m) m.content = THEME_COLOR[t];
 }
 function render() {
+  if (pegado) { renderDepois = true; return; } // nao troca a tela com um jogo no dedo
   clearTimeout(toastTimer);
   const tt = $('#toast'); if (tt) tt.classList.remove('show');
   back.hidden = ['home', 'game', 'map'].includes(route.name);
@@ -573,7 +579,7 @@ const psnCover = (p) => `https://img.psnprofiles.com/game/l/${p.img}.png`;
 const secClosed = () => { try { const v = localStorage.getItem('secClosed'); return v == null ? ['Platinados'] : JSON.parse(v); } catch { return ['Platinados']; } };
 const secHtml = (t, n, cards) => {
   const closed = secClosed().includes(t);
-  return `<button class="sec secbtn" data-sec="${esc(t)}" aria-expanded="${!closed}"><span class="chev" aria-hidden="true">▾</span><span class="st">${esc(t)}</span><em>${n}</em></button><div class="shelf"${closed ? ' hidden' : ''}>${cards}</div>`;
+  return `<button class="sec secbtn" data-sec="${esc(t)}" aria-expanded="${!closed}"><span class="chev" aria-hidden="true">▾</span><span class="st">${esc(t)}</span><em>${n}</em></button><div class="shelf" data-sec="${esc(t)}"${closed ? ' hidden' : ''}>${cards}</div>`;
 };
 function countUp() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -643,6 +649,93 @@ async function loadWikiCovers() {
 const FINALIZADOS = [];
 // Jogos que o usuario diz ter largado. Platina ou 100% tem prioridade sobre esta lista.
 const ABANDONADOS = ['Balatro', 'Blue Prince', 'Journey', 'LittleBigPlanet 3', 'Moving Out', 'Unravel Two'];
+// Arrumacao feita pelo usuario no app (segurar um jogo e arrastar): t = quando, ord = { secao: [nomes] }, cat = { nome: secao }.
+// 'cat' vale mais que as duas listas acima; platina e 100% continuam nas secoes deles.
+let arr = { t: 0, ord: {}, cat: {} }, pegado = null, renderDepois = false;
+const CATS = ['Em andamento', 'Finalizados', 'Abandonados'];
+const salvaArr = () => { arr.t = Math.max(Date.now(), arr.t + 1); return put('meta', 'arrumacao', arr).catch(() => {}); };
+// ordem escolhida primeiro; jogo novo, que ainda nao esta nela, vai para o fim em ordem alfabetica
+const naOrdem = (sec, lista, nome) => {
+  const o = arr.ord[sec] || [], pos = (x) => { const i = o.indexOf(nome(x)); return i < 0 ? 1e6 : i; };
+  return lista.sort((a, b) => pos(a) - pos(b) || nome(a).localeCompare(nome(b), 'pt'));
+};
+// Segurar um cartao (0,4 s) levanta; arrastar muda a ordem ou a secao; soltar sem arrastar abre as opcoes.
+function arrastaveis(cartoes) {
+  const nome = (c) => c.dataset.k, secDe = (c) => c.parentElement.dataset.sec;
+  const lista = (p) => [...p.children].map(nome);
+  const guardaOrdem = (p) => { arr.ord[p.dataset.sec] = lista(p); };
+  const solta = async (mudou) => { if (mudou) await salvaArr(); const y = scrollY; if (mudou || renderDepois) { renderDepois = false; render(); scrollTo(0, y); } };
+  const mudaCat = (c, sec) => { arr.cat[nome(c)] = sec; if (arr.ord[sec]) arr.ord[sec] = [...arr.ord[sec].filter((n) => n !== nome(c)), nome(c)]; };
+  const opcoes = (c) => {
+    const sec = secDe(c), p = c.parentElement;
+    sheet(c.dataset.nome, [
+      ...(c.dataset.livre ? CATS.filter((s) => s !== sec).map((s) => ['Mover para ' + s, () => { mudaCat(c, s); solta(true); }]) : []),
+      ['Colocar em primeiro', () => { arr.ord[sec] = [nome(c), ...lista(p).filter((n) => n !== nome(c))]; solta(true); }],
+      ...(arr.ord[sec] ? [['Voltar à ordem alfabética', () => { delete arr.ord[sec]; solta(true); }]] : []),
+    ]);
+  };
+  cartoes.forEach((c) => {
+    let espera = 0, x0, y0, x, y, dx, dy, andou, de, antes, quadro = 0;
+    const poe = () => { c.style.transform = 'none'; const r = c.getBoundingClientRect(); c.style.transform = `translate(${x - dx - r.left}px,${y - dy - r.top}px) scale(1.06)`; };
+    const passo = () => {
+      const alvo = document.elementFromPoint(x, y)?.closest('[data-k]'), p = alvo?.parentElement;
+      if (alvo && alvo !== c && (p === c.parentElement || (c.dataset.livre && CATS.includes(p.dataset.sec)))) {
+        const todos = [...new Set([...c.parentElement.children, ...p.children])].filter((e) => e !== c), era = todos.map((e) => e.getBoundingClientRect());
+        const vem = p === c.parentElement && [...p.children].indexOf(c) < [...p.children].indexOf(alvo);
+        p.insertBefore(c, vem ? alvo.nextSibling : alvo);
+        todos.forEach((e, i) => { const r = e.getBoundingClientRect(), a = era[i].left - r.left, b = era[i].top - r.top; if (a || b) e.animate([{ transform: `translate(${a}px,${b}px)`, pointerEvents: 'none' }, { transform: 'none', pointerEvents: 'none' }], 160); });
+      }
+      poe();
+    };
+    const rola = () => { // perto da borda, a tela anda sozinha
+      const v = y < 90 ? y - 90 : y > innerHeight - 130 ? y - innerHeight + 130 : 0;
+      if (v && andou) { scrollBy(0, Math.max(-14, Math.min(14, v / 4))); passo(); }
+      quadro = requestAnimationFrame(rola);
+    };
+    const levanta = () => {
+      const r = c.getBoundingClientRect(); dx = x - r.left; dy = y - r.top;
+      pegado = c; andou = false; de = c.parentElement; antes = lista(de).join('\n');
+      document.body.classList.add('arrumando'); c.classList.add('pegado'); poe(); quadro = requestAnimationFrame(rola);
+    };
+    const comeca = (px, py) => { x = x0 = px; y = y0 = py; clearTimeout(espera); espera = setTimeout(levanta, 400); };
+    const move = (px, py) => {
+      x = px; y = py;
+      const longe = Math.hypot(x - x0, y - y0) > 10;
+      if (pegado !== c) { if (longe) clearTimeout(espera); return false; }
+      if (longe) andou = true;
+      if (andou) passo();
+      return true;
+    };
+    const fim = (cancelou) => {
+      clearTimeout(espera);
+      if (pegado !== c) return false;
+      cancelAnimationFrame(quadro); pegado = null;
+      document.body.classList.remove('arrumando'); c.classList.remove('pegado'); c.style.transform = '';
+      const p = c.parentElement, mudou = p !== de || lista(p).join('\n') !== antes;
+      if (mudou) { if (p !== de) { arr.cat[nome(c)] = p.dataset.sec; if (arr.ord[de.dataset.sec]) guardaOrdem(de); } guardaOrdem(p); }
+      solta(mudou);
+      if (!andou && !cancelou && c.isConnected) opcoes(c);
+      return true;
+    };
+    c.addEventListener('touchstart', (e) => { if (e.touches.length > 1) { fim(true); return; } comeca(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    c.addEventListener('touchmove', (e) => { if (move(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault(); }, { passive: false });
+    c.addEventListener('touchend', (e) => { if (fim()) e.preventDefault(); });
+    c.addEventListener('touchcancel', () => fim(true));
+    c.addEventListener('contextmenu', (e) => e.preventDefault());
+    c.addEventListener('dragstart', (e) => e.preventDefault());
+    // mouse (computador)
+    c.addEventListener('mousedown', (e) => {
+      if (e.button) return;
+      comeca(e.clientX, e.clientY);
+      const mv = (v) => move(v.clientX, v.clientY);
+      const up = () => {
+        removeEventListener('mousemove', mv); removeEventListener('mouseup', up);
+        if (fim()) { const nao = (v) => { v.preventDefault(); v.stopPropagation(); }; addEventListener('click', nao, true); setTimeout(() => removeEventListener('click', nao, true)); }
+      };
+      addEventListener('mousemove', mv); addEventListener('mouseup', up);
+    });
+  });
+}
 function vitrine() {
   title.textContent = 'Platinas';
   const tot = { platina: 0, ouro: 0, prata: 0, bronze: 0 };
@@ -664,6 +757,7 @@ function vitrine() {
   }
   nTrof = GRAUS.reduce((a, k) => a + tot[k], 0);
   const nPlat = tot.platina;
+  const chave = (it) => (it.src ? it.src.name : it.name);
   const card = (it, i) => {
     const gameCap = it.game ? coverImg(it.game) : '';
     const ini = `<div class="ini" style="--h:${hue(it.name)}"><b>${initials(it.name)}</b></div>`;
@@ -676,27 +770,28 @@ function vitrine() {
     const lbl = `${esc(it.name)}${has ? `, ${it.done} de ${it.total} troféus${it.plat ? ', platinado' : ''}` : ''}`;
     const cls = `shelf-card${it.plat ? ' done' : ''}${full ? ' full' : ''}${it.game ? ' link' : ''}`;
     const inner = `<div class="cover${gameCap || it.src ? '' : ' no-art'}">${cover}${badge}</div><div class="name">${esc(it.name)}</div>`;
-    const sty = `style="--i:${Math.min(i, 12)}"`;
+    const livre = it.src && !it.plat && !(it.total > 0 && full); // platina e 100% nao mudam de secao
+    const sty = `style="--i:${Math.min(i, 12)}" data-k="${esc(chave(it))}" data-nome="${esc(it.name)}"${livre ? ' data-livre="1"' : ''}`;
     return it.game
       ? `<a class="${cls}" href="#" role="button" tabindex="0" data-game="${esc(it.game)}" ${sty} aria-label="${lbl}">${inner}</a>`
       : `<div class="${cls}" ${sty} role="img" aria-label="${lbl}">${inner}</div>`;
   };
-  const byName = (a, b) => a.name.localeCompare(b.name, 'pt');
   let shelves;
   if (psn) {
-    const fim = (x) => !x.plat && ((x.total > 0 && x.done === x.total) || FINALIZADOS.includes(x.src.name));
-    const larg = (x) => !x.plat && !fim(x) && ABANDONADOS.includes(x.src.name);
+    const fim = (x) => !x.plat && ((x.total > 0 && x.done === x.total) || (arr.cat[x.src.name] ? arr.cat[x.src.name] === 'Finalizados' : FINALIZADOS.includes(x.src.name)));
+    const larg = (x) => !x.plat && !fim(x) && (arr.cat[x.src.name] ? arr.cat[x.src.name] === 'Abandonados' : ABANDONADOS.includes(x.src.name));
+    const zero = (x) => !x.done && arr.cat[x.src.name] !== 'Em andamento';
     const grp = [
-      ['Em andamento', items.filter((x) => !x.plat && !fim(x) && !larg(x) && x.done > 0).sort(byName)],
-      ['Finalizados', items.filter(fim).sort(byName)],
-      ['Platinados', items.filter((x) => x.plat).sort(byName)],
-      ['Sem troféus ainda', items.filter((x) => !x.plat && !fim(x) && !larg(x) && !x.done).sort(byName)],
-      ['Abandonados', items.filter(larg).sort(byName)],
+      ['Em andamento', items.filter((x) => !x.plat && !fim(x) && !larg(x) && !zero(x))],
+      ['Finalizados', items.filter(fim)],
+      ['Platinados', items.filter((x) => x.plat)],
+      ['Sem troféus ainda', items.filter((x) => !x.plat && !fim(x) && !larg(x) && zero(x))],
+      ['Abandonados', items.filter(larg)],
     ];
     let i = 0;
-    shelves = grp.filter(([, l]) => l.length).map(([t, l]) => secHtml(t, l.length, l.map((x) => card(x, i++)).join(''))).join('');
+    shelves = grp.filter(([, l]) => l.length).map(([t, l]) => secHtml(t, l.length, naOrdem(t, l, chave).map((x) => card(x, i++)).join(''))).join('');
   } else {
-    shelves = secHtml('Meus jogos', items.length, items.map(card).join(''));
+    shelves = secHtml('Meus jogos', items.length, naOrdem('Meus jogos', items, chave).map(card).join(''));
   }
   const totais = GRAUS.map((k, i) => `<div class="t${i ? '' : ' p'}">${cupSvg('', `var(--${k === 'platina' ? 'plat' : k === 'ouro' ? 'gold' : k === 'prata' ? 'silver' : 'bronze'})`)}<b data-n="${tot[k]}">${fmt(tot[k])}</b><i>${k.toUpperCase()}</i></div>`).join('');
   view.innerHTML = `
@@ -708,6 +803,7 @@ function vitrine() {
   const act = (el, fn) => { el.onclick = (e) => { e.preventDefault(); fn(); }; el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }; };
   bindSecs();
   countUp();
+  arrastaveis(view.querySelectorAll('.shelf-card'));
   view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game, from: 'vitrine' })));
 }
 
@@ -736,7 +832,7 @@ function contCard() {
 function home() {
   if (route.tab === 'vitrine') return vitrine();
   title.textContent = 'Platinas';
-  const names = [...new Set(Object.values(guides).map((g) => g.game).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt'));
+  const names = naOrdem('Guias', [...new Set(Object.values(guides).map((g) => g.game).filter(Boolean))], (n) => n);
   const cards = names.map((game) => {
     const gs = Object.values(guides).filter((g) => g.game === game);
     let d = 0, t = 0;
@@ -745,12 +841,13 @@ function home() {
     const cap = coverImg(game);
     const art = cap || `<div class="ini" style="--h:${hue(game)}"><b>${initials(game)}</b></div>`;
     const tr = hd ? `<span class="tr">${cupSvg('', 'var(--plat)')}${hd.done}/${hd.total} troféus${hd.plat ? ' · platina' : ''}</span>` : '';
-    return `<a class="gcard" href="#" data-game="${esc(game)}"><div class="gart${cap ? '' : ' no-art'}">${art}</div><div class="gmeta"><b>${esc(game)}</b><span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'} · ${d}/${t} itens</span>${t ? `<div class="thin"><i style="width:${Math.round((d / t) * 100)}%"></i></div>` : ''}${tr}</div><span class="ch" aria-hidden="true">›</span></a>`;
+    return `<a class="gcard" href="#" data-game="${esc(game)}" data-k="${esc(game)}" data-nome="${esc(game)}"><div class="gart${cap ? '' : ' no-art'}">${art}</div><div class="gmeta"><b>${esc(game)}</b><span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'} · ${d}/${t} itens</span>${t ? `<div class="thin"><i style="width:${Math.round((d / t) * 100)}%"></i></div>` : ''}${tr}</div><span class="ch" aria-hidden="true">›</span></a>`;
   }).join('');
-  view.innerHTML = `<header class="top"><span class="brand">Platinas</span></header>${contCard()}${cards ? `<div class="gcards">${cards}</div>` : '<p class="empty">Nenhum guia ainda.</p>'}<button class="guardar-link" id="guardar">${syncMsg || 'Guardar progresso'}</button>`;
+  view.innerHTML = `<header class="top"><span class="brand">Platinas</span></header>${contCard()}${cards ? `<div class="gcards" data-sec="Guias">${cards}</div>` : '<p class="empty">Nenhum guia ainda.</p>'}<button class="guardar-link" id="guardar">${syncMsg || 'Guardar progresso'}</button>`;
   $('#guardar').onclick = guardar;
   const c = view.querySelector('.cont');
   if (c) c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: 'guias' }); };
+  arrastaveis(view.querySelectorAll('.gcard'));
   view.querySelectorAll('.gcard').forEach((a) => (a.onclick = (e) => { e.preventDefault(); go({ name: 'game', game: a.dataset.game, from: 'guias' }); }));
 }
 

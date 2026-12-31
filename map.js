@@ -13,6 +13,8 @@
   let active = new Set(), hideFound = false, found = {};
   let map = null, root = null, markers = new Map(), thinned = false, tilesOk = true;
   let selId = null, saveTimer = 0;
+  let extra = new Set(); // locais abertos pela busca: aparecem mesmo com a categoria desligada, sem mexer nos filtros
+  let outras = [], alvo = null; // outras regioes do mesmo jogo, para a busca; e o local a abrir depois de trocar de regiao
   let ui = { sec: null, q: '', open: {} };
   const rm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,7 +23,7 @@
     const r = await fetch(`data/mapa-${k}.json`);
     if (!r.ok) throw new Error('dados');
     const d = await r.json();
-    byCat = new Map(); locById = new Map(); searchIdx = null;
+    byCat = new Map(); locById = new Map(); searchIdx = vocab = null;
     d.locs.forEach((l) => {
       locById.set(l[0], l);
       if (!byCat.has(l[1])) byCat.set(l[1], []);
@@ -34,9 +36,9 @@
   const catName = (id) => (cat(id) ? cat(id).t : '');
 
   // ---- icones: pino da categoria ou circulo colorido com o emoji dela ----
-  const iconHtml = (cid, cls = '') => {
-    const c = cat(cid); if (!c) return '';
-    return c.p ? `<img class="mpin ${cls}" src="${D.pins}${c.p}.${D.ext || 'webp'}" alt="" width="30" height="34">` : `<i class="mpin mdot ${cls}" style="--c:${c.c}" aria-hidden="true">${c.e}</i>`;
+  const iconHtml = (cid, cls = '', d = D) => {
+    const c = d.cats[cid]; if (!c) return '';
+    return c.p ? `<img class="mpin ${cls}" src="${d.pins}${c.p}.${d.ext || 'webp'}" alt="" width="30" height="34">` : `<i class="mpin mdot ${cls}" style="--c:${c.c}" aria-hidden="true">${c.e}</i>`;
   };
   const lIcon = (cid, isFound, sel) => L.divIcon({
     className: `mk${isFound ? ' found' : ''}${sel ? ' sel' : ''}`,
@@ -88,7 +90,8 @@
     if (!map) return;
     const b = map.getBounds().pad(0.25), c = map.getCenter();
     const vis = [];
-    active.forEach((cid) => (byCat.get(cid) || []).forEach((l) => {
+    const soltos = [...extra].map((id) => locById.get(id)).filter((l) => !active.has(l[1]));
+    [...[...active].map((cid) => byCat.get(cid) || []), soltos].forEach((ls) => ls.forEach((l) => {
       if (hideFound && found[l[0]] && l[0] !== selId) return;
       if (l[2] >= b.getSouth() && l[2] <= b.getNorth() && l[3] >= b.getWest() && l[3] <= b.getEast()) vis.push(l);
     }));
@@ -101,7 +104,7 @@
       vis.forEach((l) => {
         const p = map.project([l[2], l[3]]);
         const k = Math.floor(p.x / CELL) + ',' + Math.floor(p.y / CELL);
-        if (l[0] === selId || !seen.has(k)) { seen.add(k); keep.push(l); }
+        if (l[0] === selId || extra.has(l[0]) || !seen.has(k)) { seen.add(k); keep.push(l); }
       });
       list = keep.slice(0, MAX_VIEW);
       thinned = true;
@@ -188,14 +191,28 @@
     return fs.some(([w]) => w.length > 2 && t.includes(w)) ? 1 : null;
   };
   const achaCat = (c, ts) => { const t = ' ' + norm(cat(c).t + ' ' + (cat(c).en || '')); return ts.every((fs) => nota(fs, t) != null); };
-  let searchIdx = null;
-  // Todos os locais que tem todas as palavras, do melhor para o pior: nome, depois categoria, depois descricao.
-  function searchLocs(q) {
-    if (!searchIdx) searchIdx = D.locs.map((l) => [l, ' ' + norm(l[4] || ''), ' ' + norm(`${l[7] || ''} ${catName(l[1])} ${cat(l[1])?.en || ''}`), ' ' + norm(l[5] || '')]);
-    const ts = termos(q);
-    if (!ts.length) return [];
+  let searchIdx = null, vocab = null;
+  // Regioes procuradas: a aberta primeiro, depois as outras do mesmo jogo.
+  function indice() {
+    if (!searchIdx) searchIdx = [{ k: key, d: D }, ...outras].flatMap((r) => r.d.locs.map((l) => { const c = r.d.cats[l[1]]; return [l, ' ' + norm(l[4] || ''), ' ' + norm(`${l[7] || ''} ${c ? c.t + ' ' + (c.en || '') : ''}`), ' ' + norm(l[5] || ''), r]; }));
+    return searchIdx;
+  }
+  async function carregaOutras(regioes) {
+    const aqui = key;
+    const rs = await Promise.all(regioes.filter((x) => x[1] !== aqui).map(async ([t, k]) => {
+      try {
+        const velha = outras.find((o) => o.k === k), d = velha ? velha.d : await (await fetch(`data/mapa-${k}.json`)).json();
+        return { k, t, d, found: (await get('meta', 'mapfound-' + k)) || {} };
+      } catch { return null; } // sem rede: procura so nas que abriram
+    }));
+    if (key !== aqui) return;
+    outras = rs.filter(Boolean); searchIdx = vocab = null;
+    const q = $('#mapq'); if (q && document.activeElement === q) drawResults();
+  }
+  // Locais que tem todas as palavras, do melhor para o pior: nome, depois categoria, depois descricao.
+  function procura(ts) {
     const out = [];
-    for (const [l, n, c, d] of searchIdx) {
+    for (const [l, n, c, d, r] of indice()) {
       let p = 0;
       for (const fs of ts) {
         let v = nota(fs, n);
@@ -204,16 +221,65 @@
         if (v == null) { p = -1; break; }
         p += v;
       }
-      if (p >= 0) out.push([l, p]);
+      if (p >= 0) out.push([l, p, r]);
     }
-    return out.sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+    return out.sort((x, y) => x[1] - y[1]);
+  }
+  // letras trocadas, faltando ou sobrando entre duas palavras
+  function distancia(a, b) {
+    let p2 = null, p = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const c = [i];
+      for (let j = 1; j <= b.length; j++) {
+        c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      }
+      p2 = p; p = c;
+    }
+    return p[b.length];
+  }
+  // Palavra que nao existe no mapa: troca pela mais parecida (1 letra; 2 nas longas).
+  function parecida(w) {
+    if (w.length < 4 || /^\d/.test(w)) return null;
+    if (!vocab) { vocab = new Map(); indice().forEach(([, n, c]) => (n + c).split(' ').forEach((x) => { if (x.length > 3) vocab.set(x, (vocab.get(x) || 0) + 1); })); }
+    let m = null;
+    vocab.forEach((q, x) => {
+      if (x.length < w.length - 2) return;
+      const inteira = distancia(w, x), comeco = x.length > w.length ? distancia(w, x.slice(0, w.length + 1)) : 9;
+      const v = Math.min(inteira, comeco + 0.5);
+      if (Math.floor(v) <= (w.length > 7 ? 2 : 1) && (!m || v < m[1] || (v === m[1] && q > m[2]))) m = [x, v, q];
+    });
+    return m && m[0];
+  }
+  function searchLocs(q) {
+    const ts = termos(q);
+    if (!ts.length) return [];
+    const rs = procura(ts);
+    if (rs.length) return rs;
+    let trocou = false;
+    const ws = norm(q).split(' ').map((w) => { if (procura(termos(w)).length) return w; const x = parecida(w); if (x) trocou = true; return x || w; });
+    if (!trocou) return rs;
+    const nv = procura(termos(ws.join(' '))); nv.aprox = ws.join(' ');
+    return nv;
   }
   const PAG = 40;
-  const linhas = (rs, n) => rs.slice(0, n).map((l) => `<button data-id="${esc(l[0])}">${iconHtml(l[1])}<span><b>${esc(l[4] || catName(l[1]))}${found[l[0]] ? ' ✓' : ''}</b><em>${esc(catName(l[1]))}${l[5] ? ' · ' + esc(String(l[5]).replace(/\]\([^)]*\)|[*_[\]]/g, '').slice(0, 120)) : ''}</em></span></button>`).join('') + (rs.length > n ? `<button class="mais" data-mais="${n + PAG}">Mostrar mais (${rs.length - n})</button>` : '');
-  function irPara(id) {
-    const l = locById.get(id);
-    // ativa a categoria se estava desligada, para o marcador aparecer
-    if (!active.has(l[1])) { active.add(l[1]); saveFilt(); updFab(); }
+  const linhas = (rs, n) => rs.slice(0, n).map(([l, , r]) => {
+    const c = r.d.cats[l[1]]?.t || '';
+    return `<button data-id="${esc(l[0])}" data-r="${r.k}">${iconHtml(l[1], '', r.d)}<span><b>${esc(l[4] || c)}${(r.found || found)[l[0]] ? ' ✓' : ''}</b><em>${r.t ? `<strong>${esc(r.t)}</strong> · ` : ''}${esc(c)}${l[5] ? ' · ' + esc(String(l[5]).replace(/\]\([^)]*\)|[*_[\]]/g, '').slice(0, 120)) : ''}</em></span></button>`;
+  }).join('') + (rs.length > n ? `<button class="mais" data-mais="${n + PAG}">Mostrar mais (${rs.length - n})</button>` : '');
+  const conta = (rs) => `<p class="mres-n">${rs.length} ${rs.length === 1 ? 'local' : 'locais'}${rs.aprox ? ` parecidos com “${esc(rs.aprox)}”` : ''}</p>`;
+  function irPara(id, k) {
+    if (k && k !== key) { // outra regiao do mesmo jogo: troca e abre la
+      alvo = { k, id };
+      const s = $('#mapreg'); s.value = k; s.onchange({ target: s });
+      return;
+    }
+    if (D.lista) {
+      const b = [...document.querySelectorAll('#maplista .mlrow')].find((x) => x.dataset.id === id);
+      if (b) { b.scrollIntoView({ block: 'center' }); b.classList.add('achado'); setTimeout(() => b.classList.remove('achado'), 2500); }
+      return;
+    }
+    extra.add(id);
     openCard(id, true);
   }
   function drawResults(ev, n = PAG) {
@@ -221,13 +287,13 @@
     if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
     const rs = searchLocs(q), top = n > PAG ? box.scrollTop : 0;
     box.hidden = false;
-    box.innerHTML = rs.length ? `<p class="mres-n">${rs.length} ${rs.length === 1 ? 'local' : 'locais'}</p>` + linhas(rs, n) : '<p class="mres-empty">Nenhum local encontrado.</p>';
+    box.innerHTML = rs.length ? conta(rs) + linhas(rs, n) : '<p class="mres-empty">Nenhum local encontrado.</p>';
     box.scrollTop = top;
     box.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.mais) return drawResults(null, +b.dataset.mais);
       box.hidden = true; $('#mapq').blur();
-      irPara(b.dataset.id);
+      irPara(b.dataset.id, b.dataset.r);
     };
   }
 
@@ -260,7 +326,7 @@
     });
     // a busca daqui tambem acha locais, abaixo das categorias
     const rs = ui.q.trim().length > 1 ? searchLocs(ui.q) : [];
-    if (rs.length) html += `<p class="mres-n">Locais (${rs.length})</p><div class="mflocs">${linhas(rs, ui.n || PAG)}</div>`;
+    if (rs.length) html += conta(rs) + `<div class="mflocs">${linhas(rs, ui.n || PAG)}</div>`;
     body.innerHTML = html || '<p class="mres-empty">Nada encontrado.</p>';
     body.scrollTop = top;
     const tabs = $('#mftabs');
@@ -288,12 +354,12 @@
     $('#mfq').oninput = (e) => { ui.q = e.target.value; ui.n = 0; drawFilters(); };
     $('#mftabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { ui.sec = b.dataset.s; drawFilters(); } };
     $('#mfall').onclick = () => setCats(D.groups.flatMap((g) => g.c).filter((c) => D.cats[c]), true);
-    $('#mfnone').onclick = () => setCats([...active], false);
+    $('#mfnone').onclick = () => { extra.clear(); setCats([...active], false); };
     $('#mfhide').onclick = () => { hideFound = !hideFound; saveFilt(); refresh(); drawFilters(true); };
     $('#mfbody').onclick = (e) => {
       const mais = e.target.closest('[data-mais]'), loc = e.target.closest('[data-id]');
       if (mais) { ui.n = +mais.dataset.mais; return drawFilters(true); }
-      if (loc) { el.hidden = true; return irPara(loc.dataset.id); }
+      if (loc) { el.hidden = true; return irPara(loc.dataset.id, loc.dataset.r); }
       const gt = e.target.closest('[data-g]'), gs = e.target.closest('[data-gs]'), r = e.target.closest('[data-c]');
       if (gt) { ui.open[gt.dataset.g] = !ui.open[gt.dataset.g]; drawFilters(true); }
       else if (gs) { const g = D.groups.find((x) => x.id == gs.dataset.gs), ids = usadas(g); setCats(ids, !ids.every((c) => active.has(c))); }
@@ -336,9 +402,17 @@
       $('#mapback').onclick = voltar;
       if (regioes) $('#mapreg').onchange = (e) => { const c = e.target.value; try { localStorage.setItem(chave, c); } catch { /* sem storage */ } render(); };
     };
+    const busca = () => {
+      outras = outras.filter((o) => regioes && o.k !== key && regioes.some((x) => x[1] === o.k)); searchIdx = vocab = null; // nunca mistura jogos
+      $('#mapq').oninput = drawResults;
+      $('#mapq').onfocus = drawResults;
+      const l = $('#maplista'); if (l) l.addEventListener('click', () => { $('#mapres').hidden = true; });
+      if (alvo && alvo.k === key) { const id = alvo.id; alvo = null; irPara(id); }
+      if (regioes) carregaOutras(regioes);
+    };
     if (D.lista) {
-      view.innerHTML = `<div class="mapwrap comreg" id="mapwrap"><div class="maptop"><button id="mapback" aria-label="Voltar">${BACK_SVG}</button><b class="mltit">${esc(D.nome)}</b>${seletor}</div><div id="maplista"></div></div>`;
-      ligar(); drawLista();
+      view.innerHTML = `<div class="mapwrap comreg" id="mapwrap"><div class="maptop"><button id="mapback" aria-label="Voltar">${BACK_SVG}</button><input id="mapq" type="search" placeholder="Buscar local…" aria-label="Buscar local" autocomplete="off">${seletor}<div id="mapres" hidden></div></div><div id="maplista"></div></div>`;
+      ligar(); drawLista(); busca();
       return;
     }
     view.innerHTML = `<div class="mapwrap" id="mapwrap"><div id="lmap" aria-label="Mapa de ${esc(D.nome)}" style="background:${D.fundo}"></div>
@@ -366,18 +440,16 @@
     buildFilters();
     ligar();
     $('#mapfab').onclick = openFilters;
-    $('#mapq').oninput = drawResults;
-    $('#mapq').onfocus = drawResults;
     L.DomEvent.disableClickPropagation($('#mapcard'));
     L.DomEvent.disableClickPropagation($('#mapfab'));
-    refresh(); updProg();
+    refresh(); updProg(); busca();
     setTimeout(() => map && map.invalidateSize(), 150);
   }
   function stop() {
     cancelAnimationFrame(rt); clearTimeout(saveTimer);
     if (D && map) put('meta', 'mapfilt-' + (D.filtro || key), { a: [...active], hide: hideFound }).catch(() => {});
     if (map) { map.remove(); map = null; }
-    markers = new Map(); selId = null; root = null;
+    markers = new Map(); selId = null; root = null; extra = new Set();
   }
   window.mapaStart = start; window.mapaStop = stop; window.mapaDebug = () => ({ map, markers });
 })();

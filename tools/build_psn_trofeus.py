@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Gera data/trofeus.json: a lista de trofeus dos jogos da Vitrine (nome em ingles, descricao curta, grau e icone).
 
-Uso: build_psn_trofeus.py PASTA_CACHE   (a pasta guarda o que ja foi baixado: steam.json, pp.json e w/*.txt)
+Uso: build_psn_trofeus.py PASTA_CACHE   (a pasta guarda o que ja foi baixado: steam.json, pp.json, vgt.json e w/*.txt)
 Fontes: guias do PowerPyx (lista da PSN, com grau), API publica da Steam (nome, descricao, icone, grupo de DLC)
-e wikis da Fandom (grau). Nada aqui diz o que o usuario conquistou: isso ele marca no app.
+wikis da Fandom (grau) e VGTimes (lista de PS4/PS5, com grau e icone: vgt.json). Nada aqui diz o que o usuario conquistou: isso ele marca no app.
 Cada trofeu leva um id fixo: as marcacoes salvas dependem dele, entao NUNCA mudar um id ja publicado.
 """
 import json, os, re, sys, unicodedata
@@ -13,6 +13,7 @@ AQUI = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PSN = json.load(open(os.path.join(AQUI, 'data/psn.json')))
 STEAM = json.load(open(W + '/steam.json'))
 PP = json.load(open(W + '/pp.json'))  # {jogo: [[[nome, desc, grau, icone]...] por guia]}
+VGT = json.load(open(W + '/vgt.json'))  # {jogo: [[grupo, [[nome, desc, grau, icone]...]]...]}, o 1o grupo e o jogo base
 SAIDA = os.path.join(AQUI, 'data/trofeus.json')
 
 
@@ -176,7 +177,7 @@ J['The Witness'] = [(BASE, PLAT() + [[a, b, 's' if a in ('Symmetry', 'Keep') els
 J['Patapon'] = [(BASE, json.load(open(W + '/patapon1.json')))]
 # graus que a wiki escreve com outra grafia
 MANUAL = {'Firewatch': {'Firewatch': 'g'}, 'Journey': {'Companion': 's'}, 'BioShock': {'Completed Welcome': 'b', 'Fully Researched Thug Splicer': 'b', 'Fully Researched Gun Splicer': 'b'},
-          'Far Cry 4': {'Brother In Arms': 'b', 'Community Surprise': 's'}, 'Darksiders II': {'Stains of Heresy': 'b'}, "Uncharted 2: Among Thieves Remastered": {'Platinum': 'p'}, "Uncharted 3: Drake's Deception Remastered": {'Platinum': 'p'}}
+          'Far Cry 4': {'Brother In Arms': 'b', 'Community Surprise': 's'}, 'Darksiders II': {'Stains of Heresy': 'b'}, 'The Elder Scrolls V: Skyrim': {'Kindred Judgement': 's'}, "Uncharted 2: Among Thieves Remastered": {'Platinum': 'p'}, "Uncharted 3: Drake's Deception Remastered": {'Platinum': 'p'}}
 
 # ---- grau que falta, pelas wikis e guias antigos do PowerPyx
 GW = {'Darksiders': ['darksiders_Darksiders_achievements'], 'Darksiders II': ['darksiders_Darksiders_II_achievements'], 'Firewatch': ['firewatch_Achievements_and_Trophies'], 'Journey': ['journey_Trophies'],
@@ -184,6 +185,37 @@ GW = {'Darksiders': ['darksiders_Darksiders_achievements'], 'Darksiders II': ['d
       'Far Cry Primal': ['farcry_Far_Cry_Primal_achievements_and_trophies'], 'Horizon Zero Dawn': ['horizonzerodawn_Trophies'], 'The Witcher 3: Wild Hunt': ['witcher_The_Witcher_3_achievements'],
       'The Elder Scrolls V: Skyrim': ['elderscrolls_Achievements_Skyrim_', 'elderscrolls_Achievements_Dawnguard_', 'elderscrolls_Achievements_Hearthfire_', 'elderscrolls_Achievements_Dragonborn_']}
 PLATINAS = ['Godhood', 'Achievement Whore', 'Agent of Perfection', 'From the Depths', 'Apex Predator']
+# o mesmo trofeu com outro nome na PSN: {nome na Steam: nome na PSN}
+OUTRO = {"Another Crab's Treasure": {f'Path of the {x}': f'Way of the {x}' for x in ('True Crab', 'Predator', 'Hermit')}, 'Blasphemous': {'The Fountain of Life': 'Fountain of Life'},
+         'Cult of the Lamb': {'The Prodigal Child': 'Secret The Prodigal Child', 'Rot No More': 'Secret Sheep in Wolf’s Clothing'}, "Death's Door": {'Baul Plart, Hall Cop': 'No Threat Detected', 'A True End': 'A True Ending'},
+         'Dying Light': {"You realize it's only points, don't you?": "You realize it's only points, do you?"}, 'LittleBigPlanet 3': {'Moons on a Stick': 'Moon On A Stick'},
+         "Marvel's Spider-Man Remastered": {'Disorganised Crime': 'Disorganized Crime'}, 'Unravel Two': {'Fireproof': 'Out of the frying pan, out of the fire', 'Rescuer': 'Extracurricular'}}
+# Nexomon: 1 ouro e 3 pratas; o resto e bronze (58)
+NEXO = {'DESTROY OMNICRON (FOR REAL)': 'g', 'BECOME THE NEXOLORD!': 's', 'COLLECT ALL 310 NEXOMON!': 's', 'WIN 500 BATTLES!': 's'}
+MANUAL['Nexomon'] = {t[0]: NEXO.get(t[0], 'b') for t in J['Nexomon'][0][1][1:]}
+MANUAL['Uncharted 2: Among Thieves Remastered'].update({'Bare-knuckle Brawler': 'b', 'Bare-knuckle Slugger': 'b', 'Bullet Train From Hell': 'b'})
+MANUAL["Uncharted 3: Drake's Deception Remastered"]['Bare-knuckle Slugger'] = 'b'
+
+
+def vgt(n, nome, primeiro, plat):
+    """A linha da VGTimes do mesmo trofeu: no jogo base procura primeiro no grupo base, nas DLCs primeiro nas DLCs."""
+    gs = VGT.get(n, [])
+    alvo = nz(OUTRO.get(n, {}).get(nome, nome))
+    for _, l in (gs if primeiro else gs[1:] + gs[:1]):
+        for t in l:
+            if t[2] == 'p' if plat else nz(t[0]) == alvo:
+                return t
+
+
+# listas que a PSN tem diferentes do que as outras fontes dao
+dl = {nz(t[0]) for _, l in VGT['Graveyard Keeper'][1:] for t in l}
+J['Graveyard Keeper'] = J['Graveyard Keeper'][:1] + [(t, [x for x in l if nz(x[0]) in dl]) for t, l in J['Graveyard Keeper'][1:]]
+for n in ("Astro's Playroom", 'Astro Bot'):
+    ja = {nz(t[0]): t for _, l in J[n] for t in l}
+    extra = [t for _, l in VGT[n][1:] for t in l]
+    extra += [t for t in VGT[n][0][1] if nz(t[0]) not in ja and nz(t[0]) not in {nz(e[0]) for e in extra}]
+    ex = {nz(t[0]) for t in extra}
+    J[n] = [(BASE, [t for _, l in J[n] for t in l if nz(t[0]) not in ex]), ('Atualizações', [ja.get(nz(t[0]), t) for t in extra])]
 F, tot = {}, 0
 for p in PSN:
     n = p['name']
@@ -193,7 +225,7 @@ for p in PSN:
     gr = graus(wiki(*GW[n]), nomes) if n in GW else {}
     icone = {nz(t[0]): t[3] for t in steam(n)} if STEAM.get(n) else {}
     vis, saida, graus_ = set(), [], {}
-    for titulo, l in J[n]:
+    for ig, (titulo, l) in enumerate(J[n]):
         o = []
         for nome, d, k, ic in l:
             k = k or MANUAL.get(n, {}).get(nome) or gr.get(nome, '') or ('p' if nome in PLATINAS else '')
@@ -203,7 +235,15 @@ for p in PSN:
             i = nz(nome) or 'x' + str(len(o))
             while i in vis: i += '-2'
             vis.add(i)
-            o.append([i, nome, d, k, icone.get(nz(nome)) or ic.replace('//www', 'https://www', 1) if ic.startswith('//') else icone.get(nz(nome)) or ic])
+            v = vgt(n, nome, ig == 0, k == 'p' or i == 'platina')
+            ic_v = v[3] if v else ''
+            if n.endswith('Skyrim') and k == 'p': nome, ic_v = 'Platinum', 'https://static.wikia.nocookie.net/elderscrolls/images/8/87/Platinum_Trophy.png'
+            if v:
+                if k and v[2] and k != v[2] and n != 'Darksiders II': print('  GRAU DIFERENTE', n, nome, k, v[2])
+                k = v[2] if n == 'Darksiders II' else k or v[2]  # a wiki erra 7 graus do Darksiders II
+                if nome == 'Platina': nome, d = ('Platinum' if nz(v[0]).startswith('platinumtrophy') else v[0]), v[1]
+                if nome in OUTRO.get(n, {}): nome = v[0].replace('Secret ', '')
+            o.append([i, nome, d, k, (icone.get(nz(nome)) or ic.replace('//www', 'https://www', 1) if ic.startswith('//') else icone.get(nz(nome)) or ic) or ic_v])
             graus_[k] = graus_.get(k, 0) + 1
         saida.append([titulo, o])
     F[n] = saida
@@ -211,6 +251,6 @@ for p in PSN:
     b = {}
     for t in saida[0][1]: b[t[3]] = b.get(t[3], 0) + 1
     aviso = ('' if sum(q) == p['total'] else ' <<< TOTAL') + (' <<< BASE>GANHOS' if p['plat'] and q[0] > p['earned'] else '') + ('' if b.get('p', 0) == 1 or n in ('Firewatch', 'Journey') else f" <<< PLATINA {b.get('p', 0)}")
-    print(f"{n}: {q} PSN {p['earned']}/{p['total']} base {b} ganhos g{p['g']} s{p['s']} b{p['b']} sem desc {sum(not t[2] for _, o in saida for t in o)} sem icone {sum(not t[4] for _, o in saida for t in o)}{aviso}")
+    print(f"{n}: {q} PSN {p['earned']}/{p['total']} base {b} ganhos g{p['g']} s{p['s']} b{p['b']} sem grau {sum(not t[3] for _, o in saida for t in o)} sem desc {sum(not t[2] for _, o in saida for t in o)} sem icone {sum(not t[4] for _, o in saida for t in o)}{aviso}")
 json.dump(F, open(SAIDA, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(tot, 'trofeus', os.path.getsize(SAIDA) // 1024, 'KB')

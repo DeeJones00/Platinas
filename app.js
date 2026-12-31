@@ -235,8 +235,11 @@ async function init() {
   // marcacoes que ja vem nos guias: ao restaurar um codigo, um guia ainda intocado fica identico ao original
   if (primeira) await put('meta', 'inicial', Object.fromEntries(Object.entries(progress).map(([id, p]) => [id, Object.keys(p.done)])));
   Object.values(guides).forEach((g) => g.game && !games.includes(g.game) && games.push(g.game));
+  await leMarcas();
   render();
   sincronizar();
+  // a lista de trofeus chega depois da tela; so redesenha se ha marcacao que muda algum numero
+  leTrofeus().then(() => { if (route.name === 'home' && (psn || []).some((p) => { const c = contaTrof(p); return c.done !== p.earned || c.plat !== p.plat; })) render(); });
 }
 
 // ---------- Progresso no servidor (servidor/worker.js): salva e atualiza sozinho ----------
@@ -323,7 +326,8 @@ async function umaVolta(rem) {
   if (arrLa && arrLa.t > ((await get('meta', 'arrumacao'))?.t || 0)) { arr = arrLa; await put('meta', 'arrumacao', arr); mudou = true; }
   // base so com o que existe neste aparelho: guia que chegar depois nao conta como "desmarcado aqui"
   await put('meta', 'syncBase', { p: Object.fromEntries(Object.entries(novo.p).filter(([id]) => guides[id])), m: novo.m, g: novo.g });
-  if (mudou && (route.name === 'home' || route.name === 'game') && !$('.sheet-bg')) render();
+  if (mudou) await leMarcas();
+  if (mudou && ['home', 'game', 'trof'].includes(route.name) && !$('.sheet-bg')) render();
   return true;
 }
 document.addEventListener('visibilitychange', () => sincronizar());
@@ -472,8 +476,8 @@ function render() {
   if (pegado) { renderDepois = true; return; } // nao troca a tela com um jogo no dedo
   clearTimeout(toastTimer);
   const tt = $('#toast'); if (tt) tt.classList.remove('show');
-  back.hidden = ['home', 'game', 'map'].includes(route.name);
-  document.querySelector('body > header').style.display = ['home', 'game', 'map'].includes(route.name) ? 'none' : '';
+  back.hidden = ['home', 'game', 'map', 'trof'].includes(route.name);
+  document.querySelector('body > header').style.display = ['home', 'game', 'map', 'trof'].includes(route.name) ? 'none' : '';
   if (route.name === 'home' && !route.tab) route.tab = curTab();
   tabbar();
   actions.innerHTML = '';
@@ -481,7 +485,7 @@ function render() {
   applyTheme();
   if (window.mapaStop) window.mapaStop();
   document.body.classList.toggle('maptab', route.name === 'map');
-  ({ home, game: gameView, map: mapView, edit, read }[route.name])();
+  ({ home, game: gameView, trof: trofView, map: mapView, edit, read }[route.name])();
 }
 
 // Icones dos botoes (SVG de traco, herdam a cor do texto)
@@ -743,9 +747,9 @@ function vitrine() {
   if (psn) {
     items = psn.map((p) => {
       const game = PSN_ALIAS[p.name] && games.includes(PSN_ALIAS[p.name]) ? PSN_ALIAS[p.name] : null;
-      return { name: game || p.name, game, done: p.earned, total: p.total, plat: p.plat, src: p };
+      return { name: game || p.name, game, ...contaTrof(p), src: p };
     });
-    psn.forEach((p) => { tot.platina += p.plat ? 1 : 0; tot.ouro += p.g; tot.prata += p.s; tot.bronze += p.b; });
+    items.forEach(({ plat, src: p }) => { tot.platina += plat ? 1 : 0; tot.ouro += p.g; tot.prata += p.s; tot.bronze += p.b; });
     nJogos = psn.length;
   } else {
     items = games.map((n) => {
@@ -768,13 +772,13 @@ function vitrine() {
     const full = has && it.done === it.total;
     const badge = has ? `<div class="badge"><span class="count">${it.done}<small>/${it.total}</small></span>${cupSvg('plat' + (it.plat ? ' on' : ''), 'var(--plat)')}</div>` : '';
     const lbl = `${esc(it.name)}${has ? `, ${it.done} de ${it.total} troféus${it.plat ? ', platinado' : ''}` : ''}`;
-    const cls = `shelf-card${it.plat ? ' done' : ''}${full ? ' full' : ''}${it.game ? ' link' : ''}`;
+    const cls = `shelf-card${it.plat ? ' done' : ''}${full ? ' full' : ''}${it.game || it.src ? ' link' : ''}`;
     const inner = `<div class="cover${gameCap || it.src ? '' : ' no-art'}">${cover}${badge}</div><div class="name">${esc(it.name)}</div>`;
     const livre = it.src && !it.plat && !(it.total > 0 && full); // platina e 100% nao mudam de secao
     const sty = `style="--i:${Math.min(i, 12)}" data-k="${esc(chave(it))}" data-nome="${esc(it.name)}"${livre ? ' data-livre="1"' : ''}`;
     return it.game
       ? `<a class="${cls}" href="#" role="button" tabindex="0" data-game="${esc(it.game)}" ${sty} aria-label="${lbl}">${inner}</a>`
-      : `<div class="${cls}" ${sty} role="img" aria-label="${lbl}">${inner}</div>`;
+      : `<a class="${cls}" href="#" role="button" tabindex="0" ${sty} aria-label="${lbl}">${inner}</a>`;
   };
   let shelves;
   if (psn) {
@@ -804,7 +808,8 @@ function vitrine() {
   bindSecs();
   countUp();
   arrastaveis(view.querySelectorAll('.shelf-card'));
-  view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game, from: 'vitrine' })));
+  // jogo com guia abre a tela dele; os demais abrem direto a lista de trofeus
+  view.querySelectorAll('.shelf-card').forEach((c) => act(c, () => (c.dataset.game ? go({ name: 'game', game: c.dataset.game, from: 'vitrine' }) : go({ name: 'trof', game: c.dataset.k, from: 'vitrine' }))));
 }
 
 // ---------- Home: abas Guias / Vitrine ----------
@@ -837,7 +842,7 @@ function home() {
     const gs = Object.values(guides).filter((g) => g.game === game);
     let d = 0, t = 0;
     gs.forEach((g) => { const s = guideStats(g); d += s.d; t += s.t; });
-    const pp = psnOf(game), st = pp ? null : trophyStats(game), hd = pp ? { done: pp.earned, total: pp.total, plat: pp.plat } : st;
+    const pp = psnOf(game), st = pp ? null : trophyStats(game), hd = pp ? contaTrof(pp) : st;
     const cap = coverImg(game);
     const art = cap || `<div class="ini" style="--h:${hue(game)}"><b>${initials(game)}</b></div>`;
     const tr = hd ? `<span class="tr">${cupSvg('', 'var(--plat)')}${hd.done}/${hd.total} troféus${hd.plat ? ' · platina' : ''}</span>` : '';
@@ -860,7 +865,7 @@ function gameView() {
   const t = themeOf(game), cap = coverImg(game);
   const bgUrl = COVER[t] ? `style="background-image:url('${COVER[t]}')"` : '';
   const art = cap || `<div class="ini" style="--h:${hue(game)}"><b>${initials(game)}</b></div>`;
-  const pp = psnOf(game), hd = pp ? { done: pp.earned, total: pp.total, plat: pp.plat } : st;
+  const pp = psnOf(game), hd = pp ? contaTrof(pp) : st;
   const sub = hd ? `${cupSvg('cup' + (hd.plat ? ' on' : ''), 'var(--plat)')}<span>${hd.done} / ${hd.total} troféus</span>` : `<span>${gs.length} ${gs.length === 1 ? 'guia' : 'guias'}</span>`;
   const lista = gs.map((g) => {
     const s = guideStats(g), trof = st && g.id === st.guideId;
@@ -872,11 +877,93 @@ function gameView() {
       <div class="art${cap ? '' : ' no-art'}">${art}</div>
       <div class="meta"><h1>${esc(game)}</h1><div class="row">${sub}</div></div></div>
     ${MAPAS[game] ? `<nav class="guides"><a class="guide mapa" href="#" id="vmapa"><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS.mapa}</svg><span class="n">Mapa interativo</span><span class="ch" aria-hidden="true">›</span></a></nav>` : ''}
+    ${pp && !SEM_LISTA.includes(pp.name) ? `<nav class="guides"><a class="guide mapa" href="#" id="vtrof">${cupSvg('cup', 'var(--plat)')}<span class="n">Meus troféus</span><span class="c">${hd.done}/${hd.total}</span><span class="ch" aria-hidden="true">›</span></a></nav>` : ''}
     <h2>Guias</h2>
     ${gs.length ? `<nav class="guides">${lista}</nav>` : '<p class="empty">Pasta vazia.</p>'}`;
   $('#vback').onclick = () => go({ name: 'home', tab: route.from });
   if ($('#vmapa')) $('#vmapa').onclick = (e) => { e.preventDefault(); go({ name: 'map', game, from: route.from }); };
+  if ($('#vtrof')) $('#vtrof').onclick = (e) => { e.preventDefault(); go({ name: 'trof', game: pp.name, volta: game, from: route.from }); };
   view.querySelectorAll('.guide[data-id]').forEach((c) => (c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: route.from }); }));
+}
+
+// ---------- Lista de trofeus de um jogo da Vitrine ----------
+// data/trofeus.json (tools/build_psn_trofeus.py): { nome na PSN: [[grupo, [[id, nome, descricao, grau p/g/s/b ou '', icone]]]] }; o 1o grupo e o jogo base.
+// O que o usuario conquistou ele marca aqui. Fica em meta 'mapfound-trofeus-<jogo>' = { id: 1 }, o mesmo formato dos mapas, e por isso
+// sincroniza junto. Com platina o jogo base ja vem conquistado (com 100% na PSN, tudo); se ele desmarcar um desses, guarda '-id'.
+let trofeus = null, marcas = {};
+const SEM_LISTA = ['Grand Theft Auto VI', 'Patapon 1 + 2 Replay']; // o guia de trofeus deles ja e a lista para marcar
+const chaveTrof = (nome) => 'mapfound-trofeus-' + semAcento(nome).replace(/[^a-z0-9]/g, '');
+const leMarcas = async () => { const m = await all('meta'); marcas = Object.fromEntries(Object.entries(m).filter(([k]) => k.startsWith('mapfound-trofeus-'))); };
+const leTrofeus = async () => { if (!trofeus) try { const r = await fetch('data/trofeus.json'); if (r.ok) trofeus = await r.json(); } catch { /* sem rede e sem copia */ } return trofeus; };
+const jaVem = (p, i) => p.earned === p.total || (p.plat && i === 0);
+const temTrof = (p, i, id) => { const m = marcas[chaveTrof(p.name)] || {}; return !!m[id] || (jaVem(p, i) && !m['-' + id]); };
+// numeros do jogo: os da PSN, ou os marcados aqui quando ja passaram deles
+function contaTrof(p) {
+  let n = 0, plat = p.plat;
+  (trofeus?.[p.name] || []).forEach(([, l], i) => l.forEach((t) => { if (temTrof(p, i, t[0])) { n++; if (t[3] === 'p') plat = true; } }));
+  return { marcados: n, done: Math.min(p.total, Math.max(p.earned, n)), total: p.total, plat };
+}
+let filaMarca = Promise.resolve();
+const marcaTrof = (p, pares) => (filaMarca = filaMarca.then(async () => { // pares: [[grupo, id, conquistado]]
+  const k = chaveTrof(p.name), cur = (await get('meta', k)) || {};
+  pares.forEach(([i, id, sim]) => {
+    delete cur[id]; delete cur['-' + id];
+    if (sim !== jaVem(p, i)) cur[(sim ? '' : '-') + id] = 1;
+  });
+  await put('meta', k, cur); marcas[k] = cur;
+}).catch(() => {})); // put ja avisa quando nao salva
+async function trofView() {
+  const aqui = route, p = (psn || []).find((x) => x.name === route.game);
+  if (!p) return go({ name: 'home', tab: 'vitrine' }, true);
+  const nome = p.name, jogo = route.volta || nome;
+  title.textContent = jogo;
+  const wk = wikiCache().m?.[nome], cap = coverImg(jogo);
+  const capa = cap || (wk ? `<img alt="" src="${wk}">` : `<img class="psnimg" alt="" src="${psnCover(p)}">`);
+  view.innerHTML = `
+    <div class="hero"><div class="bg" style="background-image:url('${esc(COVER[themeOf(jogo)] || wk || psnCover(p))}')"></div>
+      <button class="back" id="vback" aria-label="Voltar">${BACK_SVG}</button>
+      <div class="art">${capa}</div>
+      <div class="meta"><h1>${esc(jogo)}</h1><div class="row" id="trofn"></div></div></div>
+    <div id="trofs"><p class="empty">Carregando troféus…</p></div>`;
+  $('#vback').onclick = () => go(route.volta ? { name: 'game', game: route.volta, from: route.from } : { name: 'home', tab: 'vitrine' });
+  const topo = () => { const c = contaTrof(p); $('#trofn').innerHTML = `${cupSvg('cup' + (c.plat ? ' on' : ''), 'var(--plat)')}<span>${c.done} / ${c.total} troféus</span>`; return c; };
+  topo();
+  await leTrofeus();
+  if (route !== aqui || !$('#trofs')) return;
+  const l = trofeus && trofeus[nome];
+  if (!l) { $('#trofs').innerHTML = `<p class="empty">${trofeus ? 'Lista deste jogo ainda não cadastrada.' : 'Sem conexão. Abra de novo quando a internet voltar.'}</p>`; return; }
+  const G = { p: 'Platina', g: 'Ouro', s: 'Prata', b: 'Bronze' }, COR = { p: 'plat', g: 'gold', s: 'silver', b: 'bronze' };
+  const url = (ic) => (ic.startsWith('s:') ? `https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/${ic.slice(2)}.jpg` : ic);
+  const soma = l.reduce((a, [, ts]) => a + ts.length, 0);
+  const aviso = soma < p.total ? `Faltam ${p.total - soma} troféus de atualizações nesta lista.` : soma > p.total ? 'As expansões seguem a lista do PC e podem ter itens a mais.' : '';
+  $('#trofs').innerHTML = `<p class="trofdica" id="trofdica"></p>${l.map(([g, ts], i) => `
+    <h2 class="tgr"><span>${esc(g)}</span><button class="todos" data-g="${i}">Marcar todos</button><em></em></h2>
+    <ul class="trofs" data-g="${i}">${ts.map(([id, n, d, k, ic]) => `<li><button class="tr1" role="checkbox" data-id="${esc(id)}">${ic ? `<span class="tic"><img alt="" src="${esc(url(ic))}" loading="lazy" decoding="async" onerror="this.remove()"></span>` : k === 'p' ? `<span class="tic taca">${cupSvg('', 'var(--plat)')}</span>` : ''}<span class="tx"><b>${esc(n)}</b><span>${esc(d)}</span></span>${k && (ic || k !== 'p') ? `<span class="tg" role="img" aria-label="${G[k]}">${cupSvg('', `var(--${COR[k]})`)}</span>` : ''}<span class="tok" aria-hidden="true"></span></button></li>`).join('')}</ul>`).join('')}${aviso ? `<p class="trofdica">${aviso}</p>` : ''}`;
+  const pinta = () => {
+    if (route !== aqui || !$('#trofdica')) return;
+    view.querySelectorAll('ul.trofs').forEach((u) => {
+      const i = +u.dataset.g; let n = 0;
+      u.querySelectorAll('.tr1').forEach((b) => { const s = temTrof(p, i, b.dataset.id); n += s; b.classList.toggle('falta', !s); b.setAttribute('aria-checked', s); });
+      const h = u.previousElementSibling, t = l[i][1].length;
+      h.querySelector('em').textContent = `${n}/${t}`; h.querySelector('.todos').hidden = n === t;
+    });
+    const c = topo();
+    $('#trofdica').textContent = c.marcados < Math.min(p.earned, soma) ? `Toque nos que você já conquistou. Na PSN são ${p.earned}; aqui estão marcados ${c.marcados}.` : c.marcados ? '' : 'Toque nos que você já conquistou.';
+  };
+  pinta();
+  const muda = async (pares, msg) => {
+    const antes = pares.map(([i, id]) => [i, id, temTrof(p, i, id)]);
+    await marcaTrof(p, pares); pinta();
+    toast(msg, async () => { await marcaTrof(p, antes); pinta(); });
+  };
+  view.querySelectorAll('.tr1').forEach((b) => (b.onclick = () => {
+    const i = +b.closest('ul').dataset.g, sim = !temTrof(p, i, b.dataset.id);
+    muda([[i, b.dataset.id, sim]], (sim ? 'Conquistado: ' : 'Desmarcado: ') + b.querySelector('b').textContent.slice(0, 40));
+  }));
+  view.querySelectorAll('.todos').forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.g, f = l[i][1].filter((t) => !temTrof(p, i, t[0]));
+    muda(f.map((t) => [i, t[0], true]), `Marcados ${f.length} troféus`);
+  }));
 }
 
 // ---------- Editor ----------

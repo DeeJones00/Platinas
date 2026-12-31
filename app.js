@@ -472,8 +472,8 @@ function render() {
   if (pegado) { renderDepois = true; return; } // nao troca a tela com um jogo no dedo
   clearTimeout(toastTimer);
   const tt = $('#toast'); if (tt) tt.classList.remove('show');
-  back.hidden = ['home', 'game', 'map'].includes(route.name);
-  document.querySelector('body > header').style.display = ['home', 'game', 'map'].includes(route.name) ? 'none' : '';
+  back.hidden = ['home', 'game', 'map', 'trof'].includes(route.name);
+  document.querySelector('body > header').style.display = ['home', 'game', 'map', 'trof'].includes(route.name) ? 'none' : '';
   if (route.name === 'home' && !route.tab) route.tab = curTab();
   tabbar();
   actions.innerHTML = '';
@@ -481,7 +481,7 @@ function render() {
   applyTheme();
   if (window.mapaStop) window.mapaStop();
   document.body.classList.toggle('maptab', route.name === 'map');
-  ({ home, game: gameView, map: mapView, edit, read }[route.name])();
+  ({ home, game: gameView, trof: trofView, map: mapView, edit, read }[route.name])();
 }
 
 // Icones dos botoes (SVG de traco, herdam a cor do texto)
@@ -768,13 +768,13 @@ function vitrine() {
     const full = has && it.done === it.total;
     const badge = has ? `<div class="badge"><span class="count">${it.done}<small>/${it.total}</small></span>${cupSvg('plat' + (it.plat ? ' on' : ''), 'var(--plat)')}</div>` : '';
     const lbl = `${esc(it.name)}${has ? `, ${it.done} de ${it.total} troféus${it.plat ? ', platinado' : ''}` : ''}`;
-    const cls = `shelf-card${it.plat ? ' done' : ''}${full ? ' full' : ''}${it.game ? ' link' : ''}`;
+    const cls = `shelf-card${it.plat ? ' done' : ''}${full ? ' full' : ''}${it.game || it.src ? ' link' : ''}`;
     const inner = `<div class="cover${gameCap || it.src ? '' : ' no-art'}">${cover}${badge}</div><div class="name">${esc(it.name)}</div>`;
     const livre = it.src && !it.plat && !(it.total > 0 && full); // platina e 100% nao mudam de secao
     const sty = `style="--i:${Math.min(i, 12)}" data-k="${esc(chave(it))}" data-nome="${esc(it.name)}"${livre ? ' data-livre="1"' : ''}`;
     return it.game
       ? `<a class="${cls}" href="#" role="button" tabindex="0" data-game="${esc(it.game)}" ${sty} aria-label="${lbl}">${inner}</a>`
-      : `<div class="${cls}" ${sty} role="img" aria-label="${lbl}">${inner}</div>`;
+      : `<a class="${cls}" href="#" role="button" tabindex="0" ${sty} aria-label="${lbl}">${inner}</a>`;
   };
   let shelves;
   if (psn) {
@@ -804,7 +804,8 @@ function vitrine() {
   bindSecs();
   countUp();
   arrastaveis(view.querySelectorAll('.shelf-card'));
-  view.querySelectorAll('.shelf-card[data-game]').forEach((c) => act(c, () => go({ name: 'game', game: c.dataset.game, from: 'vitrine' })));
+  // jogo com guia abre a tela dele; os demais abrem direto a lista de trofeus
+  view.querySelectorAll('.shelf-card').forEach((c) => act(c, () => (c.dataset.game ? go({ name: 'game', game: c.dataset.game, from: 'vitrine' }) : go({ name: 'trof', game: c.dataset.k, from: 'vitrine' }))));
 }
 
 // ---------- Home: abas Guias / Vitrine ----------
@@ -872,11 +873,44 @@ function gameView() {
       <div class="art${cap ? '' : ' no-art'}">${art}</div>
       <div class="meta"><h1>${esc(game)}</h1><div class="row">${sub}</div></div></div>
     ${MAPAS[game] ? `<nav class="guides"><a class="guide mapa" href="#" id="vmapa"><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS.mapa}</svg><span class="n">Mapa interativo</span><span class="ch" aria-hidden="true">›</span></a></nav>` : ''}
+    ${pp ? `<nav class="guides"><a class="guide mapa" href="#" id="vtrof">${cupSvg('cup', 'var(--plat)')}<span class="n">Meus troféus</span><span class="c">${pp.earned}/${pp.total}</span><span class="ch" aria-hidden="true">›</span></a></nav>` : ''}
     <h2>Guias</h2>
     ${gs.length ? `<nav class="guides">${lista}</nav>` : '<p class="empty">Pasta vazia.</p>'}`;
   $('#vback').onclick = () => go({ name: 'home', tab: route.from });
   if ($('#vmapa')) $('#vmapa').onclick = (e) => { e.preventDefault(); go({ name: 'map', game, from: route.from }); };
+  if ($('#vtrof')) $('#vtrof').onclick = (e) => { e.preventDefault(); go({ name: 'trof', game: pp.name, volta: game, from: route.from }); };
   view.querySelectorAll('.guide[data-id]').forEach((c) => (c.onclick = (e) => { e.preventDefault(); go({ name: 'read', id: c.dataset.id, from: route.from }); }));
+}
+
+// ---------- Lista de trofeus de um jogo da Vitrine ----------
+// data/trofeus.json: { nome na PSN: [[grupo]] ou [nome, descricao, grau p/g/s/b, icone, data da conquista | 1 | 0] }.
+// Retrato do perfil no dia da leitura, como data/psn.json: nao usa nem altera as marcacoes dos guias.
+let trofeus = null;
+async function trofView() {
+  const aqui = route, nome = route.game, p = (psn || []).find((x) => x.name === nome), jogo = route.volta || nome;
+  title.textContent = jogo;
+  const wk = wikiCache().m?.[nome], cap = coverImg(jogo);
+  const capa = cap || (wk ? `<img alt="" src="${wk}">` : p ? `<img class="psnimg" alt="" src="${psnCover(p)}">` : `<div class="ini" style="--h:${hue(nome)}"><b>${initials(nome)}</b></div>`);
+  const fundo = COVER[themeOf(jogo)] || wk || (p ? psnCover(p) : '');
+  view.innerHTML = `
+    <div class="hero"><div class="bg" ${fundo ? `style="background-image:url('${esc(fundo)}')"` : ''}></div>
+      <button class="back" id="vback" aria-label="Voltar">${BACK_SVG}</button>
+      <div class="art${cap || p ? '' : ' no-art'}">${capa}</div>
+      <div class="meta"><h1>${esc(jogo)}</h1>${p ? `<div class="row">${cupSvg('cup' + (p.plat ? ' on' : ''), 'var(--plat)')}<span>${p.earned} / ${p.total} troféus</span></div>` : ''}</div></div>
+    <div id="trofs"><p class="empty">Carregando troféus…</p></div>`;
+  $('#vback').onclick = () => go(route.volta ? { name: 'game', game: route.volta, from: route.from } : { name: 'home', tab: 'vitrine' });
+  try { trofeus ||= await (await fetch('data/trofeus.json')).json(); } catch { /* sem rede e sem copia */ }
+  if (route !== aqui) return;
+  const l = trofeus && trofeus[nome];
+  if (!l) { $('#trofs').innerHTML = `<p class="empty">${trofeus ? 'Lista deste jogo ainda não cadastrada.' : 'Sem conexão. Abra de novo quando a internet voltar.'}</p>`; return; }
+  const G = { p: 'Platina', g: 'Ouro', s: 'Prata', b: 'Bronze' }, COR = { p: 'plat', g: 'gold', s: 'silver', b: 'bronze' };
+  let html = '';
+  const grupos = []; // [[titulo, trofeus]]
+  l.forEach((t) => { if (t.length === 1) grupos.push([t[0], []]); else { if (!grupos.length) grupos.push(['', []]); grupos[grupos.length - 1][1].push(t); } });
+  grupos.forEach(([g, ts]) => {
+    html += `${g ? `<h2 class="tgr">${esc(g)}<em>${ts.filter((t) => t[4]).length}/${ts.length}</em></h2>` : ''}<ul class="trofs">${ts.map(([n, d, k, ic, quando]) => `<li class="tr1${quando ? '' : ' falta'}"><span class="tic"><img alt="" src="${esc(ic)}" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="tx"><b>${esc(n)}</b><span>${esc(d)}</span>${typeof quando === 'string' ? `<em>${esc(quando)}</em>` : ''}</span><span class="tg" role="img" aria-label="${G[k]}, ${quando ? 'conquistado' : 'não conquistado'}">${cupSvg('', `var(--${COR[k]})`)}</span></li>`).join('')}</ul>`;
+  });
+  $('#trofs').innerHTML = html;
 }
 
 // ---------- Editor ----------

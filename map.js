@@ -129,7 +129,9 @@
     if (prev && prev !== id) restyle(prev);
     if (fly) {
       const z = Math.max(map.getZoom(), D.foco || D.nativeZoom);
-      if (rm()) map.setView([l[2], l[3]], z, { animate: false }); else map.flyTo([l[2], l[3]], z, { duration: 0.8 });
+      // centro um pouco abaixo do ponto: ele fica na parte de cima, livre do cartao
+      const c = map.unproject(map.project([l[2], l[3]], z).add([0, map.getSize().y * 0.25]), z);
+      if (rm()) map.setView(c, z, { animate: false }); else map.flyTo(c, z, { duration: 0.8 });
     } else {
       // evita o cartao cobrir o marcador: sobe o ponto um pouco
       const sz = map.getSize(), p = map.latLngToContainerPoint([l[2], l[3]]);
@@ -162,29 +164,71 @@
   }
 
   // ---- busca de locais ----
-  const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  let searchIdx = null;
-  function searchLocs(q) {
-    if (!searchIdx) searchIdx = D.locs.map((l) => [l, norm(`${l[4]} ${l[7] || ''} ${catName(l[1])} ${cat(l[1]) ? cat(l[1]).en : ''}`)]);
-    const t = norm(q).split(/\s+/).filter(Boolean);
-    if (!t.length) return [];
-    const out = [];
-    for (const [l, s] of searchIdx) { if (t.every((w) => s.includes(w))) { out.push(l); if (out.length >= 30) break; } }
-    return out;
+  // Sem acento, apostrofo, hifen nem maiuscula. Palavra com 5 letras ou mais ignora espacos: "peewee" acha "Pee Wee".
+  const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’`´]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  // Nomes em portugues e em ingles valem igual (os titulos do mapa misturam os dois).
+  const SINON = [['outdoor', 'billboard'], ['assalto', 'heist', 'robbery'], ['ponte', 'bridge'], ['barco', 'boat'], ['cassino', 'casino'], ['cofre', 'safe'], ['telhado', 'roof', 'rooftop'], ['arma', 'weapon', 'gun'],
+    ['carro', 'car'], ['corrida', 'race'], ['praia', 'beach'], ['igreja', 'church'], ['escultura', 'sculpture'], ['monumento', 'landmark'], ['curiosidade', 'curiosity'], ['cartao', 'card'], ['revista', 'magazine'],
+    ['tatuagem', 'tattoo'], ['loja', 'shop', 'store'], ['caverna', 'cave'], ['ilha', 'island'], ['farol', 'lighthouse'], ['estatua', 'statue'], ['garagem', 'garage'], ['hospital', 'clinic'], ['caixa', 'box', 'crate']];
+  // formas da palavra: como foi escrita, no singular e os sinonimos
+  function formas(w) {
+    const f = new Set([w]);
+    if (w.length > 3) {
+      if (/(oes|aes)$/.test(w)) f.add(w.slice(0, -3) + 'ao');
+      if (/ies$/.test(w)) f.add(w.slice(0, -3) + 'y');
+      if (/s$/.test(w)) f.add(w.slice(0, -1));
+    }
+    SINON.forEach((g) => { if (g.some((x) => f.has(x))) g.forEach((x) => f.add(x)); });
+    return [...f].map((x) => [x, x.length > 4 ? new RegExp(' ' + [...x].join(' ?')) : null]);
   }
-  function drawResults() {
+  const termos = (q) => norm(q).split(' ').filter(Boolean).map(formas);
+  // nota de uma palavra num texto ' normalizado': 0 comeca palavra, 1 no meio, null nao tem
+  const nota = (fs, t) => {
+    if (fs.some(([w, re]) => (re ? re.test(t) : t.includes(' ' + w)))) return 0;
+    return fs.some(([w]) => w.length > 2 && t.includes(w)) ? 1 : null;
+  };
+  const achaCat = (c, ts) => { const t = ' ' + norm(cat(c).t + ' ' + (cat(c).en || '')); return ts.every((fs) => nota(fs, t) != null); };
+  let searchIdx = null;
+  // Todos os locais que tem todas as palavras, do melhor para o pior: nome, depois categoria, depois descricao.
+  function searchLocs(q) {
+    if (!searchIdx) searchIdx = D.locs.map((l) => [l, ' ' + norm(l[4] || ''), ' ' + norm(`${l[7] || ''} ${catName(l[1])} ${cat(l[1])?.en || ''}`), ' ' + norm(l[5] || '')]);
+    const ts = termos(q);
+    if (!ts.length) return [];
+    const out = [];
+    for (const [l, n, c, d] of searchIdx) {
+      let p = 0;
+      for (const fs of ts) {
+        let v = nota(fs, n);
+        if (v == null) { v = nota(fs, c); v = v == null ? null : v + 2; }
+        if (v == null) { v = nota(fs, d); v = v == null ? null : v + 10; }
+        if (v == null) { p = -1; break; }
+        p += v;
+      }
+      if (p >= 0) out.push([l, p]);
+    }
+    return out.sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+  }
+  const PAG = 40;
+  const linhas = (rs, n) => rs.slice(0, n).map((l) => `<button data-id="${esc(l[0])}">${iconHtml(l[1])}<span><b>${esc(l[4] || catName(l[1]))}${found[l[0]] ? ' ✓' : ''}</b><em>${esc(catName(l[1]))}${l[5] ? ' · ' + esc(String(l[5]).replace(/\]\([^)]*\)|[*_[\]]/g, '').slice(0, 120)) : ''}</em></span></button>`).join('') + (rs.length > n ? `<button class="mais" data-mais="${n + PAG}">Mostrar mais (${rs.length - n})</button>` : '');
+  function irPara(id) {
+    const l = locById.get(id);
+    // ativa a categoria se estava desligada, para o marcador aparecer
+    if (!active.has(l[1])) { active.add(l[1]); saveFilt(); updFab(); }
+    openCard(id, true);
+  }
+  function drawResults(ev, n = PAG) {
     const box = $('#mapres'), q = $('#mapq').value.trim();
     if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
-    const rs = searchLocs(q);
+    const rs = searchLocs(q), top = n > PAG ? box.scrollTop : 0;
     box.hidden = false;
-    box.innerHTML = rs.length ? rs.map((l) => `<button data-id="${l[0]}">${iconHtml(l[1])}<span><b>${esc(l[4] || catName(l[1]))}</b><em>${esc(catName(l[1]))}</em></span></button>`).join('') : '<p class="mres-empty">Nenhum local encontrado.</p>';
-    box.querySelectorAll('button').forEach((b) => (b.onclick = () => {
-      const id = b.dataset.id, l = locById.get(id);
+    box.innerHTML = rs.length ? `<p class="mres-n">${rs.length} ${rs.length === 1 ? 'local' : 'locais'}</p>` + linhas(rs, n) : '<p class="mres-empty">Nenhum local encontrado.</p>';
+    box.scrollTop = top;
+    box.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.mais) return drawResults(null, +b.dataset.mais);
       box.hidden = true; $('#mapq').blur();
-      // ativa a categoria se estava desligada, para o marcador aparecer
-      if (!active.has(l[1])) { active.add(l[1]); saveFilt(); updFab(); }
-      openCard(id, true);
-    }));
+      irPara(b.dataset.id);
+    };
   }
 
   // ---- filtros ----
@@ -201,12 +245,12 @@
   function drawFilters(keep) {
     const body = $('#mfbody'); if (!body) return;
     const top = keep ? body.scrollTop : 0;
-    const q = norm(ui.q.trim());
+    const ts = termos(ui.q), q = ts.length > 0;
     const groups = D.groups.filter((g) => q || g.s === ui.sec);
     let html = '';
     groups.forEach((g) => {
       let cs = usadas(g);
-      if (q) cs = cs.filter((c) => norm(cat(c).t + ' ' + cat(c).en).includes(q));
+      if (q) cs = cs.filter((c) => achaCat(c, ts));
       if (!cs.length) return;
       const all = usadas(g), na = all.filter((c) => active.has(c)).length, open = q || ui.open[g.id];
       const sec = q ? D.sections.find((s) => s.id === g.s).t + ' · ' : '';
@@ -214,7 +258,10 @@
       if (open) html += '<div class="mgb">' + cs.map((c) => { const on = active.has(c), n = nLocs(c); return `<button class="mrow" data-c="${c}" role="switch" aria-checked="${on}">${iconHtml(c)}<span class="mn"><b>${esc(cat(c).t)}</b><em>${nFound(c)}/${n} feitos</em></span><span class="sw${on ? ' on' : ''}"></span></button>`; }).join('') + '</div>';
       html += '</section>';
     });
-    body.innerHTML = html || '<p class="mres-empty">Nenhuma categoria encontrada.</p>';
+    // a busca daqui tambem acha locais, abaixo das categorias
+    const rs = ui.q.trim().length > 1 ? searchLocs(ui.q) : [];
+    if (rs.length) html += `<p class="mres-n">Locais (${rs.length})</p><div class="mflocs">${linhas(rs, ui.n || PAG)}</div>`;
+    body.innerHTML = html || '<p class="mres-empty">Nada encontrado.</p>';
     body.scrollTop = top;
     const tabs = $('#mftabs');
     tabs.hidden = !!q;
@@ -227,7 +274,7 @@
     el.id = 'mapfilt'; el.className = 'mapfilt-bg'; el.hidden = true;
     el.innerHTML = `<div class="mapfilt" role="dialog" aria-label="Filtros do mapa" aria-modal="true">
       <div class="mf-h"><h3>Filtros</h3><span id="mfcount"></span><button id="mfclose" class="mf-x" aria-label="Fechar filtros">✕</button></div>
-      <input id="mfq" type="search" placeholder="Buscar categoria…" aria-label="Buscar categoria" autocomplete="off">
+      <input id="mfq" type="search" placeholder="Buscar categoria ou local…" aria-label="Buscar categoria ou local" autocomplete="off">
       <div id="mftabs" role="tablist">${D.sections.map((s) => `<button role="tab" data-s="${s.id}">${esc(s.t)}</button>`).join('')}</div>
       <div class="mf-tools"><button id="mfall">Mostrar tudo</button><button id="mfnone">Limpar</button></div>
       <button id="mfhide" class="mrow hide" role="switch" aria-checked="false"><span class="mn"><b>Ocultar os que já fiz</b></span><span class="sw"></span></button>
@@ -238,12 +285,15 @@
     el.onclick = (e) => { if (e.target === el) close(); };
     el.onkeydown = (e) => { if (e.key === 'Escape') close(); };
     $('#mfclose').onclick = close;
-    $('#mfq').oninput = (e) => { ui.q = e.target.value; drawFilters(); };
+    $('#mfq').oninput = (e) => { ui.q = e.target.value; ui.n = 0; drawFilters(); };
     $('#mftabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { ui.sec = b.dataset.s; drawFilters(); } };
     $('#mfall').onclick = () => setCats(D.groups.flatMap((g) => g.c).filter((c) => D.cats[c]), true);
     $('#mfnone').onclick = () => setCats([...active], false);
     $('#mfhide').onclick = () => { hideFound = !hideFound; saveFilt(); refresh(); drawFilters(true); };
     $('#mfbody').onclick = (e) => {
+      const mais = e.target.closest('[data-mais]'), loc = e.target.closest('[data-id]');
+      if (mais) { ui.n = +mais.dataset.mais; return drawFilters(true); }
+      if (loc) { el.hidden = true; return irPara(loc.dataset.id); }
       const gt = e.target.closest('[data-g]'), gs = e.target.closest('[data-gs]'), r = e.target.closest('[data-c]');
       if (gt) { ui.open[gt.dataset.g] = !ui.open[gt.dataset.g]; drawFilters(true); }
       else if (gs) { const g = D.groups.find((x) => x.id == gs.dataset.gs), ids = usadas(g); setCats(ids, !ids.every((c) => active.has(c))); }

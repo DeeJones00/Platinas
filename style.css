@@ -450,16 +450,16 @@ body.maptab main{position:fixed;left:0;right:0;top:0;bottom:0;max-width:none;mar
 .leaflet-control-attribution{background:rgba(7,11,22,.7)!important;color:var(--mute)!important;font-size:.66rem;margin-bottom:0}
 .leaflet-control-attribution a{color:var(--steel)!important}
 .leaflet-bottom.leaflet-right{margin-bottom:0}
-.maptop{position:absolute;z-index:500;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);max-width:560px}
+.maptop{position:absolute;z-index:1050;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);max-width:560px}
 #mapq{margin:0;min-height:46px;border-radius:23px;padding:0 18px;background:rgba(7,11,22,.94);border:1px solid var(--line);box-shadow:0 4px 16px #0008;color:var(--fg)}
 #mapq:focus-visible,#mfq:focus-visible{outline:2px solid var(--blue-hi);outline-offset:1px}
 #mapres{margin-top:6px;max-height:50vh;overflow:auto;background:rgba(7,11,22,.97);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #000a;overscroll-behavior:contain}
 #mapres[hidden]{display:none}
-#mapres button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 14px;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none;text-align:left;color:var(--fg)}
-#mapres button:last-child{border-bottom:0}
-#mapres button span{display:flex;flex-direction:column;min-width:0}
-#mapres b{font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#mapres em{font-style:normal;font-size:.78rem;color:var(--mute)}
+#mapres button,.mflocs button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 14px;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none;text-align:left;color:var(--fg)}
+#mapres button:last-child,.mflocs button:last-child{border-bottom:0}
+#mapres button span,.mflocs button span{display:flex;flex-direction:column;min-width:0}
+#mapres b,.mflocs b{font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mapres em,.mflocs em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-size:.78rem;color:var(--mute)}
 .mres-empty{margin:0;padding:16px;text-align:center;color:var(--mute);font-size:.9rem}
 #mapfab{position:absolute;z-index:500;left:12px;bottom:calc(14px + env(safe-area-inset-bottom) * 0);display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:24px;font-weight:700;box-shadow:0 6px 18px #000a}
 #mapfab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -624,3 +624,7 @@ body[data-theme=patapon] .hero::before{background:linear-gradient(180deg,#f28a1c
 .shelf-card img,.gcard img{-webkit-user-drag:none;pointer-events:none}
 .arrumando .shelf-card,.arrumando .gcard{animation:none;transition:none}
 .pegado{z-index:30;position:relative;pointer-events:none;opacity:.95;filter:drop-shadow(0 14px 18px #000c)}
+
+/* ---- Busca do mapa ---- */
+.mres-n{margin:0;padding:10px 14px 4px;font-size:.78rem;color:var(--mute)}
+#mapres button.mais,.mflocs button.mais{justify-content:center;color:var(--steel);font-weight:600}

@@ -567,6 +567,7 @@ body[data-theme=gta6] .mapfilt{background:#1a0a2b}
 #maplista{position:absolute;inset:0;overflow:auto;padding:calc(env(safe-area-inset-top) + 122px) 14px calc(24px + env(safe-area-inset-bottom));background:var(--bg)}
 #maplista>*{max-width:620px;margin-inline:auto}
 #maplista p{color:var(--mute);font-size:.85rem;margin-block:0 12px}
+.mltit{align-self:center;font-size:1.05rem}
 .comreg:has(#maplista) .maptop{background:var(--bg);padding-bottom:8px}
 .mlrow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin-bottom:10px;padding:12px 14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--fg)}
 .mlrow span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -627,5 +628,3 @@ body[data-theme=patapon] .hero::before{background:linear-gradient(180deg,#f28a1c
 /* ---- Busca do mapa ---- */
 .mres-n{margin:0;padding:10px 14px 4px;font-size:.78rem;color:var(--mute)}
 #mapres button.mais,.mflocs button.mais{justify-content:center;color:var(--steel);font-weight:600}
-#mapres em strong,.mflocs em strong{color:var(--steel);font-weight:600}
-.mlrow.achado{border-color:var(--blue-hi);box-shadow:0 0 0 2px var(--blue-hi)}

@@ -15,4 +15,5 @@ Quando o usuário só disser o nome de um jogo, **pergunte primeiro o que criar*
 
 - Nunca perder progresso: ids de guias, itens e locais não mudam. O progresso sincroniza com o servidor (`servidor/`); testes automáticos devem bloquear `*.workers.dev`.
 - Sem botões de gerenciamento, importar ou backup. O usuário pede mudanças pelo chat.
+- A ordem e a seção dos jogos ele muda no app, segurando e arrastando (`arr` em `app.js`). Essa escolha vale mais que as listas `FINALIZADOS` e `ABANDONADOS`: se ele pedir pelo chat para mudar um jogo de seção, lembre que o app pode já ter uma escolha salva.
 - A cada publicação, aumente a versão do cache em `sw.js` e inclua ali os arquivos novos de dados.

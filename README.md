@@ -6,7 +6,7 @@ PWA to read game guides and strike items off while playing. Plain HTML/CSS/JS, n
 
 Games are folders. Each folder holds guides. Inside a guide, groups open and close (closed by default) and show a done/total counter. Tap the checkbox to strike an item; tap the item text (or the info icon) to read its detail. Open groups and progress are remembered.
 
-The home screen has two tabs: **Guias** (the games with guides) and **Vitrine** (the trophy showcase, from `data/psn.json`). Hold a game to drag it to another position or section; release without dragging for the options. The arrangement syncs with the progress. Some games also have a map, opened only from that game's screen.
+The home screen has two tabs: **Guias** (the games with guides) and **Vitrine** (the trophy showcase, from `data/psn.json`). Hold a game to drag it to another position or section; release without dragging for the options. The arrangement syncs with the progress. Tapping a showcase game opens its trophy list (`data/trofeus.json`, built by `tools/build_psn_trofeus.py`): earned trophies are ticked by hand and sync too; games with the platinum start with the base game ticked and expansions open. Some games also have a map, opened only from that game's screen.
 
 ## Guide format (text)
 

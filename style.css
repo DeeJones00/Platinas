@@ -632,7 +632,6 @@ body[data-theme=patapon] .hero::before{background:linear-gradient(180deg,#f28a1c
 /* ---- Lista de trofeus de um jogo da Vitrine ---- */
 #trofs{padding-top:14px}
 .trofdica{margin:0 0 14px;font-size:.88rem;color:var(--mute)}
-.trofdica:empty{display:none}
 .trofs{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px}
 .tr1{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
 .tic{flex:none;width:48px;height:48px;border-radius:10px;overflow:hidden;background:var(--card2)}

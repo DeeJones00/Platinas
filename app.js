@@ -936,19 +936,18 @@ async function trofView() {
   const url = (ic) => (ic.startsWith('s:') ? `https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/${ic.slice(2)}.jpg` : ic);
   const soma = l.reduce((a, [, ts]) => a + ts.length, 0);
   const aviso = soma < p.total ? `Faltam ${p.total - soma} troféus de atualizações nesta lista.` : soma > p.total ? 'As expansões seguem a lista do PC e podem ter itens a mais.' : '';
-  $('#trofs').innerHTML = `<p class="trofdica" id="trofdica"></p>${l.map(([g, ts], i) => `
+  $('#trofs').innerHTML = `${l.map(([g, ts], i) => `
     <h2 class="tgr"><span>${esc(g)}</span><button class="todos" data-g="${i}">Marcar todos</button><em></em></h2>
     <ul class="trofs" data-g="${i}">${ts.map(([id, n, d, k, ic]) => `<li><button class="tr1" role="checkbox" data-id="${esc(id)}">${ic ? `<span class="tic"><img alt="" src="${esc(url(ic))}" loading="lazy" decoding="async" onerror="this.remove()"></span>` : k === 'p' ? `<span class="tic taca">${cupSvg('', 'var(--plat)')}</span>` : ''}<span class="tx"><b>${esc(n)}</b><span>${esc(d)}</span></span>${k && (ic || k !== 'p') ? `<span class="tg" role="img" aria-label="${G[k]}">${cupSvg('', `var(--${COR[k]})`)}</span>` : ''}<span class="tok" aria-hidden="true"></span></button></li>`).join('')}</ul>`).join('')}${aviso ? `<p class="trofdica">${aviso}</p>` : ''}`;
   const pinta = () => {
-    if (route !== aqui || !$('#trofdica')) return;
+    if (route !== aqui || !$('#trofs .tr1')) return;
     view.querySelectorAll('ul.trofs').forEach((u) => {
       const i = +u.dataset.g; let n = 0;
       u.querySelectorAll('.tr1').forEach((b) => { const s = temTrof(p, i, b.dataset.id); n += s; b.classList.toggle('falta', !s); b.setAttribute('aria-checked', s); });
       const h = u.previousElementSibling, t = l[i][1].length;
       h.querySelector('em').textContent = `${n}/${t}`; h.querySelector('.todos').hidden = n === t;
     });
-    const c = topo();
-    $('#trofdica').textContent = c.marcados < Math.min(p.earned, soma) ? `Toque nos que você já conquistou. Na PSN são ${p.earned}; aqui estão marcados ${c.marcados}.` : c.marcados ? '' : 'Toque nos que você já conquistou.';
+    topo();
   };
   pinta();
   const muda = async (pares, msg) => {
